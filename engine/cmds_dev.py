@@ -100,7 +100,7 @@ def register(cli, Ctx, pass_ctx):
                 "pwa": 0,
             },
             "status": "pending",
-            "message": f"Lighthouse analyze任务created: {url}",
+            "message": f"Lighthouse analysis task created: {url}",
         }
         emit(ctx, result)
 

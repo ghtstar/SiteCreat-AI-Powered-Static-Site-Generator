@@ -1,6 +1,6 @@
-"""engine/cmds_core.py — 核心command组
+"""engine/cmds_core.py — Core command group
 
-实现: init, build, serve, deploy, clean, help
+Implements: init, build, serve, deploy, clean, help
 """
 
 from __future__ import annotations
@@ -14,29 +14,29 @@ from .core.utils import ensure_dir, success, info, error, site_path, clean_dir, 
 
 def register(cli, Ctx, pass_ctx):
     # ============================================================
-    # init — 初始化site
+    # init — Initialize site
     # ============================================================
-    @cli.command(help="初始化site")
-    @click.option("--name", default=None, help="site name(defaultuse --site 参)")
+    @cli.command(help="Initialize site")
+    @click.option("--name", default=None, help="Site name (defaults to --site parameter)")
     @click.option(
         "--type",
         "site_type",
         type=click.Choice(["industrial-b2b", "ecommerce", "blog", "saas"]),
         default="industrial-b2b",
-        help="sitetype",
+        help="Site type",
     )
-    @click.option("--languages", default="en", help="languagelist(逗号隔)")
-    @click.option("--from-url", "from_url", default=None, help="从现有网站URLcreate")
-    @click.option("--template", default=None, help="templateID")
+    @click.option("--languages", default="en", help="Language list (comma-separated)")
+    @click.option("--from-url", "from_url", default=None, help="Create from existing website URL")
+    @click.option("--template", default=None, help="Template ID")
     @click.pass_obj
     def init(ctx, name, site_type, languages, from_url, template):
         site_name = name or ctx.site
         if not site_name:
-            error("请use --site  --name 指定site name")
+            error("Please specify site name using --site or --name")
             raise click.exceptions.Exit(1)
         site_dir = site_path(site_name)
         if site_dir.exists():
-            error(f"siteexists: {site_dir}")
+            error(f"Site already exists: {site_dir}")
             raise click.exceptions.Exit(1)
         ensure_dir(site_dir / "config")
         ensure_dir(site_dir / "content" / "pages")
@@ -68,22 +68,22 @@ def register(cli, Ctx, pass_ctx):
         with open(site_dir / "config" / "site.yaml", "w", encoding="utf-8") as f:
             yaml.dump(site_cfg, f, allow_unicode=True, default_flow_style=False, sort_keys=False)
 
-        success(f"site初始化: {site_dir}")
+        success(f"Site initialized: {site_dir}")
         info(f"  type: {site_type}")
         info(f"  language: {languages}")
 
     # ============================================================
-    # build — build网站
+    # build — Build website
     # ============================================================
-    @cli.command(help="build网站")
-    @click.option("--incremental", is_flag=True, help="增量build(仅变更部)")
-    @click.option("--force", is_flag=True, help="强制全量重建")
-    @click.option("--from-migration", "from_migration", is_flag=True, help="based on迁移contentbuild")
-    @click.option("--lang", default=None, help="指定language代码")
-    @click.option("--page", default=None, help="仅build指定page slug")
-    @click.option("--out", "out", default=None, help="自定义输出directory")
-    @click.option("--template", default=None, help="templateID")
-    @click.option("--dry-run", is_flag=True, help="dryrun(previewoperation, not实际执行)")
+    @cli.command(help="Build website")
+    @click.option("--incremental", is_flag=True, help="Incremental build (only changed parts)")
+    @click.option("--force", is_flag=True, help="Force full rebuild")
+    @click.option("--from-migration", "from_migration", is_flag=True, help="Build based on migrated content")
+    @click.option("--lang", default=None, help="Specify language code")
+    @click.option("--page", default=None, help="Build only specified page slug")
+    @click.option("--out", "out", default=None, help="Custom output directory")
+    @click.option("--template", default=None, help="Template ID")
+    @click.option("--dry-run", is_flag=True, help="Dry run (preview operation, no actual execution)")
     @click.pass_obj
     def build(ctx, incremental, force, from_migration, lang, page, out, template, dry_run):
         require_site(ctx)
@@ -105,21 +105,21 @@ def register(cli, Ctx, pass_ctx):
         emit(ctx, report)
 
     # ============================================================
-    # serve — localpreview
+    # serve — Local preview
     # ============================================================
-    @cli.command(help="startlocalpreviewserver")
-    @click.option("--hot", is_flag=True, help="热重载mode")
-    @click.option("--port", default=3000, type=int, help="preview端口")
+    @cli.command(help="Start local preview server")
+    @click.option("--hot", is_flag=True, help="Hot reload mode")
+    @click.option("--port", default=3000, type=int, help="Preview port")
     @click.pass_obj
     def serve(ctx, hot, port):
         require_site(ctx)
         output_dir = site_path(ctx.site) / "output"
         if not output_dir.exists():
-            error(f"输出directorynotexists: {output_dir}, 请先run build")
+            error(f"Output directory not found: {output_dir}, please run build first")
             raise click.exceptions.Exit(1)
-        info(f"🌐 previewserver: http://localhost:{port}")
+        info(f"🌐 Preview server: http://localhost:{port}")
         info(f"  directory: {output_dir}")
-        info(f"  热重载: {hot}")
+        info(f"  hot reload: {hot}")
         try:
             import http.server
             import socketserver
@@ -131,27 +131,27 @@ def register(cli, Ctx, pass_ctx):
             with socketserver.TCPServer(("", port), Handler) as httpd:
                 httpd.serve_forever()
         except KeyboardInterrupt:
-            info("previewserverstopped")
+            info("Preview server stopped")
         except OSError as e:
-            error(f"法startserver: {e}")
+            error(f"Failed to start server: {e}")
 
     # ============================================================
-    # clean — cleanbuild artifact和cache
+    # clean — Clean build artifacts and cache
     # ============================================================
-    @cli.command(help="cleanbuild artifact和cache")
+    @cli.command(help="Clean build artifacts and cache")
     @click.option(
         "--target",
         type=click.Choice(["output", "cache", "pycache", "all"]),
         default="output",
     )
-    @click.option("--site", "site_name", default=None, help="指定site")
+    @click.option("--site", "site_name", default=None, help="Specify site")
     @click.pass_obj
     def clean(ctx, target, site_name):
         site = site_name or ctx.site
         if site:
             sdir = site_path(site)
             if not sdir.exists():
-                error(f"sitenotexists: {sdir}")
+                error(f"Site not found: {sdir}")
                 raise click.exceptions.Exit(1)
             targets = []
             if target in ("output", "all"):
@@ -161,12 +161,12 @@ def register(cli, Ctx, pass_ctx):
             for t in targets:
                 if t.exists():
                     count = clean_dir(t)
-                    success(f"clean {t}: {count} 项")
+                    success(f"Cleaned {t}: {count} items")
                 else:
-                    info(f"skip(notexists): {t}")
+                    info(f"Skip (not found): {t}")
         else:
             if target in ("pycache", "all"):
                 import shutil
                 for p in project_root().rglob("__pycache__"):
                     shutil.rmtree(p, ignore_errors=True)
-                success("cleanedall __pycache__")
+                success("Cleaned all __pycache__")

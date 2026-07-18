@@ -410,12 +410,12 @@ def register(cli, Ctx, pass_ctx):
                 kit_assets.append({"kind": kind, "id": a["id"]})
 
         if perfect:
-            # perfect mode: 附加多platform发计划
+            # Perfect mode: attach multi-platform distribution plan
             pe = PromotionEngine(ctx.site)
             content = {
                 "id": kwargs.get("product") or kwargs.get("slug") or "kit",
-                "title": kwargs.get("product") or kwargs.get("topic") or "推广套餐",
-                "description": "套餐推广content",
+                "title": kwargs.get("product") or kwargs.get("topic") or "Promotion Kit",
+                "description": "Kit promotion content",
                 "url": f"https://www.moduleslink.com/{kwargs.get('slug', '')}",
             }
             schedule = pe.schedule_campaign(

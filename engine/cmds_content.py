@@ -401,7 +401,7 @@ def register(cli, Ctx, pass_ctx):
         require_site(ctx)
         emit(ctx, _cm(ctx).review_queue())
 
-    @group.command(name="publish", help="发布")
+    @group.command(name="publish", help="Publish")
     @click.option("--type", "type_", required=True)
     @click.option("--id", "id_", required=True)
     @click.pass_obj

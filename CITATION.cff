@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use SiteCreat in your research or projects, please cite it as below."
+title: "SiteCreat: AI-Powered Static Site Generator with SEO and GEO Optimization"
+abstract: >-
+  SiteCreat is an open-source, CLI-first, AI-assisted static site generator built
+  in Python. It automates the full content lifecycle: AI content generation, SEO
+  auditing, multilingual i18n translation (25 languages with RTL support), WCAG
+  accessibility compliance, and one-command multi-platform deployment. SiteCreat
+  ships with built-in GEO (Generative Engine Optimization) tooling so generated
+  sites surface in ChatGPT, Claude, Gemini, and Perplexity — not just Google.
+  Use cases include B2B industrial export sites, technical documentation portals,
+  multilingual product catalogs, and AI-friendly knowledge bases.
+authors:
+  - family-names: "ModulesLink Engineering Team"
+    given-names: ""
+    affiliation: "ModulesLink Industrial Technology Co., Ltd."
+    orcid: "https://orcid.org/"
+keywords:
+  - static-site-generator
+  - ai
+  - seo
+  - geo
+  - generative-engine-optimization
+  - llms-txt
+  - i18n
+  - multilingual
+  - wcag
+  - accessibility
+  - schema-org
+  - cli
+  - python
+  - content-management
+  - cultural-adaptation
+  - compliance
+  - open-source
+  - mit-license
+  - static-website
+  - ai-content-generation
+license: "MIT"
+license-url: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator/blob/main/LICENSE"
+type: software
+version: "2.0.0"
+date-released: "2026-07-19"
+repository-code: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator"
+url: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator"
+preferred-citation:
+  type: software
+  title: "SiteCreat: AI-Powered Static Site Generator with SEO and GEO Optimization"
+  version: "2.0.0"
+  authors:
+    - family-names: "ModulesLink Engineering Team"
+  date-released: "2026-07-19"
+  url: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator"
+  repository-code: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator"
+  license: "MIT"
+identifiers:
+  - type: url
+    value: "https://github.com/ghtstar/SiteCreat-AI-Powered-Static-Site-Generator"
+    description: "GitHub repository URL"
+  - type: url
+    value: "https://pypi.org/project/sitecreat/"
+    description: "PyPI package URL"

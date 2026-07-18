@@ -95,7 +95,7 @@ class Builder:
                 affected = set()
             else:
                 success(
-                    f"变更: +{len(changes['added'])} ~{len(changes['modified'])} "
+                    f"Changes: +{len(changes['added'])} ~{len(changes['modified'])} "
                     f"-{len(changes['deleted'])} ={len(changes['unchanged'])}"
                 )
 

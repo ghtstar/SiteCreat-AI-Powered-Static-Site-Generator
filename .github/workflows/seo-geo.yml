@@ -1,0 +1,63 @@
+name: SEO & GEO Validation
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'README.md'
+      - 'llms.txt'
+      - 'ROADMAP.md'
+      - 'docs/**'
+      - 'data/seo/**'
+  schedule:
+    - cron: '0 4 * * 1'
+
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e .
+
+    - name: Verify llms.txt exists and is non-empty
+      run: |
+        test -s llms.txt && echo "llms.txt OK" || (echo "llms.txt missing or empty" && exit 1)
+
+    - name: Verify README has structured data
+      run: |
+        grep -q "Schema.org" README.md && echo "Schema.org OK"
+        grep -q "github.com/ghtstar" README.md && echo "GitHub URLs OK"
+
+    - name: Run SEO audit on a test site
+      run: |
+        sitecreat init --name seotest --type blog --languages en
+        sitecreat --site seotest content add-blog --slug 'test' --title 'Test' --body 'Test'
+        sitecreat --site seotest seo sitemap
+        sitecreat --site seotest seo robots
+        sitecreat --site seotest seo audit
+        sitecreat --site seotest clean
+
+    - name: Verify GEO keywords
+      run: |
+        grep -q "generative engine optimization" llms.txt README.md
+        grep -q "llms.txt" llms.txt README.md
+        grep -q "schema.org" llms.txt README.md
+
+    - name: Check for Chinese in CLI help (should be English)
+      run: |
+        sitecreat --help > help.txt
+        if grep -P '[\x{4e00}-\x{9fff}]' help.txt; then
+          echo "Found Chinese characters in help output"
+          exit 1
+        else
+          echo "CLI help is fully English"
+        fi

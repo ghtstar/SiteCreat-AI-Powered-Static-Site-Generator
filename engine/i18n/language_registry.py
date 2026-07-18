@@ -9,18 +9,18 @@ from typing import Any
 
 
 class LanguageRegistry:
-    """language registry"""
+    """Language registry"""
 
-    # 完整language定义
+    # Complete language definitions
     LANGUAGES = {
-        # 英语族
+        # Germanic
         "en": {"name": "English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_US", "currency": "USD"},
         "en-GB": {"name": "British English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_GB", "currency": "GBP"},
         "en-AU": {"name": "Australian English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_AU", "currency": "AUD"},
-        # Chinese族
-        "zh": {"name": "Chinese Simplified", "native": "简体Chinese", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_CN", "currency": "CNY"},
-        "zh-TW": {"name": "Chinese Traditional", "native": "繁體Chinese", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_TW", "currency": "TWD"},
-        # Japan-Korea
+        # Sino-Tibetan
+        "zh": {"name": "Chinese Simplified", "native": "简体中文", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_CN", "currency": "CNY"},
+        "zh-TW": {"name": "Chinese Traditional", "native": "繁體中文", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_TW", "currency": "TWD"},
+        # East Asia
         "ja": {"name": "Japanese", "native": "Japanese", "direction": "ltr", "family": "Japonic", "locale": "ja_JP", "currency": "JPY"},
         "ko": {"name": "Korean", "native": "한국어", "direction": "ltr", "family": "Koreanic", "locale": "ko_KR", "currency": "KRW"},
         # Europe
@@ -33,22 +33,22 @@ class LanguageRegistry:
         "ru": {"name": "Russian", "native": "Русский", "direction": "ltr", "family": "Slavic", "locale": "ru_RU", "currency": "RUB"},
         "nl": {"name": "Dutch", "native": "Nederlands", "direction": "ltr", "family": "Germanic", "locale": "nl_NL", "currency": "EUR"},
         "pl": {"name": "Polish", "native": "Polski", "direction": "ltr", "family": "Slavic", "locale": "pl_PL", "currency": "PLN"},
-        # 东
+        # Middle East
         "ar": {"name": "Arabic", "native": "العربية", "direction": "rtl", "family": "Semitic", "locale": "ar_SA", "currency": "SAR"},
         "he": {"name": "Hebrew", "native": "עברית", "direction": "rtl", "family": "Semitic", "locale": "he_IL", "currency": "ILS"},
         "fa": {"name": "Persian", "native": "فارسی", "direction": "rtl", "family": "Iranian", "locale": "fa_IR", "currency": "IRR"},
         # India
         "hi": {"name": "Hindi", "native": "हिन्दी", "direction": "ltr", "family": "Indo-Aryan", "locale": "hi_IN", "currency": "INR"},
-        # 东南亚
+        # Southeast Asia
         "th": {"name": "Thai", "native": "ไทย", "direction": "ltr", "family": "Tai", "locale": "th_TH", "currency": "THB"},
         "vi": {"name": "Vietnamese", "native": "Tiếng Việt", "direction": "ltr", "family": "Austroasiatic", "locale": "vi_VN", "currency": "VND"},
         "id": {"name": "Indonesian", "native": "Bahasa Indonesia", "direction": "ltr", "family": "Austronesian", "locale": "id_ID", "currency": "IDR"},
         "ms": {"name": "Malay", "native": "Bahasa Melayu", "direction": "ltr", "family": "Austronesian", "locale": "ms_MY", "currency": "MYR"},
-        # 土耳
+        # Turkic
         "tr": {"name": "Turkish", "native": "Türkçe", "direction": "ltr", "family": "Turkic", "locale": "tr_TR", "currency": "TRY"},
     }
 
-    # region组
+    # Region groups
     REGIONS = {
         "north_america": ["en", "en-GB", "pt-BR"],
         "europe": ["en", "de", "fr", "es", "it", "pt", "ru", "nl", "pl", "tr"],
@@ -59,19 +59,19 @@ class LanguageRegistry:
     }
 
     def get_language(self, code: str) -> dict:
-        """getlanguageinfo"""
+        """Get language info"""
         return self.LANGUAGES.get(code, {"name": code, "direction": "ltr", "locale": code})
 
     def list_languages(self) -> dict:
-        """listalllanguage"""
+        """List all languages"""
         return self.LANGUAGES
 
     def list_by_region(self, region: str) -> list:
-        """regionlistlanguage"""
+        """List languages by region"""
         return self.REGIONS.get(region, [])
 
     def is_rtl(self, code: str) -> bool:
-        """ RTL language"""
+        """Check if RTL language"""
         return self.get_language(code).get("direction") == "rtl"
 
     def get_locale(self, code: str) -> str:
@@ -84,11 +84,11 @@ class LanguageRegistry:
         return self.get_language(code).get("family", "Unknown")
 
     def validate_code(self, code: str) -> bool:
-        """validatelanguage代码"""
+        """Validate language code"""
         return code in self.LANGUAGES
 
     def suggest_fallback(self, code: str) -> str:
-        """suggest回退language"""
+        """Suggest fallback language"""
         if code in self.LANGUAGES:
             return code
         # extract主language

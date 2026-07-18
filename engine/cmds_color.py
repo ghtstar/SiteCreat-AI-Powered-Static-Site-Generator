@@ -175,7 +175,7 @@ def register(cli, Ctx, pass_ctx):
             "contrast_ratio": round(contrast_ratio, 2),
             "wcag_aa": "pass" if aa_pass else "fail",
             "wcag_aaa": "pass" if aaa_pass else "fail",
-            "recommendation": "对比度符合 WCAG AA standard" if aa_pass else f"suggest提高对比度, current {round(contrast_ratio, 2)}:1, target ≥ 4.5:1",
+            "recommendation": "Contrast meets WCAG AA standard" if aa_pass else f"Suggest increasing contrast, current {round(contrast_ratio, 2)}:1, target ≥ 4.5:1",
         })
 
 

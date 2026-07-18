@@ -498,7 +498,7 @@ footer {{ background: #f8f9fa; padding: 2rem; text-align: center; }}
 .hero {{ text-align: center; padding: 4rem 0; }}
 .hero h1 {{ font-size: 2.5rem; }}
 .cta {{ background: var(--secondary); color: white; padding: 0.8rem 2rem; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; }}
-/* 行业: {industry} | 风格: {style} */
+/* Industry: {industry} | Style: {style} */
 </style>
 </head>
 <body>
@@ -577,7 +577,7 @@ footer {{ background: #f8f9fa; padding: 2rem; text-align: center; }}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{{{ page.title }}}}</title>
 <style>
-/* 风格: {ai_style} */
+/* Style: {ai_style} */
 :root {{
   --primary: #2563eb;
   --bg: #f9fafb;

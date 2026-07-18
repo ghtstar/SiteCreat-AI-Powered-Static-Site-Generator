@@ -467,7 +467,7 @@ def register(cli, Ctx, pass_ctx):
     # status - viewstatus
     # ----------------------------------------
     @group.command(name="status", help="viewstatus")
-    @click.option("--porcelain", is_flag=True, help="机器可读格式")
+    @click.option("--porcelain", is_flag=True, help="Machine-readable format")
     @click.pass_obj
     def status(ctx, porcelain):
         require_site(ctx)

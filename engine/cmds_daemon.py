@@ -22,7 +22,7 @@ def _daemon_config_path(ctx):
 def register(cli, Ctx, pass_ctx):
     group = make_group(cli, "daemon", "24/7 Daemon Process (V1.6)")
 
-    @group.command(name="start", help="start全天候守护进程")
+    @group.command(name="start", help="Start 24/7 daemon process")
     @click.option("--foreground", is_flag=True)
     @click.option("--module")
     @click.pass_obj

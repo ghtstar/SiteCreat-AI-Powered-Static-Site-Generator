@@ -1,10 +1,10 @@
-"""engine/content/smart_deployer.py — AI 智能contentdeployengine
+"""engine/content/smart_deployer.py — AI-Powered Content Deployment Engine
 
-方案 V1.5: SmartDeployer
-- 7 种输入source: URL/文本/Markdown/documentation/图片/competitor/视频
-- --perfect 7 步流程: 采集→understand→plan→generate→optimize→validate→deploy
-- 多languageautotranslation
-- autodeploysite
+Solution V1.5: SmartDeployer
+- 7 input sources: URL/text/Markdown/documentation/image/competitor/video
+- --perfect 7-step workflow: Collect→Understand→Plan→Generate→Optimize→Validate→Deploy
+- Multi-language auto-translation
+- Auto-deploy to site
 """
 
 from __future__ import annotations
@@ -18,20 +18,20 @@ from .content_manager import ContentManager
 
 
 class SmartDeployer:
-    """AI 智能contentdeployengine"""
+    """AI-Powered Content Deployment Engine"""
 
-    # 输入sourcetype
+    # Input source types
     SOURCE_TYPES = ["url", "text", "md", "doc", "image", "competitor", "video", "mixed"]
 
-    # --perfect 7 步流程
+    # --perfect 7-step workflow
     PERFECT_STEPS = [
-        "采集",   # 1. 采集原始content
-        "understand",   # 2. AI understandcontent结构与意图
-        "plan",   # 3. plancontentlayout与字段
-        "generate",   # 4. generatestandardizecontent
-        "optimize",   # 5. SEO/可读性/complianceoptimize
-        "validate",   # 6. content质量validate
-        "deploy",   # 7. deploysite
+        "collect",   # 1. Collect raw content
+        "understand",   # 2. AI understands content structure and intent
+        "plan",   # 3. Plan content layout and fields
+        "generate",   # 4. Generate standardized content
+        "optimize",   # 5. SEO/readability/compliance optimization
+        "validate",   # 6. Content quality validation
+        "deploy",   # 7. Deploy to site
     ]
 
     def __init__(
@@ -50,7 +50,7 @@ class SmartDeployer:
         self.deploy_log = ensure_dir(self.site_dir / ".sitecreat" / "smart_deploy")
 
     # ----------------------------------------
-    # deploy入口
+    # Deploy entry point
     # ----------------------------------------
 
     def deploy(
@@ -63,7 +63,7 @@ class SmartDeployer:
         auto_translate: bool = False,
         target_languages: list[str] | None = None,
     ) -> dict:
-        """从多种source智能deploy"""
+        """Smart deployment from multiple sources"""
         result = {
             "source": source,
             "source_type": source_type,
@@ -76,7 +76,7 @@ class SmartDeployer:
         }
 
         if perfect:
-            # 7 步完美流程
+            # 7-step perfect workflow
             for step_name in self.PERFECT_STEPS:
                 step_result = self._run_step(step_name, source, source_type, content_type)
                 result["steps"].append({"step": step_name, "status": step_result["status"], "data": step_result})
@@ -85,7 +85,7 @@ class SmartDeployer:
                     return result
             result["status"] = "perfect_completed"
         else:
-            # simplify process
+            # Simplified process
             collected = self._collect(source, source_type)
             generated = self._generate(collected, content_type)
             if auto_deploy and not self.dry_run:
@@ -96,28 +96,28 @@ class SmartDeployer:
                 result["item_id"] = created.get("id")
             result["status"] = "completed"
 
-        # autotranslation
+        # Auto-translation
         if auto_translate and target_languages:
             result["translations"] = self._auto_translate(
                 result.get("item_id", ""), content_type, target_languages
             )
 
-        # 记录log
+        # Record log
         self._log_deploy(result)
         return result
 
     # ----------------------------------------
-    # 输入source采集
+    # Input source collection
     # ----------------------------------------
 
     def _collect(self, source: str | None, source_type: str) -> dict:
-        """采集输入source"""
+        """Collect input source"""
         if self.debug or self.no_ai:
             return {
                 "source": source,
                 "type": source_type,
-                "content": f"[debugplaceholder] 自 {source_type} 的content",
-                "title": f"从{source_type}generate的content",
+                "content": f"[debug placeholder] Content from {source_type}",
+                "title": f"Content generated from {source_type}",
             }
 
         if source_type == "url":
@@ -142,13 +142,13 @@ class SmartDeployer:
         return {
             "source": url,
             "type": "url",
-            "title": f"从URL采集的content",
-            "content": f"[placeholder] 从 {url} 采集的content",
+            "title": f"Content collected from URL",
+            "content": f"[placeholder] Content collected from {url}",
         }
 
     def _collect_from_text(self, text: str | None) -> dict:
-        # extract title: 第一行前 50 字符
-        title = text.split("\n")[0][:50] if text else "文本content"
+        # Extract title: first 50 chars of first line
+        title = text.split("\n")[0][:50] if text else "Text content"
         return {"source": "text", "type": "text", "title": title, "content": text or ""}
 
     def _collect_from_markdown(self, file_path: str | None) -> dict:
@@ -164,50 +164,50 @@ class SmartDeployer:
         return {
             "source": file_path,
             "type": "doc",
-            "title": "documentationcontent",
-            "content": f"[placeholder] 从documentation {file_path} extract的content",
+            "title": "Documentation content",
+            "content": f"[placeholder] Content extracted from documentation {file_path}",
         }
 
     def _collect_from_image(self, file_path: str | None) -> dict:
         return {
             "source": file_path,
             "type": "image",
-            "title": "图片识别content",
-            "content": f"[placeholder] 从图片 {file_path} OCR 识别的content",
+            "title": "Image recognition content",
+            "content": f"[placeholder] Content OCR'd from image {file_path}",
         }
 
     def _collect_from_competitor(self, url: str | None) -> dict:
         return {
             "source": url,
             "type": "competitor",
-            "title": "competitoranalyzecontent",
-            "content": f"[placeholder] 从competitor {url} analyzegenerate的content",
+            "title": "Competitor analysis content",
+            "content": f"[placeholder] Content generated from competitor analysis of {url}",
         }
 
     def _collect_from_video(self, file_path: str | None) -> dict:
         return {
             "source": file_path,
             "type": "video",
-            "title": "视频转录content",
-            "content": f"[placeholder] 从视频 {file_path} 转录的content",
+            "title": "Video transcription content",
+            "content": f"[placeholder] Content transcribed from video {file_path}",
         }
 
     def _collect_from_mixed(self, sources: str | None) -> dict:
         return {
             "source": sources,
             "type": "mixed",
-            "title": "多source混合content",
-            "content": "[placeholder] 多source混合采集的content",
+            "title": "Multi-source mixed content",
+            "content": "[placeholder] Content collected from multiple sources",
         }
 
     # ----------------------------------------
-    # generate
+    # Generate
     # ----------------------------------------
 
     def _generate(self, collected: dict, content_type: str) -> dict:
-        """generatestandardizecontent"""
+        """Generate standardized content"""
         import re
-        title = collected.get("title", "命名content")
+        title = collected.get("title", "Untitled content")
         slug = re.sub(r"[^\w\s-]", "", title.lower())
         slug = re.sub(r"[\s_]+", "-", slug).strip("-") or "untitled"
 
@@ -223,7 +223,7 @@ class SmartDeployer:
             "source_url": collected.get("source", "") if collected.get("type") in ("url", "competitor") else "",
         }
 
-        # type特定字段
+        # Type-specific fields
         if content_type == "product":
             data.update({
                 "sku": "",
@@ -245,15 +245,15 @@ class SmartDeployer:
         return data
 
     # ----------------------------------------
-    # --perfect 7 步流程
+    # --perfect 7-step workflow
     # ----------------------------------------
 
     def _run_step(self, step_name: str, source: str | None, source_type: str, content_type: str) -> dict:
-        """执行单步"""
+        """Execute single step"""
         if self.debug:
             return {"step": step_name, "status": "debug_placeholder"}
 
-        if step_name == "采集":
+        if step_name == "collect":
             collected = self._collect(source, source_type)
             self._collected = collected
             return {"status": "ok", "data": collected}
@@ -283,7 +283,7 @@ class SmartDeployer:
         return {"status": "unknown_step"}
 
     def _understand(self, collected: dict) -> dict:
-        """AI understandcontent"""
+        """AI understands content"""
         return {
             "detected_type": collected.get("type"),
             "title": collected.get("title"),
@@ -293,7 +293,7 @@ class SmartDeployer:
         }
 
     def _plan(self, collected: dict, content_type: str) -> dict:
-        """plancontentlayout"""
+        """Plan content layout"""
         return {
             "content_type": content_type,
             "fields": list(self.cm.BASE_FIELDS.keys()) if hasattr(self.cm, "BASE_FIELDS") else [],
@@ -302,12 +302,12 @@ class SmartDeployer:
         }
 
     def _optimize(self, data: dict) -> dict:
-        """SEO/可读性optimize"""
+        """SEO/readability optimization"""
         optimized = dict(data)
-        # ensure description exists
+        # Ensure description exists
         if not optimized.get("description"):
             optimized["description"] = optimized.get("body", "")[:200]
-        # generate slug
+        # Generate slug
         if not optimized.get("slug"):
             import re
             slug = re.sub(r"[^\w\s-]", "", optimized.get("title", "").lower())
@@ -315,14 +315,14 @@ class SmartDeployer:
         return optimized
 
     def _validate(self, data: dict) -> dict:
-        """content质量validate"""
+        """Content quality validation"""
         issues = []
         if not data.get("title"):
-            issues.append("缺少title")
+            issues.append("Missing title")
         if not data.get("body"):
-            issues.append("缺少正文")
+            issues.append("Missing body content")
         if len(data.get("description", "")) < 50:
-            issues.append("description过短")
+            issues.append("Description too short")
         return {
             "valid": len(issues) == 0,
             "issues": issues,
@@ -330,21 +330,21 @@ class SmartDeployer:
         }
 
     # ----------------------------------------
-    # autotranslation
+    # Auto-translation
     # ----------------------------------------
 
     def _auto_translate(self, item_id: str, content_type: str, languages: list[str]) -> dict:
-        """auto多languagetranslation"""
+        """Auto multi-language translation"""
         return {
             "item_id": item_id,
             "content_type": content_type,
             "languages": languages,
             "status": "placeholder",
-            "message": "autotranslationplaceholder implementation",
+            "message": "Auto-translation placeholder implementation",
         }
 
     # ----------------------------------------
-    # log
+    # Log
     # ----------------------------------------
 
     def _log_deploy(self, result: dict) -> None:
@@ -352,11 +352,11 @@ class SmartDeployer:
         dump_json(result, self.deploy_log / f"deploy_{log_id}.json")
 
     # ----------------------------------------
-    # query
+    # Query
     # ----------------------------------------
 
     def list_deployed(self, content_type: str | None = None) -> list:
-        """listdeployedcontent"""
+        """List deployed content"""
         deploys = []
         for f in sorted(self.deploy_log.glob("deploy_*.json"), reverse=True):
             from ..core.utils import load_json
@@ -367,7 +367,7 @@ class SmartDeployer:
         return deploys
 
     def quality_check(self, content_type: str, item_id: str) -> dict:
-        """content质量评"""
+        """Content quality assessment"""
         item = self.cm.get(content_type, item_id)
         if not item:
             return {"error": "Content not found"}
@@ -379,11 +379,11 @@ class SmartDeployer:
         item_id: str,
         creativity: str = "medium",
     ) -> dict:
-        """re-generate"""
+        """Re-generate content"""
         item = self.cm.get(content_type, item_id)
         if not item:
             return {"error": "Content not found"}
-        # re-generate(placeholder)
-        item["body"] = f"# {item.get('title', '')}\n\n[re-generate - creativitylevel: {creativity}]"
+        # Re-generate (placeholder)
+        item["body"] = f"# {item.get('title', '')}\n\n[Re-generated - creativity level: {creativity}]"
         item["updated_at"] = datetime.now().isoformat(timespec="seconds")
         return self.cm.update(content_type, item_id, item)

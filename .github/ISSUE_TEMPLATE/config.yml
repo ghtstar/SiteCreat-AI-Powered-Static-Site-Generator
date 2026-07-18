@@ -1,0 +1,39 @@
+## Summary
+
+<!-- Brief description of config: issue templates and PR template -->
+
+This configuration adds:
+
+- **Bug report template** — structured defect reports with environment details,
+  reproduction steps, and log capture
+- **Feature request template** — proposal format with compliance checklist to
+  prevent fake-review / fake-author / fake-price schemas from being introduced
+- **GEO/SEO enhancement template** — targeted template for Schema.org and AI
+  crawler improvements with explicit compliance verification
+- **Pull request template** — comprehensive checklist covering SEO/GEO impact,
+  compliance, testing, and documentation
+
+## Why
+
+GitHub uses these templates to:
+
+1. Surface issues consistently — easier for maintainers to triage
+2. Train contributors on compliance requirements at submission time
+3. Categorize SEO/GEO changes separately from bug fixes and features
+4. Improve discoverability of the project through structured metadata
+
+## Compliance enforcement
+
+The templates embed compliance checklists directly into the issue/PR workflow:
+
+- No fake Review/AggregateRating (Google prohibits without real reviews)
+- No fake Person authors (Organization only for industrial content)
+- No fake prices (Price On Application only for B2B)
+- No cloaking or hidden links
+- No keyword stuffing
+- All standards references must have valid URLs to authoritative sources
+
+## Related
+
+- [Configuring issue templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
+- [Creating a pull request template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)

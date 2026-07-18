@@ -147,9 +147,9 @@ def register(cli, Ctx, pass_ctx):
 # expand - Expand languages
 # ----------------------------------------
     @group.command(name="expand", help="Expand languages (by priority/region/all)")
-    @click.option("--to", "to_n", type=int, help="extension N 种language")
-    @click.option("--region", default=None, help="regionbatchenable")
-    @click.option("--all", "all_", is_flag=True, help="enableallregisterlanguage")
+    @click.option("--to", "to_n", type=int, help="Extend to N languages")
+    @click.option("--region", default=None, help="Batch enable by region")
+    @click.option("--all", "all_", is_flag=True, help="Enable all registered languages")
     @click.pass_obj
     def expand(ctx, to_n, region, all_):
         require_site(ctx)
@@ -320,7 +320,7 @@ def register(cli, Ctx, pass_ctx):
 # cultural - Cultural appropriateness check
 # ----------------------------------------
     @group.command(name="cultural", help="Cultural appropriateness check")
-    @click.option("--check", is_flag=True, help="执行check")
+    @click.option("--check", is_flag=True, help="Perform check")
     @click.option("--lang", default=None)
     @click.option("--all", "all_", is_flag=True)
     @click.pass_obj

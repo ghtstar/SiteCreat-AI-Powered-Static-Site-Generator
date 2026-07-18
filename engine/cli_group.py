@@ -75,8 +75,8 @@ class SiteCreatGroup(click.Group):
         },
         "smart": {
             "deploy": [
-                "sitecreat --site mysite smart deploy --from-text '品description...' --type product",
-                "sitecreat --site mysite smart deploy --from-text '品description...' --type product --perfect",
+                "sitecreat --site mysite smart deploy --from-text 'Product description...' --type product",
+                "sitecreat --site mysite smart deploy --from-text 'Product description...' --type product --perfect",
                 "sitecreat --site mysite smart deploy --from-url 'https://example.com/product' --type product --auto",
             ],
             "batch": [
@@ -199,7 +199,7 @@ class SiteCreatGroup(click.Group):
             ],
             "glossary": [
                 "sitecreat --site mysite i18n glossary --list",
-                "sitecreat --site mysite i18n glossary --add 'Sensor:传感器'",
+                "sitecreat --site mysite i18n glossary --add 'Sensor:Sensor'",
                 "sitecreat --site mysite i18n glossary --import glossary.csv",
             ],
             "adapt": [
@@ -487,7 +487,7 @@ class SiteCreatGroup(click.Group):
             "commands": [
                 ("sitecreat --site mysite i18n enable zh de ja", "Enable multi-language"),
                 ("sitecreat --site mysite i18n translate --all", "Translate all content"),
-                ("sitecreat --site mysite i18n glossary --add 'Sensor:传感器'", "Add glossary term"),
+                ("sitecreat --site mysite i18n glossary --add 'Sensor:Sensor'", "Add glossary term"),
             ],
         },
         {

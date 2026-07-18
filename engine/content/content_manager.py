@@ -1,10 +1,10 @@
-"""engine/content/content_manager.py — content management CRUD
+"""engine/content/content_manager.py — Content Management CRUD
 
-方案 V1.4: ContentManager
-- product/blog/解决方案/闻 CRUD
+Solution V1.4: ContentManager
+- product/blog/solution/news CRUD
 - search/filter/sort/
-- 标签/categorymanage
-- 系列文章manage
+- tag/category management
+- series post management
 - review workflow
 """
 
@@ -19,10 +19,10 @@ import yaml
 from ..core.utils import dump_yaml, ensure_dir, load_yaml, site_path
 
 
-# contenttype
+# Content types
 CONTENT_TYPES = ["product", "blog", "solution", "news", "page"]
 
-# 每种type的base字段
+# Base fields for each type
 BASE_FIELDS = {
     "id": str,
     "slug": str,
@@ -41,7 +41,7 @@ BASE_FIELDS = {
     "source_url": str,
 }
 
-# type特定字段
+# Type-specific fields
 TYPE_FIELDS = {
     "product": {
         "sku": str,
@@ -88,23 +88,23 @@ TYPE_FIELDS = {
 
 
 class ContentManager:
-    """content management器 — CRUD + search + 标签/category + review"""
+    """Content manager — CRUD + search + tags/categories + review"""
 
     def __init__(self, site_name: str):
         self.site_name = site_name
         self.site_dir = site_path(site_name)
         if not self.site_dir.exists():
-            raise FileNotFoundError(f"sitenotexists: {self.site_dir}")
+            raise FileNotFoundError(f"Site not found: {self.site_dir}")
         self.content_dir = ensure_dir(self.site_dir / "content")
 
     # ----------------------------------------
-    # pathhelper
+    # Path helpers
     # ----------------------------------------
 
     def _type_dir(self, content_type: str) -> Path:
         if content_type not in CONTENT_TYPES:
-            raise ValueError(f"知contenttype: {content_type}")
-        # blog 和 news 复, 他加 s
+            raise ValueError(f"Unknown content type: {content_type}")
+        # blog and news are already plural, others add 's'
         dir_name = content_type if content_type.endswith("s") else content_type + "s"
         return ensure_dir(self.content_dir / dir_name)
 
@@ -116,8 +116,8 @@ class ContentManager:
     # ----------------------------------------
 
     def create(self, content_type: str, data: dict, ai_fill: bool = False) -> dict:
-        """createcontent"""
-        # generate ID
+        """Create content"""
+        # Generate ID
         item_id = data.get("id") or data.get("slug") or self._gen_id(content_type)
         data["id"] = item_id
         data["slug"] = data.get("slug", item_id)
@@ -125,12 +125,12 @@ class ContentManager:
         data["created_at"] = datetime.now().isoformat(timespec="seconds")
         data["updated_at"] = data["created_at"]
 
-        # validate
+        # Validate
         self._validate(content_type, data)
 
         path = self._item_path(content_type, item_id)
         if path.exists():
-            raise FileExistsError(f"contentexists: {content_type}/{item_id}")
+            raise FileExistsError(f"Content already exists: {content_type}/{item_id}")
 
         dump_yaml(data, path)
         return {"id": item_id, "type": content_type, "path": str(path), "status": "created"}
@@ -140,7 +140,7 @@ class ContentManager:
     # ----------------------------------------
 
     def get(self, content_type: str, item_id: str) -> Optional[dict]:
-        """get单content"""
+        """Get single content item"""
         path = self._item_path(content_type, item_id)
         if not path.exists():
             return None
@@ -154,7 +154,7 @@ class ContentManager:
         page: int = 1,
         page_size: int = 20,
     ) -> dict:
-        """listcontent(/filter/sort)"""
+        """List content (with filter/sort)"""
         type_dir = self._type_dir(content_type)
         items = []
         for f in sorted(type_dir.glob("*.yaml")):
@@ -162,11 +162,11 @@ class ContentManager:
             if item:
                 items.append(item)
 
-        # filter
+        # Filter
         if filter_expr:
             items = self._apply_filter(items, filter_expr)
 
-        # sort
+        # Sort
         if sort_by:
             reverse = sort_by.startswith("-")
             key = sort_by.lstrip("-")
@@ -189,7 +189,7 @@ class ContentManager:
     # ----------------------------------------
 
     def update(self, content_type: str, item_id: str, updates: dict) -> dict:
-        """updatecontent"""
+        """Update content"""
         item = self.get(content_type, item_id)
         if not item:
             raise FileNotFoundError(f"Content not found: {content_type}/{item_id}")
@@ -205,7 +205,7 @@ class ContentManager:
     def batch_update(
         self, content_type: str, filter_expr: str, field: str, value: Any
     ) -> dict:
-        """batchupdate"""
+        """Batch update"""
         result = self.list(content_type, filter_expr=filter_expr, page_size=10000)
         updated = 0
         for item in result["items"]:
@@ -219,11 +219,11 @@ class ContentManager:
     # ----------------------------------------
 
     def archive(self, content_type: str, item_id: str) -> dict:
-        """归档(软delete)"""
+        """Archive (soft delete)"""
         return self.update(content_type, item_id, {"status": "archived"})
 
     def delete(self, content_type: str, item_id: str, force: bool = False) -> dict:
-        """硬delete"""
+        """Hard delete"""
         path = self._item_path(content_type, item_id)
         if not path.exists():
             raise FileNotFoundError(f"Content not found: {content_type}/{item_id}")
@@ -231,7 +231,7 @@ class ContentManager:
         return {"id": item_id, "type": content_type, "status": "deleted"}
 
     # ----------------------------------------
-    # 发布/review
+    # Publish/Review
     # ----------------------------------------
 
     def submit_review(self, content_type: str, item_id: str) -> dict:
@@ -255,7 +255,7 @@ class ContentManager:
         return self.update(content_type, item_id, {"status": "draft"})
 
     def review_queue(self) -> list:
-        """review队列"""
+        """Review queue"""
         queue = []
         for ct in CONTENT_TYPES:
             result = self.list(ct, filter_expr="status==pending", page_size=1000)
@@ -264,11 +264,11 @@ class ContentManager:
         return queue
 
     # ----------------------------------------
-    # 标签/category
+    # Tags/Categories
     # ----------------------------------------
 
     def add_category(self, content_type: str, name: str) -> dict:
-        """addedcategory"""
+        """Add category"""
         cat_path = self.content_dir / "categories.yaml"
         cats = load_yaml(cat_path) or {}
         ct_cats = cats.setdefault(content_type, [])
@@ -283,7 +283,7 @@ class ContentManager:
         return cats.get(content_type, [])
 
     def merge_tags(self, from_tag: str, to_tag: str) -> dict:
-        """merge标签"""
+        """Merge tags"""
         merged = 0
         for ct in CONTENT_TYPES:
             result = self.list(ct, page_size=10000)
@@ -296,11 +296,11 @@ class ContentManager:
         return {"from": from_tag, "to": to_tag, "merged": merged}
 
     # ----------------------------------------
-    # 系列文章
+    # Series Posts
     # ----------------------------------------
 
     def create_series(self, name: str, slug: str) -> dict:
-        """create系列"""
+        """Create series"""
         series_path = self.content_dir / "series.yaml"
         series = load_yaml(series_path) or {}
         series[slug] = {"name": name, "posts": []}
@@ -308,25 +308,25 @@ class ContentManager:
         return {"slug": slug, "name": name, "status": "created"}
 
     def add_to_series(self, series_slug: str, post_id: str) -> dict:
-        """add系列"""
+        """Add to series"""
         series_path = self.content_dir / "series.yaml"
         series = load_yaml(series_path) or {}
         if series_slug not in series:
-            raise KeyError(f"系列notexists: {series_slug}")
+            raise KeyError(f"Series not found: {series_slug}")
         posts = series[series_slug].setdefault("posts", [])
         if post_id not in posts:
             posts.append(post_id)
             dump_yaml(series, series_path)
-        # updateblog文章的 series 字段
+        # Update blog post's series field
         self.update("blog", post_id, {"series": series_slug, "series_order": len(posts)})
         return {"series": series_slug, "post": post_id, "status": "added"}
 
     # ----------------------------------------
-    # statistics
+    # Statistics
     # ----------------------------------------
 
     def stats(self, content_type: str) -> dict:
-        """contentstatistics"""
+        """Content statistics"""
         result = self.list(content_type, page_size=10000)
         items = result["items"]
         by_status = {}
@@ -348,11 +348,11 @@ class ContentManager:
         }
 
     # ----------------------------------------
-    # import/export
+    # Import/Export
     # ----------------------------------------
 
     def export(self, content_type: str, fmt: str = "json") -> str:
-        """export"""
+        """Export"""
         import json
         result = self.list(content_type, page_size=10000)
         if fmt == "json":
@@ -371,7 +371,7 @@ class ContentManager:
         return ""
 
     def import_items(self, content_type: str, items: list, dry_run: bool = False) -> dict:
-        """batchimport"""
+        """Batch import"""
         imported = 0
         skipped = 0
         for item in items:
@@ -386,23 +386,23 @@ class ContentManager:
         return {"imported": imported, "skipped": skipped, "dry_run": dry_run}
 
     # ----------------------------------------
-    # helper
+    # Helpers
     # ----------------------------------------
 
     def _gen_id(self, content_type: str) -> str:
-        """generate唯一 ID"""
+        """Generate unique ID"""
         import uuid
         return f"{content_type}-{uuid.uuid4().hex[:8]}"
 
     def _validate(self, content_type: str, data: dict) -> None:
-        """validatecontent字段"""
+        """Validate content fields"""
         required = ["title", "slug"]
         for field in required:
             if not data.get(field):
-                raise ValueError(f"缺少必填字段: {field}")
+                raise ValueError(f"Missing required field: {field}")
 
     def _apply_filter(self, items: list, expr: str) -> list:
-        """简单filter表达式: field==value / field!=value / field~=value"""
+        """Simple filter expression: field==value / field!=value / field~=value"""
         if "==" in expr:
             field, value = expr.split("==", 1)
             return [i for i in items if str(i.get(field.strip(), "")) == value.strip()]

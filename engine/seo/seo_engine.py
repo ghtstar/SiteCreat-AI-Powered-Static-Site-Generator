@@ -106,27 +106,27 @@ class SEOEngine:
 
         # checkconfiguration
         if not self.base_url:
-            issues.append({"severity": "high", "issue": "缺少 base_url configuration"})
+            issues.append({"severity": "high", "issue": "Missing base_url configuration"})
             score -= 20
         if not self.config.get("site_name"):
-            issues.append({"severity": "medium", "issue": "缺少 site_name"})
+            issues.append({"severity": "medium", "issue": "Missing site_name"})
             score -= 10
 
         # check sitemap
         sitemap_path = self.site_dir / "dist" / "sitemap.xml"
         if not sitemap_path.exists():
-            issues.append({"severity": "high", "issue": "缺少 sitemap.xml"})
+            issues.append({"severity": "high", "issue": "Missing sitemap.xml"})
             score -= 15
 
         # check robots.txt
         robots_path = self.site_dir / "dist" / "robots.txt"
         if not robots_path.exists():
-            issues.append({"severity": "medium", "issue": "缺少 robots.txt"})
+            issues.append({"severity": "medium", "issue": "Missing robots.txt"})
             score -= 10
 
         # check OG configuration
         if not self.config.get("default_og_image"):
-            issues.append({"severity": "low", "issue": "缺少default OG 图片"})
+            issues.append({"severity": "low", "issue": "Missing default OG image"})
             score -= 5
 
         return {

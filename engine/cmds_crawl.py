@@ -102,10 +102,10 @@ def register(cli, Ctx, pass_ctx):
         }
         emit(ctx, result)
 
-    @group.command(name="sitemap", help="通过 sitemap_index.xml crawlsavecontent")
-    @click.option("--url", required=True, help="target网站的 sitemap_index.xml URL")
-    @click.option("--save-content", is_flag=True, help="将crawlcontentsavesite content directory")
-    @click.option("--no-fetch", is_flag=True, help="仅收集 URL, notcrawlpage content")
+    @group.command(name="sitemap", help="Crawl via sitemap_index.xml and save content")
+    @click.option("--url", required=True, help="Target site's sitemap_index.xml URL")
+    @click.option("--save-content", is_flag=True, help="Save crawled content to site content directory")
+    @click.option("--no-fetch", is_flag=True, help="Collect URLs only, do not crawl page content")
     @click.pass_obj
     def sitemap(ctx, url, save_content, no_fetch):
         require_site(ctx)

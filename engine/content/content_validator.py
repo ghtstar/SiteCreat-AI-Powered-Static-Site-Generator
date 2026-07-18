@@ -1,6 +1,6 @@
-"""engine/content/content_validator.py — content质量validate
+"""engine/content/content_validator.py — Content Quality Validation
 
-ContentValidator — content质量/SEO/compliance/可读性check
+ContentValidator — content quality/SEO/compliance/readability checks
 """
 
 from __future__ import annotations
@@ -9,21 +9,21 @@ from typing import Any
 
 
 class ContentValidator:
-    """content validation器"""
+    """Content validation engine"""
 
-    # validate维度
+    # Validation dimensions
     DIMENSIONS = [
-        "completeness",    # 完整性
+        "completeness",    # Completeness
         "seo",             # SEO
-        "readability",     # 可读性
-        "compliance",      # compliance
-        "i18n",            # 多language
-        "links",           # 链接
-        "images",          # 图片
+        "readability",     # Readability
+        "compliance",      # Compliance
+        "i18n",            # Multi-language
+        "links",           # Links
+        "images",          # Images
     ]
 
     def validate(self, content_type: str, data: dict) -> dict:
-        """全面validate"""
+        """Comprehensive validation"""
         results = {}
         total_score = 0
         for dim in self.DIMENSIONS:
@@ -43,18 +43,18 @@ class ContentValidator:
         }
 
     # ----------------------------------------
-    # 完整性
+    # Completeness
     # ----------------------------------------
 
     def _check_completeness(self, content_type: str, data: dict) -> dict:
-        """完整性check"""
+        """Completeness check"""
         required_fields = ["title", "slug", "description", "body"]
         missing = [f for f in required_fields if not data.get(f)]
         score = max(0, 100 - len(missing) * 25)
         return {
             "score": score,
             "missing_fields": missing,
-            "issues": [f"缺少必填字段: {f}" for f in missing],
+            "issues": [f"Missing required field: {f}" for f in missing],
         }
 
     # ----------------------------------------
@@ -68,137 +68,137 @@ class ContentValidator:
 
         title = data.get("title", "")
         if len(title) < 10:
-            issues.append("title过短(suggest 10-60 字符)")
+            issues.append("Title too short (suggest 10-60 characters)")
             score -= 15
         if len(title) > 60:
-            issues.append("title过长(suggest 10-60 字符)")
+            issues.append("Title too long (suggest 10-60 characters)")
             score -= 10
 
         desc = data.get("description", "")
         if len(desc) < 50:
-            issues.append("description过短(suggest 50-160 字符)")
+            issues.append("Description too short (suggest 50-160 characters)")
             score -= 15
         if len(desc) > 160:
-            issues.append("description过长(suggest 50-160 字符)")
+            issues.append("Description too long (suggest 50-160 characters)")
             score -= 10
 
         body = data.get("body", "")
         if len(body) < 300:
-            issues.append("正文content过少(suggest至少 300 字符)")
+            issues.append("Body content too short (suggest at least 300 characters)")
             score -= 20
 
         keywords = data.get("keywords", data.get("tags", []))
         if not keywords:
-            issues.append("缺少keywords/标签")
+            issues.append("Missing keywords/tags")
             score -= 10
 
         return {"score": max(0, score), "issues": issues}
 
     # ----------------------------------------
-    # 可读性
+    # Readability
     # ----------------------------------------
 
     def _check_readability(self, content_type: str, data: dict) -> dict:
-        """可读性check"""
+        """Readability check"""
         body = data.get("body", "")
         issues = []
         score = 100
 
         if not body:
-            return {"score": 0, "issues": ["正文content"]}
+            return {"score": 0, "issues": ["No body content"]}
 
-        # 段落check
+        # Paragraph check
         paragraphs = body.split("\n\n")
         if len(paragraphs) < 3:
-            issues.append("段落过少, suggest段")
+            issues.append("Too few paragraphs, suggest more")
             score -= 10
 
-        # 句长度
+        # Sentence length
         sentences = body.replace(". ", ".").replace("! ", "!").replace("? ", "?").split(".")
         long_sentences = [s for s in sentences if len(s.strip()) > 200]
         if long_sentences:
-            issues.append(f"{len(long_sentences)} 过长句")
+            issues.append(f"{len(long_sentences)} long sentences")
             score -= 15
 
-        # title层级
+        # Heading hierarchy
         headings = [line for line in body.split("\n") if line.startswith("#")]
         if len(headings) < 2:
-            issues.append("缺少title层级结构")
+            issues.append("Missing heading hierarchy")
             score -= 10
 
         return {"score": max(0, score), "issues": issues}
 
     # ----------------------------------------
-    # compliance
+    # Compliance
     # ----------------------------------------
 
     def _check_compliance(self, content_type: str, data: dict) -> dict:
-        """compliancecheck"""
+        """Compliance check"""
         issues = []
         score = 100
         body = data.get("body", "")
 
-        # PII detect
-        pii_patterns = ["@", "phone", "身份证", "passport"]
+        # PII detection
+        pii_patterns = ["@", "phone", "ID card", "passport"]
         for pattern in pii_patterns:
             if pattern.lower() in body.lower():
-                issues.append(f"可能include PII: {pattern}")
+                issues.append(f"May contain PII: {pattern}")
                 score -= 15
 
-        # copyright notice
+        # Copyright notice
         if "copyright" not in body.lower() and "©" not in body:
-            issues.append("suggestaddcopyright notice")
+            issues.append("Suggest adding copyright notice")
             score -= 5
 
         return {"score": max(0, score), "issues": issues}
 
     # ----------------------------------------
-    # 多language
+    # Multi-language
     # ----------------------------------------
 
     def _check_i18n(self, content_type: str, data: dict) -> dict:
-        """多languagecheck"""
+        """Multi-language check"""
         issues = []
         score = 100
 
         translations = data.get("translations", {})
         if not translations:
-            issues.append("translationcontent")
+            issues.append("No translation content")
             score -= 30
 
         return {"score": max(0, score), "issues": issues}
 
     # ----------------------------------------
-    # 链接
+    # Links
     # ----------------------------------------
 
     def _check_links(self, content_type: str, data: dict) -> dict:
-        """链接check"""
+        """Link check"""
         issues = []
         score = 100
         body = data.get("body", "")
 
-        # 内部链接
+        # Internal links
         import re
         internal_links = re.findall(r"\[.*?\]\((/.*?)\)", body)
         if len(internal_links) < 2:
-            issues.append("内部链接过少")
+            issues.append("Too few internal links")
             score -= 10
 
-        # 部链接
+        # External links
         external_links = re.findall(r"\[.*?\]\((https?://.*?)\)", body)
         if not external_links:
-            issues.append("部链接(suggestadd权威source)")
+            issues.append("No external links (suggest adding authoritative sources)")
             score -= 5
 
         return {"score": max(0, score), "issues": issues, "internal_count": len(internal_links), "external_count": len(external_links)}
 
     # ----------------------------------------
-    # 图片
+    # Images
     # ----------------------------------------
 
     def _check_images(self, content_type: str, data: dict) -> dict:
-        """图片check"""
+        """Image check"""
         issues = []
         score = 100
 
@@ -210,19 +210,19 @@ class ContentValidator:
         all_images = images + body_images
 
         if not all_images:
-            issues.append("图片content")
+            issues.append("No image content")
             score -= 20
 
-        # alt attributecheck(simplify)
+        # Alt attribute check (simplified)
         images_without_alt = re.findall(r"!\[\]\((.*?)\)", body)
         if images_without_alt:
-            issues.append(f"{len(images_without_alt)} 张图片缺少 alt attribute")
+            issues.append(f"{len(images_without_alt)} images missing alt attribute")
             score -= 10
 
         return {"score": max(0, score), "issues": issues, "image_count": len(all_images)}
 
     # ----------------------------------------
-    # helper
+    # Helpers
     # ----------------------------------------
 
     def _collect_issues(self, results: dict) -> list:

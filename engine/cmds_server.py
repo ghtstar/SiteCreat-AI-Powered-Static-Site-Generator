@@ -187,7 +187,7 @@ echo 'Provisioning completed.'
 
     @group.command(name="ssh-copy-id", help="Upload public key")
     @click.option("--server", required=True)
-    @click.option("--key", help="密钥name")
+    @click.option("--key", help="Key name")
     @click.pass_obj
     def ssh_copy_id(ctx, server, key):
         require_site(ctx)
@@ -577,7 +577,7 @@ enabled = true
 
     @group.command(name="cdn-purge", help="Purge CDN cache")
     @click.option("--server", required=True)
-    @click.option("--url", help="单 URL")
+    @click.option("--url", help="Single URL")
     @click.pass_obj
     def cdn_purge(ctx, server, url):
         require_site(ctx)

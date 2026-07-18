@@ -95,8 +95,8 @@ def register(cli, Ctx, pass_ctx):
         require_site(ctx)
         if generate:
             emails = [
-                {"to": "editor@techblog.com", "subject": "关于 API manage的客座文章", "template": "guest_post", "status": "draft"},
-                {"to": "webmaster@resource.com", "subject": "资sourcepageupdatesuggest", "template": "resource_page", "status": "draft"},
+                {"to": "editor@techblog.com", "subject": "Guest post about API management", "template": "guest_post", "status": "draft"},
+                {"to": "webmaster@resource.com", "subject": "Resource page update suggestion", "template": "resource_page", "status": "draft"},
             ]
             emit(ctx, {"action": "generate", "emails": emails})
         elif track:

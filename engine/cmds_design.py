@@ -1,8 +1,8 @@
-"""engine/cmds_design.py — design command组(design system)
+"""engine/cmds_design.py — Design command group (design system)
 
-方案 V1.1 §5: design system
-- 集成 StyleOptimizer generate CSS
-- local YAML 存储设计令牌
+Design System V1.1 §5:
+- Integrated StyleOptimizer for CSS generation
+- Local YAML storage for design tokens
 - support www.moduleslink.com sitevalidate
 """
 
@@ -111,20 +111,20 @@ def register(cli, Ctx, pass_ctx):
             issues.append({
                 "type": "color_contrast",
                 "severity": "info",
-                "message": "suggestuse WCAG AA standardvalidatecolor对比度",
+                "message": "Suggest using WCAG AA standard to validate color contrast",
             })
-        # fontcheck
+        # font check
         typo = tokens.get("typography", {})
         if not typo.get("font_family"):
-            issues.append({"type": "missing_font", "severity": "high", "message": "缺少font定义"})
-        # 间距systemcheck
+            issues.append({"type": "missing_font", "severity": "high", "message": "Missing font definition"})
+        # spacing system check
         spacing = tokens.get("spacing", {})
         if len(spacing) < 4:
-            issues.append({"type": "insufficient_spacing", "severity": "medium", "message": "间距systemnot完整"})
-        # 断点check
+            issues.append({"type": "insufficient_spacing", "severity": "medium", "message": "Spacing system incomplete"})
+        # breakpoint check
         bps = tokens.get("breakpoints", {})
         if len(bps) < 3:
-            issues.append({"type": "insufficient_breakpoints", "severity": "medium", "message": "response式断点insufficient"})
+            issues.append({"type": "insufficient_breakpoints", "severity": "medium", "message": "Responsive breakpoints insufficient"})
         # statistics
         stats = {
             "colors_count": len(colors),
@@ -222,9 +222,9 @@ def register(cli, Ctx, pass_ctx):
             html += f"<div style='background: {value}; padding: 1rem; border-radius: 4px; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.5);'>{name}<br><small>{value}</small></div>\n"
         html += "</div>\n"
         # font
-        html += f"<h2>font</h2>\n<p style='font-family: {tokens.get('typography', {}).get('font_family', 'sans-serif')};'>example文本 - The quick brown fox jumps over the lazy dog</p>\n"
-        # 间距
-        html += "<h2>间距</h2>\n"
+        html += f"<h2>Font</h2>\n<p style='font-family: {tokens.get('typography', {}).get('font_family', 'sans-serif')};'>Example text - The quick brown fox jumps over the lazy dog</p>\n"
+        # spacing
+        html += "<h2>Spacing</h2>\n"
         for name, value in tokens.get("spacing", {}).items():
             html += f"<div style='margin-bottom: 4px;'><span style='display: inline-block; width: {value}; height: 20px; background: #1a73e8;'></span> {name}: {value}</div>\n"
         html += "</body>\n</html>"
@@ -242,9 +242,9 @@ def register(cli, Ctx, pass_ctx):
             },
         })
 
-    @group.command(name="export", help="export设计令牌")
+    @group.command(name="export", help="Export design tokens")
     @click.option("--format", "format_", default="json", type=click.Choice(["json", "yaml", "css"]))
-    @click.option("--output", "output", help="输出filepath")
+    @click.option("--output", "output", help="Output file path")
     @click.pass_obj
     def export(ctx, format_, output):
         require_site(ctx)
@@ -272,12 +272,12 @@ def register(cli, Ctx, pass_ctx):
             "size_bytes": len(content.encode("utf-8")),
         })
 
-    @group.command(name="palette", help="configuration配色方案")
-    @click.option("--primary", help="primary color")
-    @click.option("--secondary", help="helper色")
-    @click.option("--accent", help="强调色")
-    @click.option("--background", help="background color")
-    @click.option("--text", help="文字色")
+    @group.command(name="palette", help="Configure color palette")
+    @click.option("--primary", help="Primary color")
+    @click.option("--secondary", help="Secondary color")
+    @click.option("--accent", help="Accent color")
+    @click.option("--background", help="Background color")
+    @click.option("--text", help="Text color")
     @click.pass_obj
     def palette(ctx, primary, secondary, accent, background, text):
         require_site(ctx)
@@ -301,11 +301,11 @@ def register(cli, Ctx, pass_ctx):
         dump_yaml(tokens, _tokens_path(ctx))
         emit(ctx, {"status": "updated", "updates": updates, "colors": tokens["colors"]})
 
-    @group.command(name="typography", help="configurationfont排版")
-    @click.option("--headings", help="titlefont")
-    @click.option("--body", help="正文font")
-    @click.option("--base-size", help="base字号")
-    @click.option("--line-height", help="行高")
+    @group.command(name="typography", help="Configure font typography")
+    @click.option("--headings", help="Heading font")
+    @click.option("--body", help="Body font")
+    @click.option("--base-size", help="Base font size")
+    @click.option("--line-height", help="Line height")
     @click.pass_obj
     def typography(ctx, headings, body, base_size, line_height):
         require_site(ctx)

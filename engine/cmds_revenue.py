@@ -117,7 +117,7 @@ def register(cli, Ctx, pass_ctx):
             roi_pct = (net / cost * 100) if cost > 0 else 0
             emit(ctx, {"period": period, "revenue": rev, "cost": cost, "net": net, "roi_percent": round(roi_pct, 2)})
 
-    @group.command(name="cac", help="获客成本analyze")
+    @group.command(name="cac", help="Customer acquisition cost analysis")
     @click.option("--period")
     @click.pass_obj
     def cac(ctx, period):
@@ -129,7 +129,7 @@ def register(cli, Ctx, pass_ctx):
         cac = (marketing_cost / new_customers) if new_customers > 0 else 0
         emit(ctx, {"period": period, "marketing_cost": marketing_cost, "new_customers": new_customers, "cac": round(cac, 2)})
 
-    @group.command(name="ltv", help="客户终身价值")
+    @group.command(name="ltv", help="Customer lifetime value")
     @click.option("--period")
     @click.pass_obj
     def ltv(ctx, period):
@@ -141,7 +141,7 @@ def register(cli, Ctx, pass_ctx):
             return
         total_rev = sum(c.get("total_revenue", 0) for c in customers)
         avg_ltv = total_rev / len(customers)
-        # 简单预测: 平均客户寿命 24 月
+        # Simple prediction: Average customer lifetime 24 months
         monthly_avg = avg_ltv / 24 if avg_ltv > 0 else 0
         emit(ctx, {
             "period": period,
@@ -245,7 +245,7 @@ def register(cli, Ctx, pass_ctx):
         else:
             emit(ctx, {"suggestions": suggestions})
 
-    @group.command(name="report", help="效益report generation")
+    @group.command(name="report", help="Performance report generation")
     @click.option("--period", default="30d")
     @click.option("--format", "format_", default='text', type=click.Choice(["text", "json", "yaml"]))
     @click.pass_obj
@@ -273,15 +273,15 @@ def register(cli, Ctx, pass_ctx):
         elif format_ == "yaml":
             click.echo(yaml.dump(report, allow_unicode=True, default_flow_style=False))
         else:
-            click.echo(f"=== 效益report ({period}) ===")
-            click.echo(f"site: {ctx.site}")
-            click.echo(f"营收: ${rev:,.2f}")
-            click.echo(f"成本: ${cost:,.2f}")
-            click.echo(f"净利: ${net:,.2f}")
+            click.echo(f"=== Performance Report ({period}) ===")
+            click.echo(f"Site: {ctx.site}")
+            click.echo(f"Revenue: ${rev:,.2f}")
+            click.echo(f"Cost: ${cost:,.2f}")
+            click.echo(f"Net Profit: ${net:,.2f}")
             click.echo(f"ROI:  {roi_pct:.2f}%")
-            click.echo(f"记录: {len(records)}")
+            click.echo(f"Records: {len(records)}")
 
-    @group.command(name="attribution", help="归因analyze")
+    @group.command(name="attribution", help="Attribution analysis")
     @click.option("--model", default="last-touch", type=click.Choice(["first-touch", "last-touch", "linear", "time-decay"]))
     @click.pass_obj
     def attribution(ctx, model):
@@ -312,8 +312,8 @@ def register(cli, Ctx, pass_ctx):
                     channel_credit[ch] = channel_credit.get(ch, 0) + c.get("total_revenue", 0) * w / 100
         emit(ctx, {"model": model, "channel_credit": channel_credit, "customers_analyzed": len(customers)})
 
-    @group.command(name="forecast", help="收入预测")
-    @click.option("--period", default="30d", help="based onhistorydata期间")
+    @group.command(name="forecast", help="Revenue forecast")
+    @click.option("--period", default="30d", help="Period based on historical data")
     @click.pass_obj
     def forecast(ctx, period):
         require_site(ctx)
@@ -321,9 +321,9 @@ def register(cli, Ctx, pass_ctx):
         records = _filter_period(data.get("records", []), period)
         rev = [r.get("amount", 0) for r in records if r.get("type") == "revenue"]
         if not rev:
-            emit(ctx, {"period": period, "forecast_30d": 0, "message": "historydata"})
+            emit(ctx, {"period": period, "forecast_30d": 0, "message": "No historical data"})
             return
-        # 简单线性预测: 平均值 * 30
+        # Simple linear forecast: Average * 30
         daily_avg = sum(rev) / max(1, len(set(r.get("date", "") for r in records)))
         forecast_30d = daily_avg * 30
         forecast_90d = daily_avg * 90
@@ -333,5 +333,5 @@ def register(cli, Ctx, pass_ctx):
             "daily_avg": round(daily_avg, 2),
             "forecast_30d": round(forecast_30d, 2),
             "forecast_90d": round(forecast_90d, 2),
-            "growth_rate_percent": 15.0,  # hypothesis增长率
+            "growth_rate_percent": 15.0,  # Hypothesized growth rate
         })
