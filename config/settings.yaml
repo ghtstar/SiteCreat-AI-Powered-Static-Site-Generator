@@ -1,0 +1,107 @@
+site: null
+lang: null
+region: null
+debug: false
+no_ai: false
+dry_run: false
+verbose: false
+quiet: false
+perfect: false
+auto: false
+format: text
+build:
+  incremental: true
+  force: false
+  minify: true
+  image_format: webp
+  lazy_load: true
+serve:
+  port: 3000
+  hot: false
+deploy:
+  method: rsync
+  default_target: production
+  targets:
+    production:
+      host: null
+      user: null
+      port: 22
+      path: /var/www/html
+      ssh_key: null
+      url: null
+      exclude:
+      - .git
+      - .sitecreat
+      - '*.log'
+      delete: true
+    staging:
+      host: null
+      user: null
+      port: 22
+      path: /var/www/staging
+      ssh_key: null
+      url: null
+      exclude:
+      - .git
+      - .sitecreat
+      - '*.log'
+      delete: true
+  s3:
+    bucket: null
+    region: null
+    prefix: ''
+    cloudfront: null
+    cache_control:
+      html: public, max-age=3600
+      assets: public, max-age=31536000
+  post_deploy:
+    notify: null
+    health_check: true
+    cache_purge: false
+    reload_cmd: null
+  ssl:
+    auto_renew: true
+    cert_path: null
+    key_path: null
+    redirect_http: true
+  cdn:
+    provider: null
+    zone_id: null
+    purge_on_deploy: false
+color:
+  default_regions:
+  - cn
+  - jp
+  - kr
+  - de
+  - fr
+  - es
+  - us
+  - br
+  - sa
+  - ir
+  holiday_auto: true
+design:
+  template: null
+  template_dir: templates/local
+fix:
+  scope: all
+  backup: true
+ai:
+  provider: null
+  model: null
+  max_tokens: 4000
+  temperature: 0.7
+  cost_limit: 1.0
+hybrid:
+  default_level: auto
+  cache_enabled: true
+paths:
+  sites_dir: sites
+  data_dir: data
+  output_dir: output
+  out_dir: out
+  cache_dir: .sitecreat/cache
+logging:
+  level: info
+  file: null

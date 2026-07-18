@@ -1,0 +1,73 @@
+# AI enginerule
+# Source: Plan document §21.3 GEO generate式engineoptimize
+
+rules:
+  - id: "AIE-001"
+    category: "ai_engine"
+    severity: "critical"
+    name: "llms.txt fileexists性"
+    check: "网站根directory必须有 llms.txt file"
+    fix: "generate llms.txt file"
+
+  - id: "AIE-002"
+    category: "ai_engine"
+    severity: "critical"
+    name: "事实cardmark"
+    check: "关键事实应有structured Fact Card mark"
+    fix: "add Fact Card 微格式"
+
+  - id: "AIE-003"
+    category: "ai_engine"
+    severity: "warning"
+    name: "Schema.org structureddata"
+    check: "allpage应有适当的 Schema.org mark"
+    fix: "add JSON-LD structureddata"
+
+  - id: "AIE-004"
+    category: "ai_engine"
+    severity: "warning"
+    name: "AI engine可见性"
+    check: "robots.txt not应屏蔽 AI searchengine"
+    fix: " robots.txt 允许 AI enginecrawl"
+
+  - id: "AIE-005"
+    category: "ai_engine"
+    severity: "info"
+    name: "referencetrackconfiguration"
+    check: "应有机制track AI engine的reference情况"
+    fix: "enable GEO monitor"
+
+  - id: "AIE-006"
+    category: "ai_engine"
+    severity: "warning"
+    name: "content可reference性"
+    check: "content应structured以便 AI enginereference"
+    fix: "use清晰的title层级和事实段落"
+
+  - id: "AIE-007"
+    category: "ai_engine"
+    severity: "info"
+    name: "competitor AI 可见性对比"
+    check: "应定期与competitor AI engine的可见性对比"
+    fix: "run geo competitor analyze"
+
+  - id: "AIE-008"
+    category: "ai_engine"
+    severity: "critical"
+    name: "AI enginesubmit"
+    check: "网站应submit主流 AI searchengine"
+    fix: "use geo submit submit"
+
+  - id: "AIE-009"
+    category: "ai_engine"
+    severity: "warning"
+    name: "FAQ structureddata"
+    check: "FAQ page应有 FAQPage Schema.org mark"
+    fix: "add FAQPage JSON-LD"
+
+  - id: "AIE-010"
+    category: "ai_engine"
+    severity: "info"
+    name: "content权威性信号"
+    check: "content应include权威性信号(作/source/日期)"
+    fix: "add作info和referencesource"

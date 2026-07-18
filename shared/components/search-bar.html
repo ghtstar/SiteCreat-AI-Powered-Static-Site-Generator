@@ -1,0 +1,24 @@
+<!-- Component: Search Bar -->
+<!-- Usage: <!-- @import: search-bar --> -->
+<div class="search-bar" role="search">
+  <form action="/search/" method="get" class="search-form">
+    <label for="search-input" class="sr-only" data-i18n="search_label">Search</label>
+    <input
+      type="search"
+      id="search-input"
+      name="q"
+      class="search-input"
+      placeholder="{{search_placeholder}}"
+      aria-label="Search"
+      autocomplete="off"
+      data-search-index="/search-index.json"
+    >
+    <button type="submit" class="search-submit" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+  </form>
+  <div class="search-results" id="search-results" hidden></div>
+</div>

@@ -1,0 +1,74 @@
+# SEO rule library — SiteCreat
+# Adaptive check rules for rule engine
+
+rules:
+  - id: seo-001
+    name: meta-description-required
+    category: seo
+    severity: critical
+    description: "Every page must have a meta description"
+    check: "html.contains('name=\"description\"')"
+    fix: "auto-generate from first 160 chars of content"
+
+  - id: seo-002
+    name: title-length
+    category: seo
+    severity: warning
+    description: "Title length should be between 30-60 characters"
+    check: "30 <= len(title) <= 60"
+
+  - id: seo-003
+    name: canonical-required
+    category: seo
+    severity: critical
+    description: "Every page must have a canonical tag"
+    check: "html.contains('rel=\"canonical\"')"
+
+  - id: seo-004
+    name: hreflang-complete
+    category: seo
+    severity: critical
+    description: "hreflang tags must cover all languages + x-default"
+    check: "hreflang_count >= language_count + 1"
+
+  - id: seo-005
+    name: schema-org-required
+    category: seo
+    severity: warning
+    description: "Pages should include Schema.org JSON-LD"
+    check: "html.contains('application/ld+json')"
+
+  - id: seo-006
+    name: sitemap-exists
+    category: seo
+    severity: critical
+    description: "sitemap_index.xml must exist"
+    check: "file_exists('sitemap_index.xml')"
+
+  - id: seo-007
+    name: robots-txt-exists
+    category: seo
+    severity: critical
+    description: "robots.txt must exist and include Sitemap directive"
+    check: "file_exists('robots.txt') and file_contains('robots.txt', 'Sitemap:')"
+
+  - id: seo-008
+    name: open-graph-complete
+    category: seo
+    severity: warning
+    description: "OG tags should be complete (title, description, url, image)"
+    check: "all(x in html for x in ['og:title', 'og:description', 'og:url', 'og:image'])"
+
+  - id: seo-009
+    name: url-lowercase
+    category: seo
+    severity: warning
+    description: "URLs should be all lowercase"
+    check: "url == url.lower()"
+
+  - id: seo-010
+    name: keyword-density
+    category: seo
+    severity: info
+    description: "Keyword density should be between 0.5%-2.5%"
+    check: "0.5 <= density <= 2.5"

@@ -1,0 +1,64 @@
+# performance rules库 — SiteCreat
+
+rules:
+  - id: perf-001
+    name: lighthouse-performance
+    category: performance
+    severity: critical
+    description: "Lighthouse Performance 应 >= 90"
+    check: "lighthouse.performance >= 90"
+    target: 90
+
+  - id: perf-002
+    name: lcp
+    category: performance
+    severity: critical
+    description: "LCP (Largest Contentful Paint) 应 <= 2.5s"
+    check: "lcp <= 2.5"
+    target: 2.5
+    unit: seconds
+
+  - id: perf-003
+    name: cls
+    category: performance
+    severity: critical
+    description: "CLS (Cumulative Layout Shift) 应 <= 0.1"
+    check: "cls <= 0.1"
+    target: 0.1
+
+  - id: perf-004
+    name: inp
+    category: performance
+    severity: warning
+    description: "INP (Interaction to Next Paint) 应 <= 200ms"
+    check: "inp <= 200"
+    target: 200
+    unit: ms
+
+  - id: perf-005
+    name: html-minified
+    category: performance
+    severity: warning
+    description: "HTML 应compress"
+    check: "html_minified == true"
+
+  - id: perf-006
+    name: css-minified
+    category: performance
+    severity: warning
+    description: "CSS 应compress"
+    check: "css_minified == true"
+
+  - id: perf-007
+    name: js-deferred
+    category: performance
+    severity: warning
+    description: "非关键 JS 应use defer  async"
+    check: "script_has_defer or script_has_async"
+
+  - id: perf-008
+    name: image-optimized
+    category: performance
+    severity: warning
+    description: "图片应use WebP + lazy load"
+    check: "image_format == 'webp' and lazy_load == true"

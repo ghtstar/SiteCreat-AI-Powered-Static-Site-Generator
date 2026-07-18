@@ -1,0 +1,10 @@
+/* SaaS Theme — Component Styles (Dark Mode) */
+.pricing-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.pricing-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+.pricing-card.featured { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.feature-item { background: var(--color-surface); padding: 1.5rem; border-radius: var(--radius-md); }
+.testimonial-card { background: var(--color-surface); border-radius: var(--radius-lg); padding: 2rem; }
+.cta-banner { background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); border-radius: var(--radius-lg); padding: 3rem; text-align: center; color: #fff; }
+.nav-main { height: var(--header-height); background: rgba(15,23,42,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border); position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.site-footer { background: #020617; color: var(--color-text-secondary); padding: 3rem 2rem; }

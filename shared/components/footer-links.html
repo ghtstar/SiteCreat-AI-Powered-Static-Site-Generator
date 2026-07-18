@@ -1,0 +1,40 @@
+<!-- Component: Footer Links -->
+<!-- Usage: <!-- @import: footer-links --> -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <h3 data-i18n="footer_about">About</h3>
+        <p data-i18n="footer_about_desc">{{site_description}}</p>
+      </div>
+      <div class="footer-col footer-products">
+        <h3 data-i18n="footer_products">Products</h3>
+        <ul>
+          <li><a href="/products/" data-i18n="footer_all_products">All Products</a></li>
+          {{#each product_categories}}
+          <li><a href="{{this.url}}">{{this.name}}</a></li>
+          {{/each}}
+        </ul>
+      </div>
+      <div class="footer-col footer-links">
+        <h3 data-i18n="footer_links">Links</h3>
+        <ul>
+          <li><a href="/about/" data-i18n="nav_about">About</a></li>
+          <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
+          <li><a href="/contact/" data-i18n="nav_contact">Contact</a></li>
+          <li><a href="/privacy/" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="/terms/" data-i18n="footer_terms">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h3 data-i18n="footer_contact">Contact</h3>
+        <p>{{contact_email}}</p>
+        <p>{{contact_phone}}</p>
+        <p>{{contact_address}}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{year}} {{site_name}}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

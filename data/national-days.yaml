@@ -1,0 +1,51 @@
+# 各国国庆日配色方案
+# Source: Plan document §23.1.2 national_days
+
+national_days:
+  - { country: "国", code: "cn", date: "10-01", colors: ["#DE2910", "#FFDE00"] }
+  - { country: "美国", code: "us", date: "07-04", colors: ["#B22234", "#FFFFFF", "#3C3B6E"] }
+  - { country: "德国", code: "de", date: "10-03", colors: ["#000000", "#DD0000", "#FFCE00"] }
+  - { country: "法国", code: "fr", date: "07-14", colors: ["#0055A4", "#FFFFFF", "#EF4135"] }
+  - { country: "日本", code: "jp", date: "02-11", colors: ["#FFFFFF", "#BC002D"] }
+  - { country: "韩国", code: "kr", date: "10-03", colors: ["#FFFFFF", "#CD2E3A", "#0047A0"] }
+  - { country: "India", code: "in", date: "01-26", colors: ["#FF9933", "#FFFFFF", "#138808"] }
+  - { country: "Russia", code: "ru", date: "06-12", colors: ["#FFFFFF", "#0039A6", "#D52B1E"] }
+  - { country: "巴西", code: "br", date: "09-07", colors: ["#009C3B", "#FFDF00", "#002776"] }
+  - { country: "Netherlands", code: "nl", date: "04-27", colors: ["#FF6600"] }
+  - { country: "Ireland", code: "ie", date: "03-17", colors: ["#009A44", "#FF883E", "#FFFFFF"] }
+  - { country: "墨西哥", code: "mx", date: "09-16", colors: ["#006847", "#FFFFFF", "#CE1126"] }
+  - { country: "Indonesia", code: "id", date: "08-17", colors: ["#FF0000", "#FFFFFF"] }
+  - { country: "土耳", code: "tr", date: "10-29", colors: ["#E30A17", "#FFFFFF"] }
+  - { country: "Saudi Arabia", code: "sa", date: "09-23", colors: ["#006C35", "#FFFFFF"] }
+  - { country: "UAE", code: "ae", date: "12-02", colors: ["#00732F", "#FFFFFF", "#000000", "#FF0000"] }
+  - { country: "泰国", code: "th", date: "12-05", colors: ["#A51931", "#F4F5F0", "#2D2A4A"] }
+  - { country: "越南", code: "vn", date: "09-02", colors: ["#DA251D", "#FFFF00"] }
+  - { country: "加坡", code: "sg", date: "08-09", colors: ["#ED2939", "#FFFFFF"] }
+  - { country: "澳大利亚", code: "au", date: "01-26", colors: ["#012169", "#FFFFFF", "#E4002B"] }
+  - { country: "加拿大", code: "ca", date: "07-01", colors: ["#FF0000", "#FFFFFF"] }
+  - { country: "西班牙", code: "es", date: "10-12", colors: ["#AA151B", "#F1BF00"] }
+  - { country: "意大利", code: "it", date: "06-02", colors: ["#009246", "#FFFFFF", "#CE2B37"] }
+  - { country: "英国", code: "gb", date: "06-02", colors: ["#012169", "#FFFFFF", "#C8102E"] }
+  - { country: "Sweden", code: "se", date: "06-06", colors: ["#006AA7", "#FECC00"] }
+  - { country: "Switzerland", code: "ch", date: "08-01", colors: ["#FF0000", "#FFFFFF"] }
+  - { country: "Poland", code: "pl", date: "05-03", colors: ["#FFFFFF", "#DC143C"] }
+  - { country: "Finland", code: "fi", date: "12-06", colors: ["#FFFFFF", "#003580"] }
+  - { country: "Norway", code: "no", date: "05-17", colors: ["#ED2939", "#FFFFFF", "#002664"] }
+  - { country: "Denmark", code: "dk", date: "06-05", colors: ["#C8102E", "#FFFFFF"] }
+  - { country: "比利时", code: "be", date: "07-21", colors: ["#000000", "#FAE042", "#ED2939"] }
+  - { country: "Portugal", code: "pt", date: "06-10", colors: ["#006600", "#FF0000"] }
+  - { country: "Greece", code: "gr", date: "03-25", colors: ["#0D5EAF", "#FFFFFF"] }
+  - { country: "Czech", code: "cz", date: "10-28", colors: ["#FFFFFF", "#D7141A", "#11457E"] }
+  - { country: "Hungary", code: "hu", date: "10-23", colors: ["#CE2939", "#FFFFFF", "#477050"] }
+  - { country: "Romania", code: "ro", date: "12-01", colors: ["#002B7F", "#FCD116", "#CE1126"] }
+  - { country: "Ukraine", code: "ua", date: "08-24", colors: ["#0057B7", "#FFD700"] }
+  - { country: "埃及", code: "eg", date: "07-23", colors: ["#CE1126", "#FFFFFF", "#000000"] }
+  - { country: "南非", code: "za", date: "04-27", colors: ["#007A4D", "#FFFFFF", "#000000", "#FFB612", "#DE3831", "#002395"] }
+  - { country: "尼日利亚", code: "ng", date: "10-01", colors: ["#008751", "#FFFFFF", "#008751"] }
+  - { country: "阿根廷", code: "ar", date: "05-25", colors: ["#75AADB", "#FFFFFF", "#75AADB"] }
+  - { country: "Chile", code: "cl", date: "09-18", colors: ["#0039A6", "#FFFFFF", "#D52B1E"] }
+  - { country: "Colombia", code: "co", date: "07-20", colors: ["#FCD116", "#003893", "#CE1126"] }
+  - { country: "Peru", code: "pe", date: "07-28", colors: ["#D91023", "#FFFFFF", "#D91023"] }
+  - { country: "Philippines", code: "ph", date: "06-12", colors: ["#0038A8", "#CE1126", "#FFFFFF"] }
+  - { country: "马西亚", code: "my", date: "08-31", colors: ["#FFCC00", "#FFFFFF", "#FF0000", "#000080", "#FF6600"] }
+  - { country: "以色列", code: "il", date: "05-14", colors: ["#FFFFFF", "#0038B8"] }

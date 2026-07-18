@@ -1,0 +1,151 @@
+# region化layout adaptationconfiguration
+# Source: Plan document §23.2 region化layout adaptationengine
+
+layout_regional:
+  layout_preferences:
+    north_america:
+      regions: ["en-US", "en-CA"]
+      info_density: "low"
+      navigation: "simple"
+      cta_style: "direct"
+      hero_section: "large"
+      product_display: "card"
+      contact_form: "minimal"
+      social_proof: "prominent"
+      chat_widget: "optional"
+      font_size_base: "16px"
+      line_height: 1.6
+      section_spacing: "64px"
+
+    europe_west:
+      regions: ["de", "fr", "nl", "be", "at", "ch"]
+      info_density: "high"
+      navigation: "detailed"
+      cta_style: "professional"
+      hero_section: "medium"
+      product_display: "table"
+      contact_form: "detailed"
+      social_proof: "certifications"
+      chat_widget: "optional"
+      font_size_base: "15px"
+      line_height: 1.5
+      section_spacing: "48px"
+      special:
+        de: "GDPR同意banner必须首屏"
+        fr: "法语translation必须professional术语"
+
+    europe_north:
+      regions: ["sv", "da", "no", "fi"]
+      info_density: "medium"
+      navigation: "minimal"
+      cta_style: "subtle"
+      hero_section: "medium"
+      product_display: "card"
+      contact_form: "minimal"
+      social_proof: "sustainability"
+      font_size_base: "16px"
+      line_height: 1.6
+      section_spacing: "56px"
+
+    east_asia:
+      regions: ["zh-CN", "zh-TW", "ja", "ko"]
+      info_density: "very_high"
+      navigation: "multi_level"
+      cta_style: "urgency"
+      hero_section: "compact"
+      product_display: "list"
+      contact_form: "comprehensive"
+      social_proof: "trust_badges"
+      chat_widget: "always"
+      font_size_base: "14px"
+      line_height: 1.7
+      section_spacing: "40px"
+      special:
+        zh-CN: "需要ICP备案号显示"
+        ja: "Japanese混排需要特殊排版process"
+        ko: "Korean音块需要适当字间距"
+
+    middle_east:
+      regions: ["ar"]
+      info_density: "medium"
+      navigation: "rtl"
+      cta_style: "relationship"
+      hero_section: "large"
+      product_display: "card"
+      contact_form: "standard"
+      social_proof: "partnerships"
+      chat_widget: "always"
+      font_size_base: "16px"
+      line_height: 1.8
+      section_spacing: "48px"
+      special:
+        ar: "RTLlayout, allelementmirror翻转"
+
+    southeast_asia:
+      regions: ["th", "vi", "id", "ms"]
+      info_density: "medium"
+      navigation: "simple"
+      cta_style: "direct"
+      hero_section: "medium"
+      product_display: "card"
+      contact_form: "standard"
+      social_proof: "trust_badges"
+      chat_widget: "always"
+      font_size_base: "15px"
+      line_height: 1.6
+      section_spacing: "48px"
+
+    latin_america:
+      regions: ["es", "pt"]
+      info_density: "medium"
+      navigation: "simple"
+      cta_style: "direct"
+      hero_section: "large"
+      product_display: "card"
+      contact_form: "standard"
+      social_proof: "prominent"
+      chat_widget: "always"
+      font_size_base: "16px"
+      line_height: 1.6
+      section_spacing: "52px"
+
+    africa:
+      regions: ["en-AF", "fr-AF", "sw"]
+      info_density: "low"
+      navigation: "simple"
+      cta_style: "direct"
+      hero_section: "medium"
+      product_display: "card"
+      contact_form: "minimal"
+      social_proof: "trust_badges"
+      chat_widget: "optional"
+      font_size_base: "16px"
+      line_height: 1.7
+      section_spacing: "56px"
+      special:
+        all: "低宽optimize, 减少图片大小, enable懒load"
+
+  layout_elements:
+    navigation_bar:
+      north_america: { style: "horizontal", max_items: 7, sticky: true }
+      europe_west: { style: "mega_menu", max_items: 10, sticky: true }
+      east_asia: { style: "multi_level", max_items: 12, sticky: true }
+      middle_east: { style: "rtl_horizontal", max_items: 7, sticky: true }
+
+    hero_section:
+      north_america: { height: "600px", content_width: "50%", image: "full_bg" }
+      europe_west: { height: "400px", content_width: "70%", image: "side" }
+      east_asia: { height: "300px", content_width: "90%", image: "banner" }
+      middle_east: { height: "500px", content_width: "60%", image: "full_bg", rtl: true }
+
+    product_grid:
+      north_america: { columns: 3, gap: "32px", card_style: "minimal" }
+      europe_west: { columns: 4, gap: "20px", card_style: "detailed" }
+      east_asia: { columns: 5, gap: "12px", card_style: "compact" }
+      middle_east: { columns: 3, gap: "24px", card_style: "standard", rtl: true }
+
+    contact_form:
+      north_america: { fields: ["name", "email", "message"], layout: "single_column" }
+      europe_west: { fields: ["company", "name", "email", "phone", "country", "message"], layout: "two_column" }
+      east_asia: { fields: ["name", "company", "department", "email", "phone", "address", "message"], layout: "two_column" }
+      middle_east: { fields: ["name", "company", "email", "phone", "message"], layout: "single_column", rtl: true }

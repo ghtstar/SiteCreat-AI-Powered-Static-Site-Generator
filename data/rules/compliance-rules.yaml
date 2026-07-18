@@ -1,0 +1,73 @@
+# compliancerule
+# Source: Plan document §22.5 crawlerdatacompliance与可信度保障体系
+
+rules:
+  - id: "COMP-001"
+    category: "compliance"
+    severity: "critical"
+    name: "robots.txt comply"
+    check: "crawler必须complytarget网站 robots.txt rule"
+    fix: "crawl前parsecomply robots.txt"
+
+  - id: "COMP-002"
+    category: "compliance"
+    severity: "critical"
+    name: "版权contentcheck"
+    check: "not得直接copy受版权protect的content"
+    fix: "use AI 改写reference标注source"
+
+  - id: "COMP-003"
+    category: "compliance"
+    severity: "critical"
+    name: "GDPR compliance"
+    check: "面向Europeuser的网站必须有 Cookie 同意banner和隐私政策"
+    fix: "add GDPR compliance Cookie banner"
+
+  - id: "COMP-004"
+    category: "compliance"
+    severity: "critical"
+    name: "CCPA compliance"
+    check: "面向加州user的网站必须provide 'Do Not Sell My Info' 链接"
+    fix: "add CCPA compliance声明"
+
+  - id: "COMP-005"
+    category: "compliance"
+    severity: "critical"
+    name: "PIPL compliance"
+    check: "面向国user的网站必须有人infoprotect声明"
+    fix: "add PIPL compliance隐私政策"
+
+  - id: "COMP-006"
+    category: "compliance"
+    severity: "critical"
+    name: "PII detect"
+    check: "contentnot应include人身份info(PII)"
+    fix: "remove脱敏 PII data"
+
+  - id: "COMP-007"
+    category: "compliance"
+    severity: "warning"
+    name: "audit logs记录"
+    check: "all关键operation必须有audit logs"
+    fix: "enable audit_logger"
+
+  - id: "COMP-008"
+    category: "compliance"
+    severity: "warning"
+    name: "datakeepstrategy"
+    check: "user datakeeptimenot得超过法定期限"
+    fix: "settingsdata过期autodelete"
+
+  - id: "COMP-009"
+    category: "compliance"
+    severity: "warning"
+    name: "info可validate性"
+    check: "推送的technologyinfo应可validate"
+    fix: "use info_verifier 进行多sourcevalidate"
+
+  - id: "COMP-010"
+    category: "compliance"
+    severity: "info"
+    name: "可信度评"
+    check: "推送content应达可信度阈值"
+    fix: "use credibility_scorer 评optimize"

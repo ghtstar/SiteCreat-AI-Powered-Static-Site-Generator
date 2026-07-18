@@ -1,0 +1,209 @@
+# Holiday color schemes by country/region
+# Source: Plan document §23.1.2
+
+holiday_colors:
+  # === Chinese holidays ===
+  china:
+    spring_festival:
+      name: "Chinese New Year"
+      date: "Lunar January 1st"
+      duration_days: 15
+      colors:
+        primary: "#CC0000"
+        secondary: "#FFD700"
+        accent: "#FF6600"
+        background: "#FFF8E7"
+        text: "#CC0000"
+      elements: ["lantern", "fu character", "spring couplet", "firecracker", "zodiac"]
+      avoid: ["white", "large areas of black"]
+      applies_to: ["homepage_banner", "logo_overlay", "promo_banner"]
+      auto_apply: true
+
+    national_day:
+      name: "National Day"
+      date: "10-01"
+      duration_days: 7
+      colors:
+        primary: "#DE2910"
+        secondary: "#FFDE00"
+        accent: "#DE2910"
+      elements: ["national flag", "fireworks", "Tiananmen", "peace dove"]
+      auto_apply: true
+
+    mid_autumn:
+      name: "Mid-Autumn Festival"
+      date: "Lunar August 15th"
+      duration_days: 3
+      colors:
+        primary: "#F5C242"
+        secondary: "#2C3E50"
+        accent: "#E67E22"
+      elements: ["moon", "mooncake", "osmanthus", "rabbit"]
+      auto_apply: true
+
+    qingming:
+      name: "Qingming Festival"
+      date: "04-04"
+      duration_days: 1
+      colors:
+        primary: "#7BA23F"
+        secondary: "#A0A0A0"
+      note: "Festival is solemn, not suitable for large promotions"
+      auto_apply: false
+
+  # === Western holidays ===
+  western:
+    christmas:
+      name: "圣诞"
+      date: "12-25"
+      duration_days: 12
+      colors:
+        primary: "#CC0000"
+        secondary: "#008000"
+        accent: "#FFD700"
+        background: "#FFFFFF"
+      elements: ["Christmas tree", "snowflake", "gift", "bell", "reindeer"]
+      avoid: []
+      auto_apply: true
+      applies_regions: ["en", "de", "fr", "es", "it", "pt", "nl"]
+
+    halloween:
+      name: "万圣"
+      date: "10-31"
+      duration_days: 3
+      colors:
+        primary: "#FF7518"
+        secondary: "#000000"
+        accent: "#8B00FF"
+      elements: ["南瓜", "spider web", "ghost", "bat"]
+      auto_apply: true
+      applies_regions: ["en", "de", "fr", "es"]
+
+    easter:
+      name: "复活"
+      date: "春后第一满月后的星期日"
+      duration_days: 7
+      colors:
+        primary: "#FFB6C1"
+        secondary: "#98FB98"
+        accent: "#FFD700"
+      elements: ["Easter egg", "rabbit", "春天的花朵"]
+      auto_apply: true
+
+    valentines_day:
+      name: "情人"
+      date: "02-14"
+      duration_days: 3
+      colors:
+        primary: "#DC143C"
+        secondary: "#FF69B4"
+        accent: "#FFD700"
+      elements: ["心形", "rose", "chocolate"]
+      auto_apply: true
+
+  # === 伊斯兰假日 ===
+  islamic:
+    ramadan:
+      name: "Ramadan"
+      date: "伊斯兰历第九月"
+      duration_days: 30
+      colors:
+        primary: "#6A0DAD"
+        secondary: "#FFD700"
+        accent: "#2C3E50"
+        background: "#1a1a2e"
+      elements: ["月", "lantern", "星空", "清真寺轮廓"]
+      avoid: ["过于鲜艳的color"]
+      auto_apply: true
+      applies_regions: ["ar"]
+
+    eid_al_fitr:
+      name: "开斋"
+      date: "Ramadan结束后"
+      duration_days: 3
+      colors:
+        primary: "#2E8B57"
+        secondary: "#FFD700"
+        accent: "#FFFFFF"
+      elements: ["月", "star", "Arabic pattern"]
+      auto_apply: true
+      applies_regions: ["ar"]
+
+  # === India假日 ===
+  india:
+    diwali:
+      name: "排灯"
+      date: "Indian calendarKartik月"
+      duration_days: 5
+      colors:
+        primary: "#FF6B35"
+        secondary: "#FFD700"
+        accent: "#9B59B6"
+        background: "#1a1a2e"
+      elements: ["oil lamp", "Rangoli", "fireworks", "idol"]
+      auto_apply: true
+      applies_regions: ["hi"]
+
+    holi:
+      name: "洒红"
+      date: "Indian calendarPhalguna月满月日"
+      duration_days: 2
+      colors:
+        primary: "#FF1744"
+        secondary: "#00E676"
+        accent: "#2979FF"
+        extra: ["#FFD600", "#FF6E40", "#D500F9"]
+      elements: ["colored powder", "water ball", "庆祝人群"]
+      note: "洒红多彩日, 可以use大胆鲜艳的多种color"
+      auto_apply: true
+      applies_regions: ["hi"]
+
+  # === 日本假日 ===
+  japan:
+    new_year:
+      name: "正月"
+      date: "01-01"
+      duration_days: 3
+      colors:
+        primary: "#CC0000"
+        secondary: "#FFFFFF"
+        accent: "#FFD700"
+      elements: ["门松", "kagami mochi", "初日出", "crane"]
+      avoid: ["紫色(传统正月避免紫色)"]
+      auto_apply: true
+      applies_regions: ["ja"]
+
+    golden_week:
+      name: "Golden Week"
+      date: "04-29 ~ 05-05"
+      duration_days: 7
+      colors:
+        primary: "#4169E1"
+        secondary: "#FFD700"
+      elements: ["carp streamer", "绿"]
+      auto_apply: true
+      applies_regions: ["ja"]
+
+  # === 韩国假日 ===
+  korea:
+    chuseok:
+      name: "秋夕(秋)"
+      date: "Lunar August 15th"
+      duration_days: 3
+      colors:
+        primary: "#E8C547"
+        secondary: "#5D5C61"
+      elements: ["满月", "rice cake", "衣"]
+      auto_apply: true
+      applies_regions: ["ko"]
+
+  # === 假日配色autoschedule ===
+  auto_scheduling:
+    enabled: true
+    check_frequency: "daily"
+    advance_days: 3
+    transition_days: 1
+    restore_after: true
+    respect_user_override: true
+    multi_region: true
+    cdn_cache_strategy: "per-region"

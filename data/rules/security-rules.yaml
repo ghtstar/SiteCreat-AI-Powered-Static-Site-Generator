@@ -1,0 +1,58 @@
+# security rules库 — SiteCreat
+
+rules:
+  - id: sec-001
+    name: https-enabled
+    category: security
+    severity: critical
+    description: "必须enable HTTPS"
+    check: "url.startswith('https://')"
+
+  - id: sec-002
+    name: hsts-header
+    category: security
+    severity: critical
+    description: "应enable HSTS 头"
+    check: "header_exists('Strict-Transport-Security')"
+
+  - id: sec-003
+    name: csp-header
+    category: security
+    severity: warning
+    description: "应configuration Content-Security-Policy"
+    check: "header_exists('Content-Security-Policy')"
+
+  - id: sec-004
+    name: x-frame-options
+    category: security
+    severity: warning
+    description: "应settings X-Frame-Options 防止click劫持"
+    check: "header_exists('X-Frame-Options')"
+
+  - id: sec-005
+    name: x-content-type
+    category: security
+    severity: warning
+    description: "应settings X-Content-Type-Options: nosniff"
+    check: "header_value('X-Content-Type-Options') == 'nosniff'"
+
+  - id: sec-006
+    name: form-csrf
+    category: security
+    severity: critical
+    description: "表单应有 CSRF protect"
+    check: "form_has_csrf_token"
+
+  - id: sec-007
+    name: form-honeypot
+    category: security
+    severity: warning
+    description: "表单应有蜜罐字段防 spam"
+    check: "form_has_honeypot"
+
+  - id: sec-008
+    name: rate-limit
+    category: security
+    severity: warning
+    description: "表单submit应有限速"
+    check: "rate_limit_configured"

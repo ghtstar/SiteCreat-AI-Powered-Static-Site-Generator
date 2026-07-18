@@ -1,0 +1,56 @@
+id: clone-a3ca5781
+name: moduleslink-com
+source: cloned
+source_url: https://www.moduleslink.com
+cloned_at: '2026-07-15 09:18:08'
+description: 从 https://www.moduleslink.com 克隆生成的模板
+site_types:
+- industrial-b2b
+style: cloned
+color_scheme:
+  primary: '#E8ECF2'
+  accent: '#4A90F0'
+  secondary: '#3B7FCF'
+  background: '#0F172A'
+  text: '#E8ECF2'
+  bg_alt: '#162032'
+typography:
+  font_family: var(--font-sans)
+  heading_font: null
+  font_sizes:
+  - 1.5rem
+  - 10px
+  - 0.9375rem
+  - 0.8125rem
+  - 1.375rem
+  - 1.125rem
+  - 16px
+  - 1.25rem
+  line_height: '1.6'
+  font_weights:
+  - '400'
+  - '500'
+  - '700'
+  - '600'
+  - '300'
+layout:
+  container_max_width: 768px
+  grid_columns: 4
+  has_grid: true
+  has_flexbox: true
+detected_components: &id001
+- navbar
+- hero
+- card
+- grid
+- form
+- faq
+- breadcrumb
+- button
+- badge
+- stats
+pages:
+- homepage
+- product
+- contact
+features: *id001

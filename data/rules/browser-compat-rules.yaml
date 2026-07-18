@@ -1,0 +1,99 @@
+# 浏览器compatible性rule
+# Source: Plan document §22.1
+
+rules:
+  - id: "BC-001"
+    category: "browser_compat"
+    severity: "critical"
+    name: "CSS Grid basesupport"
+    check: "alluse display:grid 的element需有 flexbox fallback"
+    min_browser: { chrome: 57, firefox: 52, safari: 10.1, edge: 16 }
+    fix: "add @supports detect + flexbox fallback"
+
+  - id: "BC-002"
+    category: "browser_compat"
+    severity: "critical"
+    name: "CSS Custom Properties (variable)"
+    check: "all var() 需有静态fallback值"
+    min_browser: { chrome: 49, firefox: 31, safari: 9.1, edge: 16 }
+    fix: "var(--color, #fallback) 格式"
+
+  - id: "BC-003"
+    category: "browser_compat"
+    severity: "warning"
+    name: "CSS aspect-ratio"
+    check: "use aspect-ratio 需有 padding-bottom fallback"
+    min_browser: { chrome: 88, firefox: 89, safari: 15, edge: 88 }
+    fix: "padding-bottom 百比技巧"
+
+  - id: "BC-004"
+    category: "browser_compat"
+    severity: "warning"
+    name: "CSS :has() 选择器"
+    check: "use :has() 需有 JS fallback"
+    min_browser: { chrome: 105, firefox: 121, safari: 15.4, edge: 105 }
+    fix: "JS class switchalternative"
+
+  - id: "BC-005"
+    category: "browser_compat"
+    severity: "critical"
+    name: "ES2020+ 语法 (可选链/空值merge)"
+    check: "all ?. 和 ?? 需有 Babel 转译"
+    min_browser: { chrome: 80, firefox: 72, safari: 13.1, edge: 80 }
+    fix: "Babel preset configuration"
+
+  - id: "BC-006"
+    category: "browser_compat"
+    severity: "warning"
+    name: "CSS position: sticky"
+    check: "需add -webkit-sticky 前缀"
+    min_browser: { chrome: 56, firefox: 32, safari: 13, edge: 16 }
+    fix: "add -webkit-sticky"
+
+  - id: "BC-007"
+    category: "browser_compat"
+    severity: "info"
+    name: "CSS gap in flexbox"
+    check: "flexbox gap 需有 margin fallback"
+    min_browser: { chrome: 84, firefox: 63, safari: 14.1, edge: 84 }
+    fix: "margin-based spacing"
+
+  - id: "BC-008"
+    category: "browser_compat"
+    severity: "critical"
+    name: "dialog element"
+    check: "use <dialog> 需有 polyfill"
+    min_browser: { chrome: 37, firefox: 98, safari: 15.4, edge: 79 }
+    fix: "dialog-polyfill.js"
+
+  - id: "BC-009"
+    category: "browser_compat"
+    severity: "warning"
+    name: "loading=lazy attribute"
+    check: "需有 IntersectionObserver fallback"
+    min_browser: { chrome: 76, firefox: 75, safari: 15.4, edge: 79 }
+    fix: "IntersectionObserver polyfill"
+
+  - id: "BC-010"
+    category: "browser_compat"
+    severity: "info"
+    name: "Container Queries"
+    check: "需有 media query fallback"
+    min_browser: { chrome: 105, firefox: 110, safari: 16, edge: 105 }
+    fix: "media query fallback"
+
+  - id: "BC-011"
+    category: "browser_compat"
+    severity: "critical"
+    name: "IE11 compatible性check"
+    check: "targetinclude IE11 则all现代feature需 polyfill"
+    min_browser: { ie: 11 }
+    fix: "conditional polyfill loading"
+
+  - id: "BC-012"
+    category: "browser_compat"
+    severity: "warning"
+    name: "WebP 图片格式"
+    check: "需provide JPEG/PNG fallback"
+    min_browser: { chrome: 32, firefox: 65, safari: 14, edge: 18 }
+    fix: "<picture> 标签 + <img> fallback"

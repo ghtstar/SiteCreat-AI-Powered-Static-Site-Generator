@@ -1,0 +1,40 @@
+# SaaS theme
+name: saas
+display_name: SaaS
+version: 1.0.0
+description: SaaS/软件服务theme, 适合SaaSproduct/cloud service/开发tool
+author: SiteCreat
+license: MIT
+
+colors:
+  primary: "#2563eb"
+  secondary: "#1e40af"
+  accent: "#8b5cf6"
+  background: "#0f172a"
+  surface: "#1e293b"
+  text: "#f1f5f9"
+  text_secondary: "#94a3b8"
+  border: "#334155"
+  success: "#10b981"
+  warning: "#f59e0b"
+  error: "#ef4444"
+
+fonts:
+  heading: "'Space Grotesk', 'Noto Sans', sans-serif"
+  body: "'Inter', 'Noto Sans', sans-serif"
+  mono: "'JetBrains Mono', monospace"
+
+layout:
+  header: fixed
+  sidebar: false
+  footer: true
+  max_width: 1200px
+
+components:
+  pricing_table: true
+  feature_grid: true
+  testimonial_card: true
+  language_switcher: true
+  search_bar: true
+  cookie_consent: true
+  cta_banner: true

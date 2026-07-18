@@ -1,0 +1,115 @@
+# 反detectconfiguration
+# Source: Plan document §22.2 智能crawler反detect与隐私protectengine
+
+stealth_config:
+  # === TLS fingerprint spoofing ===
+  tls_spoofing:
+    enabled: true
+    ja3_fingerprints:
+      - { name: "Chrome 120 Windows", ja3: "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-17513,29-23-24,0" }
+      - { name: "Chrome 120 macOS", ja3: "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-17513,29-23-24,0" }
+      - { name: "Firefox 121 Windows", ja3: "771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-34-51-43-13-45-28-65037,29-23-24-25-256-257,0" }
+      - { name: "Safari 17 macOS", ja3: "771,4865-4866-4867-49196-49195-52393-49200-49199-52392-49162-49161-49172-49171-157-156-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-21,29-23-24,0" }
+    rotation_strategy: "random"
+    session_consistency: true
+
+  # === UA rotate ===
+  ua_rotation:
+    enabled: true
+    pool_size: 200
+    rotation_interval: 300
+    per_session_consistency: true
+    include_mobile: true
+    include_tablet: true
+
+  # === 浏览器指纹simulate ===
+  fingerprint_spoofing:
+    enabled: true
+    canvas_noise: true
+    webgl_spoofing: true
+    audio_context_spoofing: true
+    font_fingerprint_spoofing: true
+    screen_resolution_pool:
+      - "1920x1080"
+      - "1366x768"
+      - "1536x864"
+      - "1440x900"
+      - "1280x720"
+    timezone_spoofing: true
+    language_spoofing: true
+    hardware_concurrency_spoof: true
+    device_memory_spoof: true
+
+  # === 行为simulate ===
+  behavior_simulation:
+    enabled: true
+    mouse_movement: true
+    mouse_movement_type: "bezier_curve"
+    scroll_behavior: "human_like"
+    click_delay_min: 0.5
+    click_delay_max: 3.0
+    page_dwell_time_min: 2.0
+    page_dwell_time_max: 15.0
+    typing_speed_min: 50
+    typing_speed_max: 200
+    random_navigation: true
+    back_navigation_probability: 0.15
+
+  # === proxy pool ===
+  proxy_pool:
+    enabled: false
+    proxy_types: ["residential", "mobile", "isp", "datacenter"]
+    preferred_type: "residential"
+    min_pool_size: 10
+    max_pool_size: 100
+    rotation_strategy: "per_request"
+    health_check_interval: 300
+    auto_remove_unhealthy: true
+    geo_distribution:
+      enabled: true
+      regions: ["us", "eu", "asia"]
+    authentication:
+      type: "basic"
+      username: ""
+      password: ""
+
+  # === trace removal ===
+  trace_cleaner:
+    enabled: true
+    clear_cookies: true
+    clear_localStorage: true
+    clear_sessionStorage: true
+    clear_cache: true
+    clear_indexedDB: true
+    clear_service_workers: true
+    random_delay_between_sessions: true
+    min_delay: 5
+    max_delay: 30
+
+  # === honeypot detection ===
+  honeypot_detection:
+    enabled: true
+    check_hidden_links: true
+    check_display_none: true
+    check_robots_disallow: true
+    check_suspicious_patterns: true
+    known_honeypot_patterns:
+      - "hidden link with display:none"
+      - "link with color matching background"
+      - "link positioned off-screen"
+      - "link with pointer-events:none"
+      - "form action to suspicious URL"
+    block_list_urls: []
+
+  # === 反detect评 ===
+  detection_scoring:
+    weights:
+      tls_fingerprint: 25
+      ua_consistency: 15
+      browser_fingerprint: 20
+      behavior_pattern: 25
+      ip_reputation: 15
+    threshold:
+      safe: 80
+      warning: 60
+      dangerous: 40

@@ -1,0 +1,73 @@
+# 推送adaptrule
+# Source: Plan document §22.3 crawleradaptanalyze与智能推送engine
+
+rules:
+  - id: "PAD-001"
+    category: "push_adapt"
+    severity: "critical"
+    name: "platformcontent格式matching"
+    check: "推送content格式必须符合targetplatform要求"
+    fix: "according toplatform画像转换content格式"
+
+  - id: "PAD-002"
+    category: "push_adapt"
+    severity: "critical"
+    name: "title长度limit"
+    check: "title长度not得超出platformlimit"
+    fix: "platformlimit截断重写title"
+
+  - id: "PAD-003"
+    category: "push_adapt"
+    severity: "warning"
+    name: "content语气adapt"
+    check: "content语气必须与platform调性matching"
+    fix: "according to tone_adaptation rule调整语气"
+
+  - id: "PAD-004"
+    category: "push_adapt"
+    severity: "warning"
+    name: "推送时机optimize"
+    check: "推送time应platform最佳时段内"
+    fix: "use timing_optimization schedule推送"
+
+  - id: "PAD-005"
+    category: "push_adapt"
+    severity: "info"
+    name: "多platform联动"
+    check: "同一content跨platform推送应有级联延迟"
+    fix: "settings cascade_delay_minutes"
+
+  - id: "PAD-006"
+    category: "push_adapt"
+    severity: "warning"
+    name: "图片尺寸adapt"
+    check: "图片尺寸必须符合platform最优尺寸"
+    fix: "platform optimal_image_size crop"
+
+  - id: "PAD-007"
+    category: "push_adapt"
+    severity: "info"
+    name: "Hashtag optimize"
+    check: "Hashtag 量应符合platform最佳实践"
+    fix: " hashtag_optimal 量调整"
+
+  - id: "PAD-008"
+    category: "push_adapt"
+    severity: "warning"
+    name: "content质量门槛"
+    check: "推送content必须通过质量评check"
+    fix: "optimizecontent满足 quality_gate 要求"
+
+  - id: "PAD-009"
+    category: "push_adapt"
+    severity: "critical"
+    name: "brandcompliancecheck"
+    check: "推送content必须通过brandcompliancecheck"
+    fix: "modifynot符合brand指南的content"
+
+  - id: "PAD-010"
+    category: "push_adapt"
+    severity: "info"
+    name: "push rate control"
+    check: "单platform日推送频率not得超限"
+    fix: " frequency_limits control rate"

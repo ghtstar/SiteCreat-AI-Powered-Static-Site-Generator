@@ -1,0 +1,169 @@
+# JavaScript API compatible性矩阵
+# Source: Plan document §22.1 浏览器engineadapt体系
+
+js_compat_matrix:
+  # === 现代 JS API compatible性 ===
+  apis:
+    # ES2023+ feature
+    array_at:
+      min_browser:
+        chrome: 92
+        firefox: 90
+        safari: 15.4
+        edge: 92
+      polyfill: "array-at-polyfill.js"
+
+    array_find_last:
+      min_browser:
+        chrome: 97
+        firefox: 104
+        safari: 15.4
+        edge: 97
+      polyfill: "array-findlast-polyfill.js"
+
+    object_has_own:
+      min_browser:
+        chrome: 93
+        firefox: 92
+        safari: 15.4
+        edge: 93
+      polyfill: "object-hasown-polyfill.js"
+
+    # structuredclone
+    structured_clone:
+      min_browser:
+        chrome: 98
+        firefox: 94
+        safari: 15.4
+        edge: 98
+      polyfill: "structured-clone-polyfill.js"
+
+    # Intl API
+    intl_segmenter:
+      min_browser:
+        chrome: 87
+        firefox: 125
+        safari: 14.1
+        edge: 87
+      polyfill: "intl-segmenter-polyfill.js"
+
+    # viewportAPI
+    visual_viewport:
+      min_browser:
+        chrome: 61
+        firefox: 63
+        safari: 13
+        edge: 79
+      polyfill: "visual-viewport-polyfill.js"
+
+    # 懒load
+    loading_lazy:
+      min_browser:
+        chrome: 76
+        firefox: 75
+        safari: 15.4
+        edge: 79
+      fallback: "IntersectionObserver-based lazy load"
+
+    # View Transitions API
+    view_transitions:
+      min_browser:
+        chrome: 111
+        firefox: false
+        safari: false
+        edge: 111
+      polyfill: "view-transitions-polyfill.js"
+
+    # Container Queries
+    container_queries:
+      min_browser:
+        chrome: 105
+        firefox: 110
+        safari: 16
+        edge: 105
+      fallback: "media-query-based fallback"
+
+    # CSS :has() 选择器
+    css_has_selector:
+      min_browser:
+        chrome: 105
+        firefox: 121
+        safari: 15.4
+        edge: 105
+      fallback: "JS-based class toggling"
+
+    # Dialog element
+    dialog_element:
+      min_browser:
+        chrome: 37
+        firefox: 98
+        safari: 15.4
+        edge: 79
+      polyfill: "dialog-polyfill.js"
+
+    # Popover API
+    popover_api:
+      min_browser:
+        chrome: 114
+        firefox: false
+        safari: 17
+        edge: 114
+      polyfill: "popover-polyfill.js"
+
+    # Web Components
+    custom_elements:
+      min_browser:
+        chrome: 67
+        firefox: 63
+        safari: 13.1
+        edge: 79
+      polyfill: "custom-elements-polyfill.js"
+
+    shadow_dom:
+      min_browser:
+        chrome: 53
+        firefox: 63
+        safari: 10
+        edge: 79
+      polyfill: "shadow-dom-polyfill.js"
+
+  # === 浏览器engineversion映射 ===
+  engine_versions:
+    blink:
+      - { browser: "Chrome", min_version: 90, recommended: 120 }
+      - { browser: "Edge", min_version: 90, recommended: 120 }
+      - { browser: "Opera", min_version: 76, recommended: 106 }
+      - { browser: "Brave", min_version: 1.30, recommended: 1.62 }
+      - { browser: "Vivaldi", min_version: 5.0, recommended: 6.5 }
+      - { browser: "Samsung Internet", min_version: 16, recommended: 23 }
+      - { browser: "QQ Browser", min_version: 13, recommended: 15 }
+
+    gecko:
+      - { browser: "Firefox", min_version: 90, recommended: 121 }
+      - { browser: "Tor Browser", min_version: 11, recommended: 13 }
+      - { browser: "Waterfox", min_version: 4.1, recommended: 5.1 }
+
+    webkit:
+      - { browser: "Safari", min_version: 14, recommended: 17 }
+      - { browser: "Safari iOS", min_version: 14, recommended: 17 }
+
+    trident:
+      - { browser: "Internet Explorer 11", min_version: 11, recommended: null, deprecated: true }
+
+  # === 知compatible性issue ===
+  known_issues:
+    - api: "position: sticky"
+      affected: "Safari < 13"
+      fix: "add -webkit-sticky prefix"
+
+    - api: "CSS Grid subgrid"
+      affected: "Chrome < 117, Safari < 16"
+      fix: "fallback to nested flexbox"
+
+    - api: "aspect-ratio"
+      affected: "Safari < 15, IE 11"
+      fix: "padding-bottom trick"
+
+    - api: "gap in flexbox"
+      affected: "Safari < 14.1"
+      fix: "margin-based spacing"

@@ -1,0 +1,68 @@
+# 浏览器compatible性矩阵 — SiteCreat
+# 8大浏览器engine族
+
+engine_families:
+  blink:
+    browsers: [Chrome, Edge, Opera, Samsung Internet, Brave]
+    market_share: "65%"
+    css_prefix: "-webkit-"
+    es_version: ES2023
+    features: [flexbox, grid, css-variables, backdrop-filter, clip-path]
+
+  webkit:
+    browsers: [Safari, Chrome (iOS), QQ Browser, UC Browser]
+    market_share: "20%"
+    css_prefix: "-webkit-"
+    es_version: ES2022
+    features: [flexbox, grid, css-variables, backdrop-filter, clip-path]
+
+  gecko:
+    browsers: [Firefox, Tor Browser]
+    market_share: "3%"
+    css_prefix: "-moz-"
+    es_version: ES2023
+    features: [flexbox, grid, css-variables, backdrop-filter, clip-path]
+
+  goanna:
+    browsers: [Pale Moon]
+    market_share: "<1%"
+    css_prefix: "-moz-"
+    es_version: ES2017
+    features: [flexbox, partial-grid]
+
+  trident:
+    browsers: [IE 11]
+    market_share: "<1%"
+    css_prefix: "-ms-"
+    es_version: ES5
+    features: [partial-flexbox]
+    notes: "需要 polyfill 和 Babel 转译"
+
+  edgehtml:
+    browsers: [Edge Legacy]
+    market_share: "<1%"
+    css_prefix: "-ms-"
+    es_version: ES2015
+    features: [flexbox, partial-grid]
+
+  servo:
+    browsers: [Servo]
+    market_share: "<1%"
+    css_prefix: ""
+    es_version: ES2022
+    features: [flexbox, grid, css-variables]
+
+  kwik:
+    browsers: [360 Browser, Sogou Browser, Baidu Browser]
+    market_share: "5%"
+    css_prefix: "-webkit-"
+    es_version: ES2015
+    notes: "国产浏览器内核, based on Webkit/Blink, 但version滞后"
+
+# 国产浏览器特殊process
+china_browser_meta:
+  force_webkit_meta: '<meta name="renderer" content="webkit">'
+  force_ie_meta: '<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">'
+  babel_target: ES5
+  system_fonts: true
+  notes: "国产浏览器内核version滞后, 需要强制 Webkit 渲染 + ES5 转译"

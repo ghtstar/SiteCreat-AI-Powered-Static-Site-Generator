@@ -1,0 +1,151 @@
+allowed:
+- GPTBot
+- OAI-SearchBot
+- ChatGPT-User
+- ClaudeBot
+- Claude-User
+- anthropic-ai
+- PerplexityBot
+- PerplexityUser
+- YouBot
+- Google-Extended
+- Googlebot
+- Bingbot
+- Applebot
+- Applebot-Extended
+- CCBot
+- AI2Bot
+- AI2Bot-Dolma
+- Diffbot
+- Bytespider
+- Baiduspider
+- cohere-ai
+denied:
+- Omgilibot
+- Omgili
+- ImagesiftBot
+- FacebookBot
+- Meta-ExternalAgent
+- Meta-ExternalFetcher
+- Amazonbot
+- TurnitinBot
+- SemrushBot
+- AhrefsBot
+- DotBot
+- PetalBot
+- YandexBot
+all_known:
+- GPTBot
+- OAI-SearchBot
+- ChatGPT-User
+- OAI-WebFetcher
+- ClaudeBot
+- Claude-Web
+- Claude-User
+- anthropic-ai
+- Google-Extended
+- Googlebot
+- Googlebot-Image
+- Bingbot
+- BingPreview
+- Applebot
+- Applebot-Extended
+- PerplexityBot
+- PerplexityUser
+- FacebookBot
+- Meta-ExternalAgent
+- Meta-ExternalFetcher
+- Amazonbot
+- Amazonbot-Adjutant
+- Bytespider
+- Baiduspider
+- Baiduspider-News
+- CCBot
+- AI2Bot
+- AI2Bot-Dolma
+- cohere-ai
+- YouBot
+- Diffbot
+- ImagesiftBot
+- Omgilibot
+- Omgili
+- TurnitinBot
+- Turnitin
+- SemrushBot
+- SemrushBot-BA
+- AhrefsBot
+- AhrefsSiteAudit
+- DotBot
+- PetalBot
+- YandexBot
+- YandexImages
+- DataForSeoBot
+- SerpstatBot
+- SeznamBot
+- Sogou web spider
+- 360Spider
+- SOSOSpider
+- Timpibot
+- VelenPublicWebCrawler
+- WARDCrawler
+- webzio
+- zbench
+- MTRobot
+- NetSystemsResearch
+- PiplBot
+categories:
+  ai_search_engine:
+  - GPTBot
+  - OAI-SearchBot
+  - ClaudeBot
+  - PerplexityBot
+  - Google-Extended
+  - Bingbot
+  - YouBot
+  - Bytespider
+  ai_training:
+  - anthropic-ai
+  - CCBot
+  - AI2Bot
+  - cohere-ai
+  - Meta-ExternalAgent
+  - FacebookBot
+  ai_user_triggered:
+  - ChatGPT-User
+  - Claude-User
+  - Claude-Web
+  - PerplexityUser
+  - OAI-WebFetcher
+  seo_tool:
+  - SemrushBot
+  - AhrefsBot
+  - DotBot
+  - DataForSeoBot
+  - SerpstatBot
+  scraper:
+  - Omgilibot
+  - Omgili
+  - ImagesiftBot
+  - Amazonbot
+  plagiarism:
+  - TurnitinBot
+  - Turnitin
+  traditional_search:
+  - Googlebot
+  - Baiduspider
+  - PetalBot
+  - YandexBot
+  - Sogou web spider
+  - 360Spider
+metadata:
+  version: 2.0.0
+  last_updated: '2026-07-14'
+  total_known: 58
+  total_allowed: 21
+  total_denied: 13
+  sources:
+  - https://darkvisitors.com/agents
+  - https://www.cloudflare.com/ai-bots/
+  - https://platform.openai.com/docs/bots
+  - https://support.google.com/webmasters/answer/9679633
+  - https://blogs.bing.com/webmaster/2023/09

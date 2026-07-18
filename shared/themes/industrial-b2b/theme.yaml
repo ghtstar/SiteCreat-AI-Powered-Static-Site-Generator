@@ -1,0 +1,42 @@
+# Industrial B2B theme
+name: industrial-b2b
+display_name: Industrial B2B
+version: 1.0.0
+description: industrialB2B企业站theme, 适合制造业/electronics/auto化行业
+author: SiteCreat
+license: MIT
+
+# 色彩方案
+colors:
+  primary: "#1a56db"
+  secondary: "#1e3a5f"
+  accent: "#f59e0b"
+  background: "#ffffff"
+  surface: "#f8fafc"
+  text: "#1e293b"
+  text_secondary: "#64748b"
+  border: "#e2e8f0"
+  success: "#16a34a"
+  warning: "#d97706"
+  error: "#dc2626"
+
+# font
+fonts:
+  heading: "'Inter', 'Noto Sans', sans-serif"
+  body: "'Inter', 'Noto Sans', sans-serif"
+  mono: "'JetBrains Mono', monospace"
+
+# layout
+layout:
+  header: fixed
+  sidebar: false
+  footer: true
+  max_width: 1280px
+
+# component
+components:
+  product_card: true
+  contact_form: true
+  language_switcher: true
+  search_bar: true
+  cookie_consent: true

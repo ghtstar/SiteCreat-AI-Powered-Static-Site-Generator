@@ -1,0 +1,86 @@
+daemon:
+  alerts:
+    channels:
+    - to: admin@yourdomain.com
+      type: email
+    - type: slack
+      webhook: ${SLACK_WEBHOOK_URL}
+    triggers:
+    - budget_80_percent
+    - model_error
+    - platform_api_error
+    - negative_sentiment_detected
+    - human_review_required
+  auto_start: false
+  logging:
+    audit: true
+    file: logs/daemon.log
+    level: INFO
+    max_size: 100MB
+    retention: 90days
+    rotation: daily
+  main_loop:
+    interval: 5min
+    max_concurrent_tasks: 10
+    task_timeout: 30min
+  mode: production
+  modules:
+    analytics:
+      analysis: weekly
+      auto_optimize: true
+      data_collection: daily
+      enabled: true
+      report: monthly
+    backlink_builder:
+      daily_directory_submissions: 5
+      daily_outreach_emails: 10
+      enabled: true
+      followup_interval: 3days
+    content_creator:
+      auto_deploy: false
+      auto_publish: false
+      check_interval: daily
+      enabled: true
+      min_content_per_week: 2
+    distributor:
+      auto_distribute: true
+      auto_engagement: true
+      check_interval: 30min
+      enabled: true
+    geo_monitor:
+      auto_optimize: true
+      check_interval: daily
+      enabled: true
+      keywords: auto
+    leads_manager:
+      auto_assign: true
+      auto_followup: true
+      auto_score: true
+      check_interval: 15min
+      enabled: true
+    promo_generator:
+      auto_generate_on_new_content: true
+      auto_generate_on_new_product: true
+      enabled: true
+      trigger: event_driven
+    rules_engine:
+      continuous: true
+      enabled: true
+    trend_radar:
+      auto_act_threshold: 70
+      auto_publish: true
+      enabled: true
+      scan_interval: 15min
+  safety:
+    brand_check: true
+    daily_budget_limit: 50
+    human_review_required:
+    - press_release_publish
+    - competitor_counter_publish
+    - crisis_response
+    - budget_increase
+    - new_platform_account_creation
+    human_review_threshold: high_risk
+    monthly_budget_limit: 1000
+    plagiarism_check: true
+    sensitive_word_check: true

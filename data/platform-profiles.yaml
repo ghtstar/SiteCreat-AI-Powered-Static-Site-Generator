@@ -1,0 +1,254 @@
+# platform画像data库
+# Source: Plan document §22.3 推送adaptanalyze与智能推送engine
+
+platform_profiles:
+  # === searchengine ===
+  google:
+    name: "Google"
+    type: "search_engine"
+    url: "https://www.google.com"
+    crawl_ua_pattern: "Googlebot"
+    submit_url: "https://www.google.com/ping?sitemap="
+    preferences:
+      content_format: "structured"
+      max_title_length: 60
+      max_description_length: 160
+      prefers_schema: true
+      sitemap_required: true
+      robots_txt_required: true
+    api:
+      search_console: "https://www.googleapis.com/webmasters/v3"
+      indexing: "https://indexing.googleapis.com/v3"
+
+  bing:
+    name: "Bing"
+    type: "search_engine"
+    url: "https://www.bing.com"
+    crawl_ua_pattern: "Bingbot"
+    submit_url: "https://www.bing.com/ping?sitemap="
+    preferences:
+      content_format: "structured"
+      max_title_length: 60
+      max_description_length: 160
+      prefers_schema: true
+      sitemap_required: true
+    api:
+      webmaster: "https://ssl.bing.com/webmaster/api.svc/2.0/"
+
+  baidu:
+    name: "Baidu"
+    type: "search_engine"
+    url: "https://www.baidu.com"
+    crawl_ua_pattern: "Baiduspider"
+    submit_url: "http://zhanzhang.baidu.com/ping?sitemap="
+    preferences:
+      content_format: "structured"
+      max_title_length: 30
+      max_description_length: 80
+      prefers_schema: false
+      sitemap_required: true
+      requires_icp: true
+
+  yandex:
+    name: "Yandex"
+    type: "search_engine"
+    url: "https://yandex.com"
+    crawl_ua_pattern: "YandexBot"
+    submit_url: "https://webmaster.yandex.ru/ping/?sitemap="
+    preferences:
+      content_format: "structured"
+      max_title_length: 60
+      max_description_length: 160
+
+  # === AI searchengine ===
+  perplexity:
+    name: "Perplexity"
+    type: "ai_engine"
+    url: "https://www.perplexity.ai"
+    crawl_ua_pattern: "PerplexityBot"
+    preferences:
+      content_format: "factual"
+      prefers_llms_txt: true
+      prefers_fact_cards: true
+      citation_tracking: true
+
+  you:
+    name: "You.com"
+    type: "ai_engine"
+    url: "https://you.com"
+    crawl_ua_pattern: "YouBot"
+    preferences:
+      content_format: "factual"
+      prefers_llms_txt: true
+
+  bing_copilot:
+    name: "Bing Copilot"
+    type: "ai_engine"
+    url: "https://www.bing.com/chat"
+    crawl_ua_pattern: "Bingbot"
+    preferences:
+      content_format: "conversational"
+      prefers_schema: true
+      citation_tracking: true
+
+  google_sge:
+    name: "Google SGE (AI Overview)"
+    type: "ai_engine"
+    url: "https://www.google.com"
+    crawl_ua_pattern: "Googlebot"
+    preferences:
+      content_format: "factual"
+      prefers_schema: true
+      prefers_llms_txt: true
+      citation_tracking: true
+
+  chatgpt:
+    name: "ChatGPT (OpenAI)"
+    type: "ai_engine"
+    url: "https://chat.openai.com"
+    crawl_ua_pattern: "OAI-SearchBot"
+    preferences:
+      content_format: "factual"
+      prefers_llms_txt: true
+      citation_tracking: true
+
+  # === 社交媒体platform ===
+  linkedin:
+    name: "LinkedIn"
+    type: "social_media"
+    url: "https://www.linkedin.com"
+    api_url: "https://api.linkedin.com/v2"
+    preferences:
+      content_format: "professional"
+      max_post_length: 3000
+      prefers_images: true
+      optimal_image_size: "1200x627"
+      hashtag_optimal: 3
+      best_post_time: "weekday 8-10am"
+
+  twitter:
+    name: "Twitter/X"
+    type: "social_media"
+    url: "https://twitter.com"
+    api_url: "https://api.twitter.com/2"
+    preferences:
+      content_format: "concise"
+      max_post_length: 280
+      prefers_images: true
+      optimal_image_size: "1200x675"
+      hashtag_optimal: 2
+      best_post_time: "weekday 9am-3pm"
+
+  facebook:
+    name: "Facebook"
+    type: "social_media"
+    url: "https://www.facebook.com"
+    api_url: "https://graph.facebook.com/v18"
+    preferences:
+      content_format: "engaging"
+      max_post_length: 63206
+      prefers_images: true
+      optimal_image_size: "1200x630"
+      best_post_time: "weekday 1-4pm"
+
+  wechat:
+    name: "WeChat"
+    type: "social_media"
+    url: "https://mp.weixin.qq.com"
+    preferences:
+      content_format: "article"
+      max_article_length: 20000
+      prefers_images: true
+      optimal_image_size: "900x500"
+      best_post_time: "weekend evening"
+
+  # === content发platform ===
+  medium:
+    name: "Medium"
+    type: "content_platform"
+    url: "https://medium.com"
+    api_url: "https://api.medium.com/v1"
+    preferences:
+      content_format: "long_form"
+      min_article_length: 1500
+      max_article_length: 7500
+      prefers_markdown: true
+      reading_time_optimal: "5-7min"
+
+  wordpress:
+    name: "WordPress"
+    type: "content_platform"
+    url: "https://wordpress.com"
+    api_url: "https://public-api.wordpress.com/wp/v2"
+    preferences:
+      content_format: "blog_post"
+      prefers_html: true
+      supports_categories: true
+      supports_tags: true
+
+  # === B2B platform ===
+  alibaba:
+    name: "Alibaba.com"
+    type: "b2b_platform"
+    url: "https://www.alibaba.com"
+    preferences:
+      content_format: "product_listing"
+      requires_company_profile: true
+      product_image_min: "640x640"
+      max_product_images: 15
+
+  made_in_china:
+    name: "Made-in-China.com"
+    type: "b2b_platform"
+    url: "https://www.made-in-china.com"
+    preferences:
+      content_format: "product_listing"
+      requires_company_profile: true
+
+  thomasnet:
+    name: "Thomasnet"
+    type: "b2b_platform"
+    url: "https://www.thomasnet.com"
+    preferences:
+      content_format: "product_listing"
+      requires_company_profile: true
+
+  # === 视频platform ===
+  youtube:
+    name: "YouTube"
+    type: "video_platform"
+    url: "https://www.youtube.com"
+    api_url: "https://www.googleapis.com/youtube/v3"
+    preferences:
+      content_format: "video"
+      max_title_length: 100
+      max_description_length: 5000
+      optimal_thumbnail: "1280x720"
+      optimal_video_length: "5-15min"
+
+  # === 推送adaptrule ===
+  push_adaptation_rules:
+    # content语气adapt
+    tone:
+      linkedin: "professional"
+      twitter: "concise_engaging"
+      facebook: "friendly_engaging"
+      wechat: "informative_formal"
+      medium: "thought_leadership"
+      alibaba: "product_focused"
+      youtube: "engaging_entertaining"
+
+    # content长度adapt
+    length:
+      twitter: { title: 70, body: 280 }
+      linkedin: { title: 120, body: 3000 }
+      facebook: { title: 100, body: 5000 }
+      medium: { title: 100, body: 7500 }
+      alibaba: { title: 128, body: 5000 }
+
+    # 发布时机optimize
+    timing:
+      weekday_morning: ["linkedin", "twitter"]
+      weekday_afternoon: ["facebook", "medium"]
+      weekday_evening: ["wechat", "youtube"]
+      weekend: ["facebook", "youtube", "medium"]

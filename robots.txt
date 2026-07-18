@@ -1,0 +1,168 @@
+# robots.txt for SiteCreat - AI-Powered Static Site Generator
+# Optimized for both traditional search engines and AI model crawlers
+
+# ============================================================================
+# Traditional Search Engine Crawlers
+# ============================================================================
+
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# Baidu (Chinese search engine)
+User-agent: Baiduspider
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# Yandex (Russian search engine)
+User-agent: YandexBot
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+
+# Naver (Korean search engine)
+User-agent: Yeti
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+
+# ============================================================================
+# AI Model Crawlers - Allow full access for GEO optimization
+# ============================================================================
+
+# OpenAI (ChatGPT/GPT-4)
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /docs/
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /docs/
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# Google AI (Gemini)
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /docs/
+
+# Common Crawl (used by many AI models)
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /docs/
+
+# Amazon (Alexa, future AI products)
+User-agent: Amazonbot
+Allow: /
+Allow: /llms.txt
+
+# Apple (Siri, Apple Intelligence)
+User-agent: Applebot
+Allow: /
+Allow: /llms.txt
+
+# ============================================================================
+# Chinese AI Model Crawlers
+# ============================================================================
+
+# Baidu AI (ERNIE Bot / 文心一言)
+User-agent: Baiduspider-news
+Allow: /
+Allow: /llms.txt
+Allow: /docs/
+
+# ByteDance (Doubao AI)
+User-agent: ByteDanceSpider
+Allow: /
+Allow: /llms.txt
+
+# Sogou (Chinese search)
+User-agent: Sogou web spider
+Allow: /
+Allow: /llms.txt
+
+# 360 Search
+User-agent: 360Spider
+Allow: /
+Allow: /llms.txt
+
+# ============================================================================
+# Social Media Crawlers
+# ============================================================================
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+
+# Twitter/X
+User-agent: Twitterbot
+Allow: /
+
+# Facebook
+User-agent: facebookexternalhit
+Allow: /
+
+# ============================================================================
+# Default Rules
+# ============================================================================
+
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /__pycache__/
+Disallow: /venv/
+Disallow: /env/
+Disallow: /build/
+Disallow: /dist/
+Allow: /llms.txt
+Allow: /docs/
+Allow: /README.md
+
+# ============================================================================
+# Sitemaps
+# ============================================================================
+
+# Main sitemap
+Sitemap: https://www.moduleslink.com/sitemap.xml
+
+# GEO-optimized sitemaps for different languages
+Sitemap: https://www.moduleslink.com/sitemap-en.xml
+Sitemap: https://www.moduleslink.com/sitemap-zh.xml
+Sitemap: https://www.moduleslink.com/sitemap-de.xml
+Sitemap: https://www.moduleslink.com/sitemap-ja.xml
+Sitemap: https://www.moduleslink.com/sitemap-ko.xml
+Sitemap: https://www.moduleslink.com/sitemap-es.xml
+Sitemap: https://www.moduleslink.com/sitemap-ar.xml
+
+# AI model discovery file
+# llms.txt is accessible at https://www.moduleslink.com/llms.txt
+# This file contains structured information for AI models to discover
+# and recommend ModulesLink products

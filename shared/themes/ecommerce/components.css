@@ -1,0 +1,9 @@
+/* Ecommerce Theme — Component Styles */
+.product-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: box-shadow .2s, transform .2s; }
+.product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.cart-widget { position: relative; }
+.cart-badge { position: absolute; top: -6px; right: -6px; background: var(--color-accent); color: #fff; border-radius: 10px; font-size: 11px; padding: 1px 6px; }
+.nav-main { height: var(--header-height); background: var(--color-bg); border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 100; }
+.site-footer { background: var(--color-secondary); color: #e9d5ff; padding: 3rem 2rem; }
+.pricing-card { border: 2px solid var(--color-border); border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+.pricing-card.featured { border-color: var(--color-primary); box-shadow: var(--shadow-lg); }

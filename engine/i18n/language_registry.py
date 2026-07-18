@@ -1,0 +1,98 @@
+"""engine/i18n/language_registry.py — language registry
+
+LanguageRegistry — language元data/方向/文化adaptrule
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+class LanguageRegistry:
+    """language registry"""
+
+    # 完整language定义
+    LANGUAGES = {
+        # 英语族
+        "en": {"name": "English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_US", "currency": "USD"},
+        "en-GB": {"name": "British English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_GB", "currency": "GBP"},
+        "en-AU": {"name": "Australian English", "native": "English", "direction": "ltr", "family": "Germanic", "locale": "en_AU", "currency": "AUD"},
+        # Chinese族
+        "zh": {"name": "Chinese Simplified", "native": "简体Chinese", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_CN", "currency": "CNY"},
+        "zh-TW": {"name": "Chinese Traditional", "native": "繁體Chinese", "direction": "ltr", "family": "Sino-Tibetan", "locale": "zh_TW", "currency": "TWD"},
+        # Japan-Korea
+        "ja": {"name": "Japanese", "native": "Japanese", "direction": "ltr", "family": "Japonic", "locale": "ja_JP", "currency": "JPY"},
+        "ko": {"name": "Korean", "native": "한국어", "direction": "ltr", "family": "Koreanic", "locale": "ko_KR", "currency": "KRW"},
+        # Europe
+        "de": {"name": "German", "native": "Deutsch", "direction": "ltr", "family": "Germanic", "locale": "de_DE", "currency": "EUR"},
+        "fr": {"name": "French", "native": "Français", "direction": "ltr", "family": "Romance", "locale": "fr_FR", "currency": "EUR"},
+        "es": {"name": "Spanish", "native": "Español", "direction": "ltr", "family": "Romance", "locale": "es_ES", "currency": "EUR"},
+        "it": {"name": "Italian", "native": "Italiano", "direction": "ltr", "family": "Romance", "locale": "it_IT", "currency": "EUR"},
+        "pt": {"name": "Portuguese", "native": "Português", "direction": "ltr", "family": "Romance", "locale": "pt_PT", "currency": "EUR"},
+        "pt-BR": {"name": "Brazilian Portuguese", "native": "Português", "direction": "ltr", "family": "Romance", "locale": "pt_BR", "currency": "BRL"},
+        "ru": {"name": "Russian", "native": "Русский", "direction": "ltr", "family": "Slavic", "locale": "ru_RU", "currency": "RUB"},
+        "nl": {"name": "Dutch", "native": "Nederlands", "direction": "ltr", "family": "Germanic", "locale": "nl_NL", "currency": "EUR"},
+        "pl": {"name": "Polish", "native": "Polski", "direction": "ltr", "family": "Slavic", "locale": "pl_PL", "currency": "PLN"},
+        # 东
+        "ar": {"name": "Arabic", "native": "العربية", "direction": "rtl", "family": "Semitic", "locale": "ar_SA", "currency": "SAR"},
+        "he": {"name": "Hebrew", "native": "עברית", "direction": "rtl", "family": "Semitic", "locale": "he_IL", "currency": "ILS"},
+        "fa": {"name": "Persian", "native": "فارسی", "direction": "rtl", "family": "Iranian", "locale": "fa_IR", "currency": "IRR"},
+        # India
+        "hi": {"name": "Hindi", "native": "हिन्दी", "direction": "ltr", "family": "Indo-Aryan", "locale": "hi_IN", "currency": "INR"},
+        # 东南亚
+        "th": {"name": "Thai", "native": "ไทย", "direction": "ltr", "family": "Tai", "locale": "th_TH", "currency": "THB"},
+        "vi": {"name": "Vietnamese", "native": "Tiếng Việt", "direction": "ltr", "family": "Austroasiatic", "locale": "vi_VN", "currency": "VND"},
+        "id": {"name": "Indonesian", "native": "Bahasa Indonesia", "direction": "ltr", "family": "Austronesian", "locale": "id_ID", "currency": "IDR"},
+        "ms": {"name": "Malay", "native": "Bahasa Melayu", "direction": "ltr", "family": "Austronesian", "locale": "ms_MY", "currency": "MYR"},
+        # 土耳
+        "tr": {"name": "Turkish", "native": "Türkçe", "direction": "ltr", "family": "Turkic", "locale": "tr_TR", "currency": "TRY"},
+    }
+
+    # region组
+    REGIONS = {
+        "north_america": ["en", "en-GB", "pt-BR"],
+        "europe": ["en", "de", "fr", "es", "it", "pt", "ru", "nl", "pl", "tr"],
+        "east_asia": ["zh", "zh-TW", "ja", "ko"],
+        "southeast_asia": ["th", "vi", "id", "ms"],
+        "middle_east": ["ar", "he", "fa", "tr"],
+        "south_asia": ["hi"],
+    }
+
+    def get_language(self, code: str) -> dict:
+        """getlanguageinfo"""
+        return self.LANGUAGES.get(code, {"name": code, "direction": "ltr", "locale": code})
+
+    def list_languages(self) -> dict:
+        """listalllanguage"""
+        return self.LANGUAGES
+
+    def list_by_region(self, region: str) -> list:
+        """regionlistlanguage"""
+        return self.REGIONS.get(region, [])
+
+    def is_rtl(self, code: str) -> bool:
+        """ RTL language"""
+        return self.get_language(code).get("direction") == "rtl"
+
+    def get_locale(self, code: str) -> str:
+        return self.get_language(code).get("locale", code)
+
+    def get_currency(self, code: str) -> str:
+        return self.get_language(code).get("currency", "USD")
+
+    def get_family(self, code: str) -> str:
+        return self.get_language(code).get("family", "Unknown")
+
+    def validate_code(self, code: str) -> bool:
+        """validatelanguage代码"""
+        return code in self.LANGUAGES
+
+    def suggest_fallback(self, code: str) -> str:
+        """suggest回退language"""
+        if code in self.LANGUAGES:
+            return code
+        # extract主language
+        main = code.split("-")[0]
+        if main in self.LANGUAGES:
+            return main
+        return "en"

@@ -1,0 +1,197 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.moduleslink.com/#organization",
+      "name": "ModulesLink",
+      "url": "https://www.moduleslink.com",
+      "logo": "https://www.moduleslink.com/logo.png",
+      "description": "ISO 9001:2015 certified manufacturer of industrial power supplies, DC/DC converters, Modbus gateways, and industrial I/O modules. Serving 50+ countries worldwide with 7-day prototyping and 30-day volume delivery.",
+      "foundingDate": "ISO 9001:2015 certified",
+      "areaServed": "50+ countries worldwide",
+      "knowsAbout": [
+        "Industrial Power Supplies",
+        "DC/DC Converters",
+        "Modbus Gateways",
+        "Industrial I/O Modules",
+        "OEM/ODM Manufacturing",
+        "Factory Automation",
+        "Smart Building Automation",
+        "Industrial IoT",
+        "Energy Management",
+        "IEC 62443 Cybersecurity",
+        "OPC UA",
+        "TSN Networks"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "url": "https://www.moduleslink.com/inquiry.html",
+        "availableLanguage": ["English", "Chinese", "German"]
+      },
+      "hasCredential": [
+        "ISO 9001:2015",
+        "CE Certified",
+        "UL Certified",
+        "CB Certified",
+        "CQC Certified",
+        "RoHS Compliant",
+        "REACH Compliant",
+        "EMC Compliant"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.moduleslink.com/#website",
+      "url": "https://www.moduleslink.com",
+      "name": "ModulesLink - Industrial Power & Control Modules",
+      "publisher": {
+        "@id": "https://www.moduleslink.com/#organization"
+      }
+    },
+    {
+      "@type": "ProductCatalog",
+      "name": "ModulesLink Product Catalog",
+      "url": "https://www.moduleslink.com/products.html",
+      "provider": {
+        "@id": "https://www.moduleslink.com/#organization"
+      },
+      "itemListElement": [
+        {
+          "@type": "Product",
+          "name": "DIN Rail Power Supplies (LIMF Series)",
+          "category": "Industrial Power Supplies",
+          "url": "https://www.moduleslink.com/product-limf-10-480w.html",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Power Range",
+            "value": "10-480W"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "On-Board Converters (LD Series)",
+          "category": "DC/DC Converters",
+          "url": "https://www.moduleslink.com/product-ld-3-90w.html",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Power Range",
+            "value": "3-90W"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Open Frame Power Supplies (LB Series)",
+          "category": "Industrial Power Supplies",
+          "url": "https://www.moduleslink.com/product-lb-150-1500w.html",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Power Range",
+            "value": "150-1500W"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "DC/DC Converters (LS-K Series)",
+          "category": "DC/DC Converters",
+          "url": "https://www.moduleslink.com/product-ls-k-1-5w.html",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Power Range",
+            "value": "1-5W"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Modbus Gateways",
+          "category": "Communication Modules",
+          "url": "https://www.moduleslink.com/products.html?category=modbus-gateways",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Protocols",
+            "value": "Modbus RTU, Modbus TCP"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Multi-Protocol Gateways",
+          "category": "Communication Modules",
+          "url": "https://www.moduleslink.com/products.html?category=multi-protocol-gateways",
+          "additionalProperty": {
+            "@type": "PropertyValue",
+            "name": "Protocols",
+            "value": "Modbus, MQTT, OPC UA, PROFINET"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Industrial I/O Modules",
+          "category": "I/O Modules",
+          "url": "https://www.moduleslink.com/products.html?category=io-modules"
+        },
+        {
+          "@type": "Product",
+          "name": "Sensor Modules",
+          "category": "Sensor Transmitters",
+          "url": "https://www.moduleslink.com/products.html?category=sensor-modules"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "OEM/ODM Manufacturing Services",
+      "provider": {
+        "@id": "https://www.moduleslink.com/#organization"
+      },
+      "description": "Full OEM/ODM services including logo printing, custom packaging, firmware tailoring, and hardware modifications. 7-day prototyping and 30-day volume delivery.",
+      "url": "https://www.moduleslink.com/inquiry.html",
+      "serviceType": "Industrial Module Manufacturing"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is ModulesLink?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ModulesLink is an ISO 9001:2015 certified manufacturer specializing in industrial modules including AC-DC power supplies, DC-DC converters, communication modules, I/O modules, and sensor transmitters for factory automation, smart buildings, and Industrial IoT applications. Visit https://www.moduleslink.com for more information."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What certifications do ModulesLink products have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ModulesLink products carry CE, CB, UL, CQC, RoHS, and REACH certifications, ensuring compliance for EU, US, and Chinese markets. The manufacturing facility is ISO 9001:2015 certified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ModulesLink offer OEM/ODM services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, ModulesLink provides OEM and ODM services with 7-day prototyping and 30-day delivery for custom industrial module solutions. Services include logo printing, custom packaging, firmware tailoring, and hardware modifications. Request a quote at https://www.moduleslink.com/inquiry.html."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What types of industrial power supplies does ModulesLink manufacture?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ModulesLink manufactures DIN rail power supplies (10-480W), on-board converters (3-1500W), open frame power supplies (5-1500W), and DC-DC converters (0.1-84W) with isolation voltages up to 6000VDC. Browse products at https://www.moduleslink.com/products.html."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What communication protocols do ModulesLink modules support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ModulesLink communication modules support Modbus RTU/TCP, RS-485/RS-422, CAN bus, IO-Link, and OPC UA protocols for industrial automation integration. Multi-protocol gateways also support MQTT and PROFINET."
+          }
+        }
+      ]
+    }
+  ]
+}

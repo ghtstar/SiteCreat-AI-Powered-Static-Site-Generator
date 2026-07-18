@@ -1,0 +1,26 @@
+<!-- Component: Product Card -->
+<!-- Usage: <!-- @import: product-card --> -->
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+  <a href="{{product_url}}" class="product-link">
+    <div class="product-image">
+      <img
+        src="{{product_image}}"
+        alt="{{product_name}}"
+        loading="lazy"
+        width="300"
+        height="200"
+        itemprop="image"
+      >
+    </div>
+    <div class="product-info">
+      <h3 class="product-name" itemprop="name">{{product_name}}</h3>
+      <p class="product-model" itemprop="model">{{product_model}}</p>
+      <p class="product-desc" itemprop="description">{{product_description}}</p>
+      <div class="product-tags">
+        {{#each product_tags}}
+        <span class="tag">{{this}}</span>
+        {{/each}}
+      </div>
+    </div>
+  </a>
+</article>

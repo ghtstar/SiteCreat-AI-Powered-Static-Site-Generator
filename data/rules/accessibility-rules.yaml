@@ -1,0 +1,50 @@
+# accessibility rules库 — SiteCreat (WCAG 2.1 AA)
+
+rules:
+  - id: a11y-001
+    name: img-alt-required
+    category: accessibility
+    severity: critical
+    description: "all img 标签必须有 alt attribute"
+    check: "all_imgs_have_alt"
+    wcag: "1.1.1 Non-text Content"
+
+  - id: a11y-002
+    name: html-lang
+    category: accessibility
+    severity: critical
+    description: "html 标签必须有 lang attribute"
+    check: "html_has_lang"
+    wcag: "3.1.1 Language of Page"
+
+  - id: a11y-003
+    name: form-labels
+    category: accessibility
+    severity: critical
+    description: "all表单控件必须有关联的 label"
+    check: "all_form_controls_have_labels"
+    wcag: "1.3.1 Info and Relationships"
+
+  - id: a11y-004
+    name: color-contrast
+    category: accessibility
+    severity: warning
+    description: "文本对比度应 >= 4.5:1 (AA standard)"
+    check: "contrast_ratio >= 4.5"
+    wcag: "1.4.3 Contrast (Minimum)"
+
+  - id: a11y-005
+    name: heading-order
+    category: accessibility
+    severity: warning
+    description: "title层级not应跳跃 ( h1 → h3)"
+    check: "heading_order_sequential"
+    wcag: "1.3.1 Info and Relationships"
+
+  - id: a11y-006
+    name: keyboard-nav
+    category: accessibility
+    severity: critical
+    description: "all交互element必须可通过键盘access"
+    check: "keyboard_accessible"
+    wcag: "2.1.1 Keyboard"

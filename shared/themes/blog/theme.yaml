@@ -1,0 +1,39 @@
+# Blog theme
+name: blog
+display_name: Blog
+version: 1.0.0
+description: blog/content站theme, 适合technologyblog/闻/magazine
+author: SiteCreat
+license: MIT
+
+colors:
+  primary: "#0f766e"
+  secondary: "#134e4a"
+  accent: "#f97316"
+  background: "#fefce8"
+  surface: "#ffffff"
+  text: "#1c1917"
+  text_secondary: "#78716c"
+  border: "#e7e5e4"
+  success: "#16a34a"
+  warning: "#ca8a04"
+  error: "#dc2626"
+
+fonts:
+  heading: "'Merriweather', 'Noto Serif', serif"
+  body: "'Source Sans 3', 'Noto Sans', sans-serif"
+  mono: "'JetBrains Mono', monospace"
+
+layout:
+  header: static
+  sidebar: true
+  footer: true
+  max_width: 800px
+
+components:
+  article_card: true
+  tag_cloud: true
+  search_bar: true
+  language_switcher: true
+  cookie_consent: true
+  comment_section: true

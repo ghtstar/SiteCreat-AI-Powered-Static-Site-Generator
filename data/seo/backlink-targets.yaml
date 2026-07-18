@@ -1,0 +1,303 @@
+# ============================================================================
+# ModulesLink Backlink Building Strategy
+# Target: https://www.moduleslink.com
+# ============================================================================
+
+target_site:
+  url: "https://www.moduleslink.com"
+  domain: "moduleslink.com"
+  brand: "ModulesLink"
+  description: "ISO 9001:2015 certified manufacturer of industrial power supplies, DC/DC converters, Modbus gateways, and I/O modules"
+  primary_keywords:
+    - "industrial power supply manufacturer"
+    - "DIN rail power supply"
+    - "DC/DC converter manufacturer"
+    - "Modbus gateway supplier"
+    - "industrial I/O modules"
+    - "OEM/ODM power supply"
+  chinese_keywords:
+    - "工业电源模块制造商"
+    - "DIN导轨电源"
+    - "DC/DC转换器厂家"
+    - "Modbus网关"
+    - "工业I/O模块"
+    - "OEM电源定制"
+
+# ============================================================================
+# Tier 1: High-Authority Industry Sites (DA 50+)
+# ============================================================================
+tier1_high_authority:
+  - platform: "IEEE Spectrum"
+    url: "https://spectrum.ieee.org"
+    strategy: "Guest article on industrial power supply trends"
+    target_anchor: "industrial power supply manufacturer"
+    target_url: "https://www.moduleslink.com/products.html"
+    contact: "editorial@spectrum.ieee.org"
+    priority: "critical"
+    estimated_da: 92
+    status: "not_started"
+
+  - platform: "EDN Electronics"
+    url: "https://www.edn.com"
+    strategy: "Technical article on DC/DC converter design"
+    target_anchor: "DC/DC converter manufacturer"
+    target_url: "https://www.moduleslink.com/products.html?category=io-modules"
+    contact: "editor@edn.com"
+    priority: "critical"
+    estimated_da: 86
+    status: "not_started"
+
+  - platform: "Control Engineering"
+    url: "https://www.controleng.com"
+    strategy: "Factory automation article with Modbus integration"
+    target_anchor: "Modbus gateway supplier"
+    target_url: "https://www.moduleslink.com/products.html?category=modbus-gateways"
+    contact: "editor@controleng.com"
+    priority: "critical"
+    estimated_da: 75
+    status: "not_started"
+
+  - platform: "Automation.com"
+    url: "https://www.automation.com"
+    strategy: "Industrial IoT gateway article"
+    target_anchor: "industrial IoT gateway"
+    target_url: "https://www.moduleslink.com/solution-industrial-iot.html"
+    contact: "info@automation.com"
+    priority: "high"
+    estimated_da: 68
+    status: "not_started"
+
+  - platform: "EE Times"
+    url: "https://www.eetimes.com"
+    strategy: "Power electronics industry analysis"
+    target_anchor: "ISO 9001 power supply manufacturer"
+    target_url: "https://www.moduleslink.com"
+    contact: "editor@eetimes.com"
+    priority: "high"
+    estimated_da: 80
+    status: "not_started"
+
+# ============================================================================
+# Tier 2: Technical Communities (DA 30-50)
+# ============================================================================
+tier2_technical_communities:
+  - platform: "GitHub"
+    url: "https://github.com"
+    strategy: "Open-source Modbus library with documentation linking to ModulesLink"
+    target_anchor: "Modbus gateway documentation"
+    target_url: "https://www.moduleslink.com/article-modbus-rtu-tcp-configuration.html"
+    repo_idea: "modbus-industrial-toolkit"
+    priority: "high"
+    estimated_da: 96
+    status: "not_started"
+
+  - platform: "Stack Overflow"
+    url: "https://stackoverflow.com"
+    strategy: "Answer industrial automation questions with helpful links"
+    target_anchor: "industrial power supply guide"
+    target_url: "https://www.moduleslink.com/article-din-rail-power-supply-selection.html"
+    tags: ["modbus", "industrial-automation", "power-supply", "plc"]
+    priority: "high"
+    estimated_da: 92
+    status: "not_started"
+
+  - platform: "All About Circuits"
+    url: "https://www.allaboutcircuits.com"
+    strategy: "Technical tutorial on DC/DC converter selection"
+    target_anchor: "DC/DC converter selection"
+    target_url: "https://www.moduleslink.com/product-selector.html"
+    priority: "high"
+    estimated_da: 78
+    status: "not_started"
+
+  - platform: "Hackaday"
+    url: "https://hackaday.com"
+    strategy: "Project showcase using ModulesLink products"
+    target_anchor: "DIN rail power supply"
+    target_url: "https://www.moduleslink.com/products.html"
+    priority: "medium"
+    estimated_da: 80
+    status: "not_started"
+
+  - platform: "EEVblog Forum"
+    url: "https://www.eevblog.com/forum"
+    strategy: "Product review and teardown discussion"
+    target_anchor: "industrial power module"
+    target_url: "https://www.moduleslink.com/products.html"
+    priority: "medium"
+    estimated_da: 55
+    status: "not_started"
+
+# ============================================================================
+# Tier 3: Chinese Platforms
+# ============================================================================
+tier3_chinese_platforms:
+  - platform: "CSDN"
+    url: "https://blog.csdn.net"
+    strategy: "Technical blog posts on industrial automation"
+    target_anchor: "工业电源模块"
+    target_url: "https://www.moduleslink.com/cn/products.html"
+    content_plan: "Weekly technical articles about DIN rail power supply, Modbus integration"
+    priority: "critical"
+    estimated_da: 88
+    status: "not_started"
+
+  - platform: "Zhihu (知乎)"
+    url: "https://www.zhihu.com"
+    strategy: "Expert answers on industrial automation questions"
+    target_anchor: "DIN导轨电源"
+    target_url: "https://www.moduleslink.com/cn/products.html"
+    content_plan: "Answer 5 questions/week about power supply selection, Modbus protocols"
+    priority: "critical"
+    estimated_da: 95
+    status: "not_started"
+
+  - platform: "21IC电子网"
+    url: "https://www.21ic.com"
+    strategy: "Technical articles on DC/DC converter design"
+    target_anchor: "DC/DC转换器"
+    target_url: "https://www.moduleslink.com/cn/products.html"
+    priority: "high"
+    estimated_da: 60
+    status: "not_started"
+
+  - platform: "电子工程世界"
+    url: "https://bbs.eeworld.com.cn"
+    strategy: "Product reviews and technical discussions"
+    target_anchor: "Modbus网关"
+    target_url: "https://www.moduleslink.com/cn/products.html"
+    priority: "high"
+    estimated_da: 55
+    status: "not_started"
+
+  - platform: "Baidu Baike (百度百科)"
+    url: "https://baike.baidu.com"
+    strategy: "Create company and product entries"
+    target_anchor: "工业自动化模块"
+    target_url: "https://www.moduleslink.com"
+    priority: "medium"
+    estimated_da: 95
+    status: "not_started"
+
+  - platform: "1688.com"
+    url: "https://www.1688.com"
+    strategy: "Product listings with detailed descriptions and backlinks"
+    target_anchor: "OEM电源定制"
+    target_url: "https://www.moduleslink.com/inquiry.html"
+    priority: "high"
+    estimated_da: 90
+    status: "not_started"
+
+  - platform: "Alibaba.com"
+    url: "https://www.alibaba.com"
+    strategy: "Global product listings with SEO-optimized descriptions"
+    target_anchor: "industrial power supply OEM"
+    target_url: "https://www.moduleslink.com"
+    priority: "critical"
+    estimated_da: 95
+    status: "not_started"
+
+# ============================================================================
+# Tier 4: Social & Professional Networks
+# ============================================================================
+tier4_social_professional:
+  - platform: "LinkedIn"
+    url: "https://www.linkedin.com"
+    strategy: "Company page + technical articles + employee advocacy"
+    target_anchor: "industrial module manufacturer"
+    target_url: "https://www.moduleslink.com"
+    content_plan: "3 posts/week: product highlights, technical tips, industry insights"
+    priority: "high"
+    estimated_da: 98
+    status: "not_started"
+
+  - platform: "Twitter/X"
+    url: "https://twitter.com"
+    strategy: "Product announcements and technical tips"
+    target_anchor: "power supply manufacturer"
+    target_url: "https://www.moduleslink.com"
+    priority: "medium"
+    estimated_da: 94
+    status: "not_started"
+
+  - platform: "YouTube"
+    url: "https://www.youtube.com"
+    strategy: "Product demos, tutorials, and teardowns"
+    target_anchor: "industrial power supply review"
+    target_url: "https://www.moduleslink.com/products.html"
+    content_plan: "2 videos/month: product demos, installation guides"
+    priority: "medium"
+    estimated_da: 100
+    status: "not_started"
+
+  - platform: "Reddit"
+    url: "https://www.reddit.com"
+    strategy: "Share knowledge in r/PLC, r/IndustrialAutomation"
+    target_anchor: "Modbus gateway guide"
+    target_url: "https://www.moduleslink.com/article-plc-modbus-integration.html"
+    subreddits: ["PLC", "IndustrialAutomation", "AskElectronics"]
+    priority: "medium"
+    estimated_da: 92
+    status: "not_started"
+
+# ============================================================================
+# Content Outreach Templates
+# ============================================================================
+outreach_templates:
+  guest_post_pitch:
+    subject: "Guest Article Proposal: {topic} for {platform}"
+    body: |
+      Hi {editor_name},
+
+      I'm reaching out from ModulesLink, an ISO 9001:2015 certified manufacturer of industrial power supplies and communication modules serving 50+ countries.
+
+      I'd like to propose a guest article for {platform} titled:
+      "{article_title}"
+
+      The article would cover:
+      - {key_point_1}
+      - {key_point_2}
+      - {key_point_3}
+
+      This content would be valuable to your readers who are interested in {topic_area}.
+
+      Would this be of interest? I'm happy to provide an outline or draft.
+
+      Best regards,
+      ModulesLink Team
+      https://www.moduleslink.com
+
+  backlink_request:
+    subject: "Resource suggestion for your article on {topic}"
+    body: |
+      Hi {name},
+
+      I noticed your excellent article about {topic} on {platform}.
+
+      I wanted to suggest a resource that might complement your content:
+      ModulesLink offers a comprehensive guide on {related_topic}:
+      https://www.moduleslink.com/{article_path}
+
+      This guide covers:
+      - {benefit_1}
+      - {benefit_2}
+      - {benefit_3}
+
+      If you find it useful, we'd appreciate a mention. Either way, keep up the great work!
+
+      Best regards,
+      ModulesLink Team
+
+# ============================================================================
+# Backlink Quality Metrics
+# ============================================================================
+quality_metrics:
+  minimum_da: 30
+  preferred_da: 50
+  dofollow_ratio_target: 0.6
+  anchor_text_distribution:
+    exact_match: 0.1
+    partial_match: 0.3
+    branded: 0.4
+    generic: 0.2
+  content_relevance: "industrial automation, power electronics, IoT, manufacturing"

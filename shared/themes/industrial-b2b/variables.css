@@ -1,0 +1,31 @@
+/* Industrial B2B Theme — CSS Custom Properties */
+:root {
+  --color-primary: #1a56db;
+  --color-secondary: #1e3a5f;
+  --color-accent: #f59e0b;
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+
+  --font-heading: 'Inter', 'Noto Sans', sans-serif;
+  --font-body: 'Inter', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+
+  --header-height: 64px;
+  --footer-height: 200px;
+  --max-width: 1280px;
+  --content-width: 1024px;
+}

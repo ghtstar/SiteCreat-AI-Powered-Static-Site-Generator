@@ -1,0 +1,90 @@
+# color culture matrix — SiteCreat
+# 8色系 × 全球region cultural meaning
+
+color_culture_matrix:
+  white:
+    hex: ["#FFFFFF", "#FFF"]
+    positive:
+      - {region: en, meaning: "purity/和平", intensity: strong}
+      - {region: de, meaning: "purity", intensity: medium}
+      - {region: fr, meaning: "purity", intensity: medium}
+    negative:
+      - {region: cn, meaning: "丧事/death", intensity: strong}
+      - {region: jp, meaning: "丧事/death", intensity: strong}
+      - {region: kr, meaning: "丧事/death", intensity: strong}
+      - {region: in, meaning: "mourning", intensity: medium}
+
+  red:
+    hex: ["#FF0000", "#F00", "#CC0000", "#E74C3C"]
+    positive:
+      - {region: cn, meaning: "festive/好运", intensity: strong}
+      - {region: jp, meaning: "festive", intensity: medium}
+      - {region: en, meaning: "热情/vitality", intensity: medium}
+    negative:
+      - {region: za, meaning: "mourning", intensity: medium}
+      - {region: ng, meaning: "death/流血", intensity: strong}
+
+  blue:
+    hex: ["#0000FF", "#00F", "#1A5276", "#2E86DE"]
+    positive:
+      - {region: en, meaning: "信任/professional", intensity: strong}
+      - {region: cn, meaning: "科技/professional", intensity: medium}
+      - {region: de, meaning: "可靠", intensity: medium}
+    negative:
+      - {region: ir, meaning: "mourning", intensity: medium}
+      - {region: mx, meaning: "丧事", intensity: weak}
+
+  green:
+    hex: ["#008000", "#00FF00", "#2E8B57", "#27AE60"]
+    positive:
+      - {region: en, meaning: "自然/eco-friendly", intensity: strong}
+      - {region: cn, meaning: "生机/eco-friendly", intensity: medium}
+      - {region: sa, meaning: "Islamic sacred color", intensity: strong}
+    negative:
+      - {region: id, meaning: "特定场合禁忌", intensity: weak}
+
+  yellow:
+    hex: ["#FFFF00", "#FF0", "#FFD700"]
+    positive:
+      - {region: cn, meaning: "皇家/nobility", intensity: strong}
+      - {region: en, meaning: "乐观/警示", intensity: medium}
+    negative:
+      - {region: fr, meaning: "not忠/背叛", intensity: medium}
+      - {region: de, meaning: "嫉妒", intensity: weak}
+
+  purple:
+    hex: ["#800080", "#6A0DAD", "#8E44AD"]
+    positive:
+      - {region: en, meaning: "皇家/高贵", intensity: medium}
+      - {region: jp, meaning: "高贵/wealth", intensity: medium}
+    negative:
+      - {region: br, meaning: "mourning/not幸", intensity: strong}
+      - {region: it, meaning: "negative", intensity: medium}
+      - {region: th, meaning: "widowed", intensity: medium}
+
+  black:
+    hex: ["#000000", "#000", "#2C3E50"]
+    positive:
+      - {region: en, meaning: "高端/elegance", intensity: strong}
+      - {region: de, meaning: "professional", intensity: medium}
+    negative:
+      - {region: cn, meaning: "丧事", intensity: strong}
+      - {region: jp, meaning: "丧事", intensity: medium}
+      - {region: th, meaning: "not吉利", intensity: medium}
+
+  orange:
+    hex: ["#FFA500", "#FF6600", "#F39C12"]
+    positive:
+      - {region: en, meaning: "vitality/creativity", intensity: medium}
+      - {region: nl, meaning: "皇室色", intensity: strong}
+    negative: []
+
+# region组
+region_groups:
+  east-asia: [cn, jp, kr]
+  southeast-asia: [th, id, vi, ms]
+  south-asia: [in, pk, bd]
+  middle-east: [sa, ae, eg, ir, tr]
+  europe: [en, de, fr, es, it, nl, uk, pl, sv]
+  south-america: [br, mx, ar]
+  africa: [za, ng, eg]

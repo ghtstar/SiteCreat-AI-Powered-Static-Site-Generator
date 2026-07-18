@@ -1,0 +1,5 @@
+/* Blog Theme — Responsive */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+@media (max-width: 768px) { .container { padding: 0 1rem; } .article-card { padding: 1rem; } .sidebar { display: none; } }
+@media (max-width: 480px) { .article-content { font-size: 0.95rem; } .article-content pre { font-size: 0.85rem; } }
+@media print { .nav-main, .site-footer, .sidebar, .comment-section { display: none; } .article-content { font-size: 12pt; } }

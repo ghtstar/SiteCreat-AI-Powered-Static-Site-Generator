@@ -1,0 +1,23 @@
+<!-- Component: Main Navigation -->
+<!-- Usage: <!-- @import: nav-main --> -->
+<nav class="nav-main" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="/" class="nav-logo" aria-label="Home">
+      <img src="/assets/img/logo.svg" alt="{{site_name}}" width="120" height="32">
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="/" data-i18n="nav_home">Home</a></li>
+      <li><a href="/products/" data-i18n="nav_products">Products</a></li>
+      <li><a href="/about/" data-i18n="nav_about">About</a></li>
+      <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
+      <li><a href="/contact/" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <!-- @import: language-switcher -->
+      <!-- @import: search-bar -->
+    </div>
+  </div>
+</nav>

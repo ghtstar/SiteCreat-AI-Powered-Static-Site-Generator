@@ -1,0 +1,103 @@
+# 语言注册表 — SiteCreat
+# 支持的语言列表 (100+ 可扩展)
+
+# 核心语言 (Tier 1) — 默认启用
+tier_1:
+  - code: en
+    name: English
+    native: English
+    rtl: false
+    region: global
+    locale: en_US
+  - code: zh
+    name: Chinese
+    native: 中文
+    rtl: false
+    region: east-asia
+    locale: zh_CN
+  - code: de
+    name: German
+    native: Deutsch
+    rtl: false
+    region: europe
+    locale: de_DE
+  - code: fr
+    name: French
+    native: Français
+    rtl: false
+    region: europe
+    locale: fr_FR
+  - code: es
+    name: Spanish
+    native: Español
+    rtl: false
+    region: europe
+    locale: es_ES
+  - code: ru
+    name: Russian
+    native: Русский
+    rtl: false
+    region: europe
+    locale: ru_RU
+  - code: ar
+    name: Arabic
+    native: العربية
+    rtl: true
+    region: middle-east
+    locale: ar_SA
+
+# 扩展语言 (Tier 2)
+tier_2:
+  - {code: ja, name: Japanese, native: 日本語, rtl: false, region: east-asia, locale: ja_JP}
+  - {code: ko, name: Korean, native: 한국어, rtl: false, region: east-asia, locale: ko_KR}
+  - {code: pt, name: Portuguese, native: Português, rtl: false, region: south-america, locale: pt_BR}
+  - {code: it, name: Italian, native: Italiano, rtl: false, region: europe, locale: it_IT}
+  - {code: nl, name: Dutch, native: Nederlands, rtl: false, region: europe, locale: nl_NL}
+  - {code: tr, name: Turkish, native: Türkçe, rtl: false, region: middle-east, locale: tr_TR}
+  - {code: hi, name: Hindi, native: हिन्दी, rtl: false, region: south-asia, locale: hi_IN}
+  - {code: th, name: Thai, native: ไทย, rtl: false, region: southeast-asia, locale: th_TH}
+  - {code: vi, name: Vietnamese, native: Tiếng Việt, rtl: false, region: southeast-asia, locale: vi_VN}
+  - {code: id, name: Indonesian, native: Bahasa Indonesia, rtl: false, region: southeast-asia, locale: id_ID}
+  - {code: pl, name: Polish, native: Polski, rtl: false, region: europe, locale: pl_PL}
+  - {code: sv, name: Swedish, native: Svenska, rtl: false, region: europe, locale: sv_SE}
+  - {code: fa, name: Persian, native: فارسی, rtl: true, region: middle-east, locale: fa_IR}
+
+# 区域语言 (Tier 3)
+tier_3:
+  - {code: uk, name: Ukrainian, native: Українська, rtl: false, region: europe, locale: uk_UA}
+  - {code: cs, name: Czech, native: Čeština, rtl: false, region: europe, locale: cs_CZ}
+  - {code: el, name: Greek, native: Ελληνικά, rtl: false, region: europe, locale: el_GR}
+  - {code: ro, name: Romanian, native: Română, rtl: false, region: europe, locale: ro_RO}
+  - {code: hu, name: Hungarian, native: Magyar, rtl: false, region: europe, locale: hu_HU}
+  - {code: fi, name: Finnish, native: Suomi, rtl: false, region: europe, locale: fi_FI}
+  - {code: da, name: Danish, native: Dansk, rtl: false, region: europe, locale: da_DK}
+  - {code: no, name: Norwegian, native: Norsk, rtl: false, region: europe, locale: no_NO}
+  - {code: he, name: Hebrew, native: עברית, rtl: true, region: middle-east, locale: he_IL}
+  - {code: ms, name: Malay, native: Bahasa Melayu, rtl: false, region: southeast-asia, locale: ms_MY}
+  - {code: bn, name: Bengali, native: বাংলা, rtl: false, region: south-asia, locale: bn_BD}
+  - {code: ta, name: Tamil, native: தமிழ், rtl: false, region: south-asia, locale: ta_IN}
+  - {code: ur, name: Urdu, native: اردو, rtl: true, region: south-asia, locale: ur_PK}
+  - {code: fil, name: Filipino, native: Filipino, rtl: false, region: southeast-asia, locale: fil_PH}
+  - {code: sk, name: Slovak, native: Slovenčina, rtl: false, region: europe, locale: sk_SK}
+  - {code: bg, name: Bulgarian, native: Български, rtl: false, region: europe, locale: bg_BG}
+  - {code: hr, name: Croatian, native: Hrvatski, rtl: false, region: europe, locale: hr_HR}
+  - {code: sr, name: Serbian, native: Српски, rtl: false, region: europe, locale: sr_RS}
+  - {code: lt, name: Lithuanian, native: Lietuvių, rtl: false, region: europe, locale: lt_LT}
+  - {code: lv, name: Latvian, native: Latviešu, rtl: false, region: europe, locale: lv_LV}
+
+# RTL 语言列表
+rtl_languages:
+  - ar
+  - he
+  - fa
+  - ur
+
+# 地区分组
+region_groups:
+  east-asia: [zh, ja, ko]
+  southeast-asia: [th, vi, id, ms, fil]
+  south-asia: [hi, bn, ta, ur]
+  europe: [en, de, fr, es, it, nl, ru, pl, sv, uk, cs, el, ro, hu, fi, da, no, sk, bg, hr, sr, lt, lv]
+  middle-east: [ar, tr, fa, he]
+  south-america: [pt]
+  global: [en]

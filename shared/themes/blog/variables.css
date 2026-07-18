@@ -1,0 +1,27 @@
+/* Blog Theme — CSS Custom Properties */
+:root {
+  --color-primary: #0f766e;
+  --color-secondary: #134e4a;
+  --color-accent: #f97316;
+  --color-bg: #fefce8;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-text-secondary: #78716c;
+  --color-border: #e7e5e4;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-error: #dc2626;
+  --font-heading: 'Merriweather', 'Noto Serif', serif;
+  --font-body: 'Source Sans 3', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 10px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 20px rgba(0,0,0,0.1);
+  --header-height: 60px;
+  --footer-height: 180px;
+  --max-width: 800px;
+  --content-width: 720px;
+}

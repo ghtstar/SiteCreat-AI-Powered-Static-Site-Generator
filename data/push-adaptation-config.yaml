@@ -1,0 +1,110 @@
+# 推送adaptconfiguration
+# Source: Plan document §22.3 crawleradaptanalyze与智能推送engine
+
+push_adaptation_config:
+  # === platform画像与contentversion ===
+  content_versioning:
+    enabled: true
+    version_by_platform: true
+    version_by_region: true
+    version_by_language: true
+    cache_versions: true
+
+  # === 语气adapt ===
+  tone_adaptation:
+    rules:
+      search_engine:
+        tone: "factual"
+        style: "structured"
+        emphasis: "keywords"
+      ai_engine:
+        tone: "factual"
+        style: "conversational"
+        emphasis: "facts_citations"
+      social_media_professional:
+        tone: "professional"
+        style: "engaging"
+        emphasis: "thought_leadership"
+      social_media_casual:
+        tone: "friendly"
+        style: "casual"
+        emphasis: "engagement"
+      b2b_platform:
+        tone: "product_focused"
+        style: "specification_heavy"
+        emphasis: "product_features"
+      video_platform:
+        tone: "engaging"
+        style: "entertaining"
+        emphasis: "visual_storytelling"
+
+  # === content长度adapt ===
+  length_adaptation:
+    title:
+      search_engine: 60
+      twitter: 70
+      linkedin: 120
+      facebook: 100
+      medium: 100
+      youtube: 100
+      alibaba: 128
+    body:
+      twitter: 280
+      linkedin: 3000
+      facebook: 5000
+      medium: 7500
+      youtube: 5000
+      alibaba: 5000
+
+  # === 推送时机optimize ===
+  timing_optimization:
+    timezone_aware: true
+    avoid_holidays: false
+    avoid_weekends:
+      - "linkedin"
+      - "alibaba"
+    best_times:
+      morning: { start: "08:00", end: "10:00", platforms: ["linkedin", "twitter"] }
+      afternoon: { start: "13:00", end: "15:00", platforms: ["facebook", "medium"] }
+      evening: { start: "18:00", end: "21:00", platforms: ["wechat", "youtube"] }
+    frequency_limits:
+      twitter: 10
+      linkedin: 1
+      facebook: 2
+      medium: 1
+      youtube: 1
+
+  # === 多platform联动 ===
+  cross_platform:
+    enabled: true
+    cascade_delay_minutes: 30
+    order:
+      - "linkedin"
+      - "twitter"
+      - "facebook"
+      - "medium"
+      - "youtube"
+    auto_interact: true
+    interaction_types: ["like", "share", "comment"]
+
+  # === auto互动 ===
+  auto_interaction:
+    enabled: true
+    like_probability: 0.3
+    share_probability: 0.15
+    comment_probability: 0.05
+    comment_templates:
+      - "Great insights!"
+      - "Thanks for sharing this."
+      - "Very informative."
+    avoid_over_interaction: true
+    max_daily_interactions: 50
+
+  # === content质量门槛 ===
+  quality_gate:
+    min_readability_score: 60
+    min_word_count: 100
+    max_keyword_density: 0.03
+    require_image: true
+    require_cta: true
+    brand_compliance_check: true

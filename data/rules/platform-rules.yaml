@@ -1,0 +1,59 @@
+# platformrule
+# Source: Plan document §22.3 和 §20.3 多platform发与联动
+
+rules:
+  - id: "PLT-001"
+    category: "platform"
+    severity: "critical"
+    name: "LinkedIn professionalcontentstandard"
+    check: "LinkedIn content必须为professional语气, 口语化表达"
+    fix: "调整为professional语气"
+
+  - id: "PLT-002"
+    category: "platform"
+    severity: "critical"
+    name: "Twitter 字limit"
+    check: "Twitter 帖文not得超 280 字符"
+    fix: "缩短contentuse线程"
+
+  - id: "PLT-003"
+    category: "platform"
+    severity: "warning"
+    name: "图片尺寸adapt"
+    check: "各platform图片必须符合推荐尺寸"
+    fix: " optimal_image_size crop"
+
+  - id: "PLT-004"
+    category: "platform"
+    severity: "warning"
+    name: "发布频率limit"
+    check: "单platform日发布频率not得超限"
+    fix: " frequency_limits schedule"
+
+  - id: "PLT-005"
+    category: "platform"
+    severity: "info"
+    name: "最佳发布time"
+    check: "发布time应platform最佳时段"
+    fix: "use best_post_time schedule"
+
+  - id: "PLT-006"
+    category: "platform"
+    severity: "warning"
+    name: "跨platformcontent一致性"
+    check: "跨platform推送的核心info必须一致"
+    fix: "use content_versioning 统一核心info"
+
+  - id: "PLT-007"
+    category: "platform"
+    severity: "info"
+    name: "auto互动控制"
+    check: "auto互动频率not得过高(避免封号风险)"
+    fix: " max_daily_interactions limit"
+
+  - id: "PLT-008"
+    category: "platform"
+    severity: "critical"
+    name: "B2B platform公司资料完整性"
+    check: "B2B platform发布前需有完整公司资料"
+    fix: "补全公司资料"

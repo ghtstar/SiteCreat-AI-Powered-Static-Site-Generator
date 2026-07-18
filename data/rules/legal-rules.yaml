@@ -1,0 +1,73 @@
+# 法律rule
+# Source: Plan document §22.5 crawlerdatacompliance与可信度保障体系
+
+rules:
+  - id: "LGL-001"
+    category: "legal"
+    severity: "critical"
+    name: "隐私政策page"
+    check: "网站必须有隐私政策page"
+    fix: "create隐私政策page"
+
+  - id: "LGL-002"
+    category: "legal"
+    severity: "critical"
+    name: "服务款page"
+    check: "网站必须有服务款page"
+    fix: "create服务款page"
+
+  - id: "LGL-003"
+    category: "legal"
+    severity: "critical"
+    name: "Cookie policy statement"
+    check: "网站必须有 Cookie policy statement"
+    fix: "create Cookie 政策pagebanner"
+
+  - id: "LGL-004"
+    category: "legal"
+    severity: "critical"
+    name: "GDPR data主体权利"
+    check: "必须providedata主体权利行使入口(access/delete/modify/export)"
+    fix: "adddata权利请求表单"
+
+  - id: "LGL-005"
+    category: "legal"
+    severity: "warning"
+    name: "copyright notice"
+    check: "网站必须有copyright notice"
+    fix: "脚addcopyright notice"
+
+  - id: "LGL-006"
+    category: "legal"
+    severity: "warning"
+    name: " Impressum(德国要求)"
+    check: "面向德国user的网站必须有 Impressum(法律声明)"
+    fix: "create Impressum page"
+
+  - id: "LGL-007"
+    category: "legal"
+    severity: "warning"
+    name: "CCPA 'Do Not Sell' 链接"
+    check: "面向加州user的网站必须有 'Do Not Sell My Info' 链接"
+    fix: "add CCPA 声明链接"
+
+  - id: "LGL-008"
+    category: "legal"
+    severity: "info"
+    name: "ADA 可access性声明"
+    check: "网站应有可access性声明"
+    fix: "create可access性声明page"
+
+  - id: "LGL-009"
+    category: "legal"
+    severity: "warning"
+    name: "data跨境传输声明"
+    check: "涉及data跨境传输时需有相应声明"
+    fix: "adddata跨境传输声明"
+
+  - id: "LGL-010"
+    category: "legal"
+    severity: "critical"
+    name: "成人protect"
+    check: "target受众可能include成人, 需有相应protect措施"
+    fix: "add成人protect声明和龄limit"

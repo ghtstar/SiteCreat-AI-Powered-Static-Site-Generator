@@ -1,0 +1,6 @@
+/* SaaS Theme — Responsive */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 2rem; }
+@media (max-width: 1024px) { .container { padding: 0 1.5rem; } .pricing-table { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .container { padding: 0 1rem; } .pricing-table { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; } .nav-menu { display: none; } .cta-banner { padding: 2rem 1rem; } }
+@media (max-width: 480px) { .hero-title { font-size: 1.5rem; } }
+@media print { .nav-main, .site-footer, .cta-banner { display: none; } }

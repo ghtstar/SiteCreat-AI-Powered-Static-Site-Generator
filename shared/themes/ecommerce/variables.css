@@ -1,0 +1,27 @@
+/* Ecommerce Theme — CSS Custom Properties */
+:root {
+  --color-primary: #7c3aed;
+  --color-secondary: #5b21b6;
+  --color-accent: #ec4899;
+  --color-bg: #ffffff;
+  --color-surface: #fafafa;
+  --color-text: #18181b;
+  --color-text-secondary: #71717a;
+  --color-border: #e4e4e7;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --font-heading: 'Poppins', 'Noto Sans', sans-serif;
+  --font-body: 'Inter', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --header-height: 72px;
+  --footer-height: 240px;
+  --max-width: 1440px;
+  --content-width: 1200px;
+}

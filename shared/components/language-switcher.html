@@ -1,0 +1,21 @@
+<!-- Component: Language Switcher -->
+<!-- Usage: <!-- @import: language-switcher --> -->
+<div class="lang-switcher" role="group" aria-label="Language selection">
+  <button class="lang-current" aria-haspopup="true" aria-expanded="false">
+    <span class="lang-flag">{{current_lang_flag}}</span>
+    <span class="lang-code">{{current_lang}}</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    </svg>
+  </button>
+  <ul class="lang-dropdown" role="menu" hidden>
+    {{#each languages}}
+    <li role="none">
+      <a href="{{this.url}}" role="menuitem" hreflang="{{this.code}}" rel="alternate">
+        <span class="lang-flag">{{this.flag}}</span>
+        <span class="lang-name">{{this.name}}</span>
+      </a>
+    </li>
+    {{/each}}
+  </ul>
+</div>
