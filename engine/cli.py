@@ -82,7 +82,7 @@ pass_ctx = click.make_pass_decorator(Ctx)
 # ============================================================
 
 @click.group(cls=SiteCreatGroup, context_settings={"help_option_names": ["-h", "--help"]})
-@click.option("--site", default=None, help="Specify site name (required, e.g.: moduleslink)")
+@click.option("--site", default=None, help="Specify site name (required, e.g.: www.moduleslink.com)")
 @click.option("--lang", default=None, help="Specify language code (e.g.: zh, en, de)")
 @click.option("--region", default=None, help="Specify region code (e.g.: CN, US, DE)")
 @click.option("--debug", is_flag=True, help="Debug mode (no AI calls/verbose logging/template substitution)")
@@ -102,7 +102,67 @@ pass_ctx = click.make_pass_decorator(Ctx)
 @click.version_option(version="2.0.0", prog_name="sitecreat")
 @click.pass_context
 def cli(ctx, site, lang, region, debug, no_ai, dry_run, verbose, quiet, format, config, perfect, auto):
-    """SiteCreat AI-Powered Static Site Generator"""
+    """SiteCreat AI-Powered Static Site Generator
+
+Quick Start Guide for Beginners:
+  1. Create a new site:          sitecreat init --name www.moduleslink.com --type industrial-b2b
+  2. Clone an existing website:  sitecreat clone from-url --name www.moduleslink.com --url https://example.com
+  3. Build your site:            sitecreat --site www.moduleslink.com build
+  4. Preview locally:            sitecreat --site www.moduleslink.com serve
+  5. Deploy to production:       sitecreat --site www.moduleslink.com deploy
+
+Interactive Wizards (Recommended for Beginners):
+  sitecreat start new          # Guided site creation (4 steps)
+  sitecreat start clone        # Guided website cloning (4 steps)
+  sitecreat start optimize     # Guided SEO/GEO optimization (3 steps)
+  sitecreat start deploy       # Guided deployment (4 steps)
+  sitecreat start workflow     # Complete end-to-end workflow
+
+How to Get Help:
+  sitecreat --help                      # Show this help message
+  sitecreat start --help                # View all interactive wizards
+  sitecreat start new --help            # View new site wizard details
+  sitecreat start clone --help          # View clone wizard details
+  sitecreat clone --help                # View cloning commands
+  sitecreat clone from-url --help       # View from-url command details
+  sitecreat init --help                 # View init command details
+  sitecreat build --help                # View build command details
+  sitecreat serve --help                # View serve command details
+  sitecreat --site www.moduleslink.com build --help  # View build with site context
+
+Common Workflows:
+  # Create site → build → preview → deploy
+  sitecreat init --name www.moduleslink.com
+  sitecreat --site www.moduleslink.com build
+  sitecreat --site www.moduleslink.com serve
+  sitecreat --site www.moduleslink.com deploy
+
+  # Clone website → build → optimize → deploy
+  sitecreat clone from-url --name www.moduleslink.com --url https://example.com --languages en,zh
+  sitecreat --site www.moduleslink.com seo optimize
+  sitecreat --site www.moduleslink.com build
+  sitecreat --site www.moduleslink.com deploy
+
+  # Using interactive wizard (recommended for beginners)
+  sitecreat start workflow
+  # Follow prompts to complete the entire workflow
+
+Global Options:
+  --site <name>     - Specify site name (required for build/serve/deploy)
+  --lang <code>     - Specify language code (e.g., zh, en, de)
+  --region <code>   - Specify region code (e.g., CN, US, DE)
+  --debug           - Enable debug mode
+  --no-ai           - Skip all AI calls (local execution only)
+  --dry-run         - Preview operations without execution
+  --verbose         - Show detailed output
+  --quiet           - Show only critical information
+  --format <fmt>    - Output format: json/table/text/yaml
+  --config <path>   - Specify custom config file
+  --perfect         - Enable perfect mode (auto-fix issues)
+  --auto            - Fully automatic mode (no confirmation)
+
+Version: 2.0.0
+"""
     ctx.obj = Ctx(ctx)
 
 
@@ -161,6 +221,7 @@ def _register_all():
     from .cmds_navigation import register as r_navigation
     from .cmds_security import register as r_security
     from .cmds_clone import register as r_clone
+    from .cmds_start import register as r_start
 
     for r in [
         r_core, r_content, r_i18n, r_seo, r_design, r_browser, r_crawl, r_migrate,
@@ -169,7 +230,7 @@ def _register_all():
         r_daemon, r_smart, r_blog, r_geo, r_distribute, r_leads, r_revenue,
         r_affiliate, r_stealth, r_push_adapt, r_color, r_layout, r_update,
         r_hybrid, r_optimize, r_template, r_validate, r_model, r_system, r_fix,
-        r_generate, r_search, r_forms, r_navigation, r_security, r_clone,
+        r_generate, r_search, r_forms, r_navigation, r_security, r_clone, r_start,
     ]:
         r(cli, Ctx, pass_ctx)
 

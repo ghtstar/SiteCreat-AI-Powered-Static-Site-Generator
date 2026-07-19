@@ -67,7 +67,7 @@ sitecreat = "engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["engine*"]
+include = ["engine*", "src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

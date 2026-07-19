@@ -116,21 +116,61 @@ cd SiteCreat-AI-Powered-Static-Site-Generator
 pip install -e .
 ```
 
-### 3-Line First Site
+### Interactive Wizards (Recommended for Beginners)
 
 ```bash
-sitecreat init --name mysite --type blog --languages en
-sitecreat --site mysite content add-blog --slug 'hello' --title 'Hello World' --body 'My first post'
-sitecreat --site mysite build
+# Create new site (4 steps: name → type → languages → confirm)
+sitecreat start new
+
+# Clone existing website (4 steps)
+sitecreat start clone
+
+# SEO/GEO optimization (3 steps)
+sitecreat start optimize
+
+# Deploy to production (4 steps)
+sitecreat start deploy
+
+# Complete end-to-end workflow
+sitecreat start workflow
 ```
 
-Open `sites/mysite/output/en/index.html` in your browser — done.
+### Complete End-to-End Workflow
+
+```bash
+# Step 1: Create site
+sitecreat start new
+# or
+sitecreat init --name www.moduleslink.com --type blog --languages en
+
+# Step 2: Add content
+sitecreat --site www.moduleslink.com content add-blog --slug 'hello' --title 'Hello World' --body 'My first post'
+
+# Step 3: Build
+sitecreat --site www.moduleslink.com build
+
+# Step 4: Optimize
+sitecreat --site www.moduleslink.com seo optimize
+sitecreat --site www.moduleslink.com i18n enable zh de ja
+sitecreat --site www.moduleslink.com optimize image
+
+# Step 5: Validate
+sitecreat --site www.moduleslink.com validate all
+
+# Step 6: Deploy
+sitecreat --site www.moduleslink.com deploy check
+sitecreat --site www.moduleslink.com deploy auto --server prod
+
+# Step 7: Start CMS for content management
+sitecreat --site www.moduleslink.com cms start
+sitecreat --site www.moduleslink.com cms user-add --username admin --password secure123 --role admin
+```
 
 ### AI-Powered Workflow
 
 ```bash
 # 7-step perfect workflow: generate → optimize → translate → audit → deploy
-sitecreat --site mysite smart deploy --from-text 'Product description...' --type product --perfect
+sitecreat --site www.moduleslink.com smart deploy --from-text 'Product description...' --type product --perfect
 ```
 
 ---
@@ -192,6 +232,22 @@ cat dist/robots.txt          # 26 AI crawler rules
 | `sitecreat --site <name> clean` | Clean build artifacts |
 | `sitecreat --site <name> validate all` | Full validation suite |
 
+### Interactive Wizards
+| Command | Description |
+|---------|-------------|
+| `sitecreat start new` | Create new site (4-step wizard) |
+| `sitecreat start clone` | Clone existing website (4-step wizard) |
+| `sitecreat start optimize` | SEO/GEO optimization (3-step wizard) |
+| `sitecreat start deploy` | Deploy to production (4-step wizard) |
+| `sitecreat start workflow` | Complete end-to-end workflow |
+
+### Clone
+| Command | Description |
+|---------|-------------|
+| `sitecreat clone from-url --name <name> --url <url>` | Clone from website URL |
+| `sitecreat clone from-local --name <name> --path <path>` | Clone from local files |
+| `sitecreat clone status --site <name>` | Check clone status |
+
 ### Content & AI
 | Command | Description |
 |---------|-------------|
@@ -227,6 +283,23 @@ cat dist/robots.txt          # 26 AI crawler rules
 | `security audit` | Security audit |
 | `compliance check --all` | Full compliance check |
 
+### Web CMS
+| Command | Description |
+|---------|-------------|
+| `cms start --port 8080` | Start Web CMS server |
+| `cms stop` | Stop CMS server |
+| `cms status` | Check CMS running status |
+| `cms user-add --username <name> --password <pass> --role <role>` | Add CMS user |
+| `cms user-list` | List CMS users |
+| `cms password-reset --username <name> --password <pass>` | Reset password |
+| `cms api-keygen --name <name> --role <role>` | Generate API key |
+| `cms api-keys` | List API keys |
+| `cms api-revoke --key-id <id>` | Revoke API key |
+| `cms roles` | List available roles |
+| `cms permissions --role <role>` | View role permissions |
+| `cms dashboard` | View CMS dashboard |
+| `cms audit-log` | View audit log |
+
 Run `sitecreat --help` for the complete command tree, or `sitecreat <group> --help` for any group.
 
 ---
@@ -234,7 +307,7 @@ Run `sitecreat --help` for the complete command tree, or `sitecreat <group> --he
 ## ⚙️ Configuration
 
 ```yaml
-# sites/mysite/config.yaml
+# sites/www.moduleslink.com/config.yaml
 site:
   name: "My Website"
   base_url: "https://www.example.com"

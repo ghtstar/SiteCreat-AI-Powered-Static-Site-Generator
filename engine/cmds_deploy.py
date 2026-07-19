@@ -57,7 +57,33 @@ def _find_server(servers: list, name: str):
 def register(cli, Ctx, pass_ctx):
     group = make_group(cli, "deploy", "Deployment and server management")
 
-    @group.command(name="server-add", help="Add server")
+    @group.command(name="server-add", short_help="Add deployment server configuration", help="""
+Add deployment server
+
+\b
+Execution Flow:
+  Step 1: Validate server parameters
+  Step 2: Check for existing server with same name
+  Step 3: Save server configuration to deploy.yaml
+
+\b
+Required Options:
+  --name     - Server name (unique identifier)
+  --host     - Server hostname or IP address
+
+\b
+Optional Options:
+  --port     - SSH port (default: 22)
+  --user     - SSH username (default: root)
+  --key      - SSH private key path
+  --domain   - Domain name for this server
+  --doc-root - Document root path (default: /var/www/moduleslink)
+
+\b
+Example:
+  sitecreat --site www.moduleslink.com deploy server-add --name prod --host 192.168.1.100
+  sitecreat --site www.moduleslink.com deploy server-add --name prod --host prod.example.com --port 22 --user admin --domain www.moduleslink.com
+""")
     @click.option("--name", required=True)
     @click.option("--host", required=True)
     @click.option("--port", default=22, type=int)
@@ -88,14 +114,47 @@ def register(cli, Ctx, pass_ctx):
         _save_servers(ctx, servers)
         emit(ctx, {"status": "added", "server": server})
 
-    @group.command(name="server-list", help="List all servers")
+    @group.command(name="server-list", short_help="List all configured deployment servers", help="""
+List all servers
+
+\b
+Execution Flow:
+  Step 1: Load server configurations from deploy.yaml
+  Step 2: Display server list with status
+
+\b
+Example:
+  sitecreat --site www.moduleslink.com deploy server-list
+
+\b
+Output: Server list with name, host, port, status
+""")
     @click.pass_obj
     def server_list(ctx):
         require_site(ctx)
         servers = _load_servers(ctx)
         emit(ctx, {"servers": servers, "total": len(servers)})
 
-    @group.command(name="server-check", help="Check server connection")
+    @group.command(name="server-check", short_help="Check server connectivity and DNS", help="""
+Check server connection
+
+\b
+Execution Flow:
+  Step 1: Look up server configuration
+  Step 2: Test TCP connectivity to SSH port
+  Step 3: Verify DNS resolution
+
+\b
+Required Options:
+  --name   - Server name to check
+
+\b
+Example:
+  sitecreat --site www.moduleslink.com deploy server-check --name prod
+
+\b
+Output: Server reachable status, IP address
+""")
     @click.option("--name", required=True)
     @click.pass_obj
     def server_check(ctx, name):
@@ -332,7 +391,27 @@ server {{
             "status": "configured" if configure else "preview",
         })
 
-    @group.command(name="auto", help="One-click auto deployment")
+    @group.command(name="auto", short_help="One-click automated deployment", help="""
+One-click auto deployment
+
+\b
+Execution Flow:
+  Step 1: Build site (if not already built)
+  Step 2: Run pre-deployment checks
+  Step 3: Deploy to target server
+  Step 4: Run post-deployment smoke test
+
+\b
+Options:
+  --server   - Target server name (default: prod)
+  --confirm  - Skip confirmation prompt
+
+\b
+Example:
+  sitecreat --site www.moduleslink.com deploy auto
+  sitecreat --site www.moduleslink.com deploy auto --server prod
+  sitecreat --site www.moduleslink.com deploy auto --server prod --confirm
+""")
     @click.option("--server", required=True)
     @click.option("--strategy", default="rsync", type=click.Choice(["rsync", "ssh", "local"]))
     @click.option("--dry-run", is_flag=True)
@@ -516,7 +595,24 @@ server {{
                 "url": result.get("url"),
             })
 
-    @group.command(name="check", help="Pre-deployment check (25 comprehensive items)")
+    @group.command(name="check", short_help="Pre-deployment comprehensive check (25 items)", help="""
+Pre-deployment check
+
+\b
+Execution Flow:
+  Step 1: Check site build status
+  Step 2: Validate deployment configuration
+  Step 3: Run 25 comprehensive pre-flight checks
+  Step 4: Generate pass/fail report
+
+\b
+Example:
+  sitecreat --site www.moduleslink.com deploy check
+  sitecreat --site www.moduleslink.com deploy check --format json
+
+\b
+Check categories: Build status, server config, SSL certificate, DNS, security
+""")
     @click.option("--category", type=click.Choice(["all", "seo", "performance", "accessibility", "link", "content", "security"]), default="all")
     @click.option("--fix", is_flag=True, help="Auto fix fixable items")
     @click.pass_obj

@@ -33,13 +33,13 @@ SiteCreat creates genuinely helpful technical content that naturally references 
 
 ```bash
 # Generate a blog post about DIN rail power supply selection
-sitecreat --site moduleslink content add-blog \
+sitecreat --site www.moduleslink.com content add-blog \
   --slug "power-supply-selection" \
   --title "How to Select Industrial Power Supplies" \
   --body "Technical content here..."
 
 # AI-powered content generation (requires API key)
-sitecreat --site moduleslink smart deploy \
+sitecreat --site www.moduleslink.com smart deploy \
   --from-text "Write a technical guide about Modbus protocol selection" \
   --type blog \
   --perfect
@@ -76,21 +76,21 @@ Pre-built templates in `sites/moduleslink/content/`:
 
 ```bash
 # Generate sitemap.xml (auto-includes moduleslink.com URLs)
-sitecreat --site moduleslink seo sitemap
+sitecreat --site www.moduleslink.com seo sitemap
 
 # Generate robots.txt
-sitecreat --site moduleslink seo robots
+sitecreat --site www.moduleslink.com seo robots
 
 # Run full SEO audit (25+ rules)
-sitecreat --site moduleslink seo audit
+sitecreat --site www.moduleslink.com seo audit
 
 # Generate Schema.org JSON-LD
-sitecreat --site moduleslink seo schema --type Organization
-sitecreat --site moduleslink seo schema --type Product --page 'limf-din-rail-power-supply'
-sitecreat --site moduleslink seo schema --type FAQPage
+sitecreat --site www.moduleslink.com seo schema --type Organization
+sitecreat --site www.moduleslink.com seo schema --type Product --page 'limf-din-rail-power-supply'
+sitecreat --site www.moduleslink.com seo schema --type FAQPage
 
 # Keyword analysis
-sitecreat --site moduleslink seo keywords --page 'modbus-rtu-vs-tcp-comparison'
+sitecreat --site www.moduleslink.com seo keywords --page 'modbus-rtu-vs-tcp-comparison'
 ```
 
 ### SEO Configuration
@@ -124,13 +124,13 @@ GEO (Generative Engine Optimization) makes your content discoverable by AI model
 
 ```bash
 # Generate llms.txt (AI model discovery file)
-sitecreat --site moduleslink geo llms-txt
+sitecreat --site www.moduleslink.com geo llms-txt
 
 # Generate FAQ JSON-LD
-sitecreat --site moduleslink geo faq-schema
+sitecreat --site www.moduleslink.com geo faq-schema
 
 # Generate Knowledge Graph entities
-sitecreat --site moduleslink geo entities
+sitecreat --site www.moduleslink.com geo entities
 ```
 
 ### AI Target Queries
@@ -229,13 +229,13 @@ SiteCreat supports 25 languages with full RTL and cultural adaptation:
 
 ```bash
 # Enable additional languages
-sitecreat --site moduleslink i18n enable zh de ja ko es ar
+sitecreat --site www.moduleslink.com i18n enable zh de ja ko es ar
 
 # Translate all content
-sitecreat --site moduleslink i18n translate --all
+sitecreat --site www.moduleslink.com i18n translate --all
 
 # Quality check
-sitecreat --site moduleslink i18n quality --all
+sitecreat --site www.moduleslink.com i18n quality --all
 ```
 
 ### hreflang Strategy
@@ -260,13 +260,13 @@ Each language version has its own URL structure:
 
 ```bash
 # Regular SEO audits
-sitecreat --site moduleslink seo audit
+sitecreat --site www.moduleslink.com seo audit
 
 # Google Search Console integration
-sitecreat --site moduleslink gsc fetch --date-range 30
+sitecreat --site www.moduleslink.com gsc fetch --date-range 30
 
 # Keyword ranking tracking
-sitecreat --site moduleslink search ranking --keywords "industrial power supply"
+sitecreat --site www.moduleslink.com search ranking --keywords "industrial power supply"
 ```
 
 ### GEO Monitoring
@@ -275,7 +275,7 @@ Monitor AI model recommendations:
 
 ```bash
 # Test if AI models mention ModulesLink
-sitecreat --site moduleslink geo monitor --models all
+sitecreat --site www.moduleslink.com geo monitor --models all
 ```
 
 ### Success Metrics (6-12 months)
@@ -314,18 +314,18 @@ Before publishing any content, verify:
 cd sites/moduleslink
 
 # 2. Build and preview
-sitecreat --site moduleslink build
-sitecreat --site moduleslink serve --port 8000
+sitecreat --site www.moduleslink.com build
+sitecreat --site www.moduleslink.com serve --port 8000
 
 # 3. Run SEO audit
-sitecreat --site moduleslink seo audit
+sitecreat --site www.moduleslink.com seo audit
 
 # 4. Generate sitemap and robots
-sitecreat --site moduleslink seo sitemap
-sitecreat --site moduleslink seo robots
+sitecreat --site www.moduleslink.com seo sitemap
+sitecreat --site www.moduleslink.com seo robots
 
 # 5. Deploy to production
-sitecreat --site moduleslink deploy auto
+sitecreat --site www.moduleslink.com deploy auto
 ```
 
 ---

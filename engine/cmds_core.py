@@ -16,7 +16,36 @@ def register(cli, Ctx, pass_ctx):
     # ============================================================
     # init — Initialize site
     # ============================================================
-    @cli.command(help="Initialize site")
+    @cli.command(help="""
+Initialize site
+
+\b
+Execution Flow:
+  Step 1: Create site directory structure (sites/<name>/config, content, templates, assets, output, etc.)
+  Step 2: Generate site configuration (config/site.yaml) with basic settings
+  Step 3: Create default templates based on site type
+  Step 4: Initialize i18n directories for specified languages
+
+\b
+Required Options:
+  --name       (required) - Site name to create (e.g., www.moduleslink.com)
+
+\b
+Optional Options:
+  --type                  - Site type: industrial-b2b / ecommerce / blog / saas (default: industrial-b2b)
+  --languages             - Comma-separated languages (e.g., en,zh,de) (default: en)
+  --from-url              - Create from existing website URL (alternative to clone)
+  --template              - Template ID to use (optional)
+
+Example:
+  sitecreat init --name www.moduleslink.com --type industrial-b2b --languages en,zh
+
+\b
+Next Steps After Init:
+  sitecreat --site www.moduleslink.com build    # Build static site
+  sitecreat --site www.moduleslink.com serve    # Preview locally
+  sitecreat --site www.moduleslink.com seo optimize  # Add SEO
+""")
     @click.option("--name", default=None, help="Site name (defaults to --site parameter)")
     @click.option(
         "--type",
@@ -75,7 +104,38 @@ def register(cli, Ctx, pass_ctx):
     # ============================================================
     # build — Build website
     # ============================================================
-    @cli.command(help="Build website")
+    @cli.command(help="""
+Build website
+
+\b
+Execution Flow:
+  Step 1: Load site configuration (config/site.yaml)
+  Step 2: Parse content files (Markdown/HTML in content/)
+  Step 3: Apply templates (templates/local/ or builtin)
+  Step 4: Generate static HTML files (output/)
+  Step 5: Create sitemap and other SEO files
+
+\b
+Required:
+  --site <name> - Must specify existing site name
+
+\b
+Optional Options:
+  --incremental        - Build only changed content (faster)
+  --force              - Force full rebuild (ignores cache)
+  --lang <code>        - Build only specified language (e.g., zh)
+  --page <slug>        - Build only specified page
+  --out <dir>          - Custom output directory
+  --template <id>      - Use specific template ID
+  --dry-run            - Preview build without actual execution
+
+Example:
+  sitecreat --site www.moduleslink.com build
+  sitecreat --site www.moduleslink.com build --incremental
+  sitecreat --site www.moduleslink.com build --lang zh
+
+Note: Run 'sitecreat init' or 'sitecreat clone' first to create a site
+""")
     @click.option("--incremental", is_flag=True, help="Incremental build (only changed parts)")
     @click.option("--force", is_flag=True, help="Force full rebuild")
     @click.option("--from-migration", "from_migration", is_flag=True, help="Build based on migrated content")
@@ -107,7 +167,33 @@ def register(cli, Ctx, pass_ctx):
     # ============================================================
     # serve — Local preview
     # ============================================================
-    @cli.command(help="Start local preview server")
+    @cli.command(help="""
+Start local preview server
+
+\b
+Execution Flow:
+  Step 1: Check output directory exists (run build first if missing)
+  Step 2: Start HTTP server on specified port
+  Step 3: Serve static files from output/ directory
+
+\b
+Required:
+  --site <name> - Must specify existing site name
+  Site must be built first (run 'sitecreat --site <name> build')
+
+\b
+Optional Options:
+  --hot          - Hot reload mode (auto-refresh browser on changes)
+  --port <num>   - Preview port (default: 3000)
+
+Example:
+  sitecreat --site www.moduleslink.com serve
+  sitecreat --site www.moduleslink.com serve --port 8080
+
+Preview URL: http://localhost:3000
+
+Note: Press Ctrl+C to stop the server
+""")
     @click.option("--hot", is_flag=True, help="Hot reload mode")
     @click.option("--port", default=3000, type=int, help="Preview port")
     @click.pass_obj

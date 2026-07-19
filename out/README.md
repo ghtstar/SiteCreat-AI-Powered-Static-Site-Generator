@@ -31,7 +31,7 @@ paths:
 
 构建时使用 `--out` 参数可将产物输出到此目录:
 ```bash
-sitecreat --site mysite build --out
+sitecreat --site www.moduleslink.com build --out
 ```
 
 ## 实际示例：ModulesLink 站点

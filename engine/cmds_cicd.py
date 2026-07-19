@@ -141,6 +141,7 @@ def register(cli, Ctx, pass_ctx):
                     unit_result["errors"].append(str(e))
             else:
                 unit_result["errors"].append(f"Test directory does not exist: {test_dir}")
+                results["skipped"] += 1
             results["details"]["unit"] = unit_result
             results["test_types"].append("unit")
             results["passed"] += unit_result["passed"]
@@ -200,51 +201,61 @@ def register(cli, Ctx, pass_ctx):
             seo_result = {"total": 0, "passed": 0, "failed": 0, "errors": []}
             output_dir = site_path(ctx.site) / "output"
             if output_dir.exists():
-                # Check sitemap.xml
-                sitemap = output_dir / "sitemap.xml"
-                seo_result["total"] += 1
-                if sitemap.exists():
-                    seo_result["passed"] += 1
+                html_files = list(output_dir.rglob("*.html"))
+                if not html_files:
+                    seo_result["errors"].append("output directory is empty (site not built)")
+                    results["skipped"] += 1
                 else:
-                    seo_result["failed"] += 1
-                    seo_result["errors"].append("Missing sitemap.xml")
-                # Check robots.txt
-                robots = output_dir / "robots.txt"
-                seo_result["total"] += 1
-                if robots.exists():
-                    seo_result["passed"] += 1
-                else:
-                    seo_result["failed"] += 1
-                    seo_result["errors"].append("Missing robots.txt")
-                # Check SEO elements for each HTML
-                html_files = list(output_dir.rglob("*.html"))[:50]
-                for hf in html_files:
-                    seo_result["total"] += 3
-                    content = hf.read_text(encoding="utf-8")
-                    if "<title>" in content and "</title>" in content:
+                    # Check sitemap.xml
+                    sitemap = output_dir / "sitemap.xml"
+                    seo_result["total"] += 1
+                    if sitemap.exists():
                         seo_result["passed"] += 1
                     else:
                         seo_result["failed"] += 1
-                        seo_result["errors"].append(f"{hf.name}: Missing title")
-                    if 'meta name="description"' in content:
+                        seo_result["errors"].append("Missing sitemap.xml")
+                    # Check robots.txt
+                    robots = output_dir / "robots.txt"
+                    seo_result["total"] += 1
+                    if robots.exists():
                         seo_result["passed"] += 1
                     else:
                         seo_result["failed"] += 1
-                        seo_result["errors"].append(f"{hf.name}: Missing description")
-                    if 'meta name="viewport"' in content:
-                        seo_result["passed"] += 1
-                    else:
-                        seo_result["failed"] += 1
-                        seo_result["errors"].append(f"{hf.name}: Missing viewport")
+                        seo_result["errors"].append("Missing robots.txt")
+                    # Check SEO elements for each HTML
+                    html_files = html_files[:50]
+                    for hf in html_files:
+                        seo_result["total"] += 3
+                        content = hf.read_text(encoding="utf-8")
+                        if "<title>" in content and "</title>" in content:
+                            seo_result["passed"] += 1
+                        else:
+                            seo_result["failed"] += 1
+                            seo_result["errors"].append(f"{hf.name}: Missing title")
+                        if 'meta name="description"' in content:
+                            seo_result["passed"] += 1
+                        else:
+                            seo_result["failed"] += 1
+                            seo_result["errors"].append(f"{hf.name}: Missing description")
+                        if 'meta name="viewport"' in content:
+                            seo_result["passed"] += 1
+                        else:
+                            seo_result["failed"] += 1
+                            seo_result["errors"].append(f"{hf.name}: Missing viewport")
             else:
                 seo_result["errors"].append("output directory does not exist")
+                results["skipped"] += 1
             results["details"]["seo"] = seo_result
             results["test_types"].append("seo")
             results["passed"] += seo_result["passed"]
             results["failed"] += seo_result["failed"]
 
         results["completed_at"] = datetime.now().isoformat(timespec="seconds")
-        results["status"] = "passed" if results["failed"] == 0 else "failed"
+        # Determine status: passed if no failures, skipped if all tests were skipped
+        if results["failed"] == 0:
+            results["status"] = "skipped" if results["passed"] == 0 else "passed"
+        else:
+            results["status"] = "failed"
         # Save test results
         dump_yaml(results, _test_results_path(ctx))
         emit(ctx, results)

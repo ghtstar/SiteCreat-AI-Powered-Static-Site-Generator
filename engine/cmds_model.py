@@ -19,8 +19,6 @@ def register(cli, Ctx, pass_ctx):
     @click.option("--local/--no-local", default=True, help="Show local Ollama models")
     @click.pass_obj
     def list_(ctx, local):
-        require_site(ctx)
-
         client = _get_client(ctx)
         providers = client.list_providers()
 
@@ -128,7 +126,7 @@ def register(cli, Ctx, pass_ctx):
         })
 
 
-def _get_client(ctx) -> AIClient:
+def _get_client(ctx=None) -> AIClient:
     """Get configured AI client"""
     api_key = os.environ.get("SITECREAT_API_KEY") or os.environ.get("OPENAI_API_KEY")
     provider = os.environ.get("SITECREAT_PROVIDER", "openai")

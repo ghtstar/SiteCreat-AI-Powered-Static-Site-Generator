@@ -27,9 +27,73 @@ except ImportError:
 
 
 def register(cli, Ctx, pass_ctx):
-    group = make_group(cli, "clone", "One-click site cloning")
+    group = make_group(cli, "clone", """
+One-click site cloning from URL or local files
 
-    @group.command(name="from-url", help="Create new site by crawling target website")
+\b
+Quick Start:
+  sitecreat clone from-url --name <name> --url <url>
+  sitecreat clone from-local --name <name> --path <path>
+
+\b
+Execution Flow for from-url:
+  Step 1: Create site directory structure
+  Step 2: Generate site configuration (config/site.yaml)
+  Step 3: Crawl sitemap and extract content
+  Step 4: Categorize content (products/blog/solutions/news/pages)
+  Step 5: Build static site (unless --no-build)
+
+\b
+Execution Flow for from-local:
+  Step 1: Create site directory structure
+  Step 2: Copy local HTML/Markdown files
+  Step 3: Extract content and categorize
+  Step 4: Build static site (unless --no-build)
+
+Available Commands:
+  from-url   - Clone website from URL (requires sitemap)
+  from-local - Clone from local HTML/Markdown files
+  status     - Check clone status
+
+\b
+Options for from-url:
+  --name       (required) - Site name to create
+  --url        (required) - Target website URL
+  --site-type             - Site type: industrial-b2b / blog / portfolio / e-commerce / landing
+  --languages             - Comma-separated languages (e.g., en,zh,de)
+  --no-build              - Skip auto build after cloning
+
+Example:
+  sitecreat clone from-url --name moduleslink --url https://www.moduleslink.com --languages en,zh,de,fr,es,ru,ar
+""")
+
+    @group.command(name="from-url", help="""
+Create new site by crawling target website
+
+\b
+Execution Flow:
+  Step 1: Create site directory structure (sites/<name>/config, content, templates, etc.)
+  Step 2: Generate site configuration (config/site.yaml) with languages and settings
+  Step 3: Crawl sitemap and extract page content
+  Step 4: Categorize content into products/blog/solutions/news/pages
+  Step 5: Build static site (skip with --no-build)
+
+\b
+Required Options:
+  --name       (required) - Site name to create (e.g., moduleslink)
+  --url        (required) - Target website URL (e.g., https://www.moduleslink.com)
+
+\b
+Optional Options:
+  --site-type             - Site type: industrial-b2b / blog / portfolio / e-commerce / landing (default: industrial-b2b)
+  --languages             - Comma-separated languages (e.g., en,zh,de,fr,es,ru,ar) (default: en)
+  --no-build              - Skip auto build after cloning
+
+Example:
+  sitecreat clone from-url --name moduleslink --url https://www.moduleslink.com --languages en,zh,de,fr,es,ru,ar
+
+Note: Target website must have sitemap_index.xml or sitemap.xml for crawling
+""")
     @click.option("--name", required=True, help="New site name")
     @click.option("--url", required=True, help="Target website URL")
     @click.option("--site-type", default="industrial-b2b", help="Site type")
@@ -37,7 +101,6 @@ def register(cli, Ctx, pass_ctx):
     @click.option("--no-build", is_flag=True, help="Skip auto build")
     @click.pass_obj
     def clone_from_url(ctx, name, url, site_type, languages, no_build):
-        require_site(ctx)
         if not HAS_CLONE_DEPENDENCIES:
             emit(ctx, {"status": "error", "message": "Clone dependencies not available"})
             return
@@ -186,7 +249,33 @@ def register(cli, Ctx, pass_ctx):
 
         emit(ctx, result)
 
-    @group.command(name="from-local", help="Create new site by scanning local directory")
+    @group.command(name="from-local", help="""
+Create new site by scanning local directory
+
+Execution Flow:
+  Step 1: Create site directory structure (sites/<name>/config, content, templates, etc.)
+  Step 2: Copy local HTML/Markdown files to content directory
+  Step 3: Extract content and categorize into products/blog/solutions/news/pages
+  Step 4: Generate site configuration (config/site.yaml)
+  Step 5: Build static site (skip with --no-build)
+
+Required Options:
+  --name       (required) - Site name to create (e.g., my-site)
+  --path       (required) - Local directory path (e.g., ./my-website)
+
+Optional Options:
+  --site-type             - Site type: industrial-b2b / blog / portfolio / e-commerce / landing (default: industrial-b2b)
+  --languages             - Comma-separated languages (e.g., en,zh) (default: en)
+  --no-build              - Skip auto build after cloning
+
+Supported File Types:
+  HTML: .html, .htm
+  Markdown: .md, .markdown
+  Static assets: .css, .js, .png, .jpg, .jpeg, .gif, .svg, .webp
+
+Example:
+  sitecreat clone from-local --name my-site --path ./my-website --languages en,zh
+""")
     @click.option("--name", required=True, help="New site name")
     @click.option("--path", required=True, help="Local directory path")
     @click.option("--site-type", default="industrial-b2b", help="Site type")
@@ -194,7 +283,6 @@ def register(cli, Ctx, pass_ctx):
     @click.option("--no-build", is_flag=True, help="Skip auto build")
     @click.pass_obj
     def clone_from_local(ctx, name, path, site_type, languages, no_build):
-        require_site(ctx)
         if not HAS_CLONE_DEPENDENCIES:
             emit(ctx, {"status": "error", "message": "Clone dependencies not available"})
             return

@@ -7,15 +7,16 @@
 ## Table of Contents
 
 1. [Overview](#1-overview)
-2. [Installation](#2-installation)
-3. [Configuration Files](#3-configuration-files)
-4. [Template System](#4-template-system)
-5. [AI Model Layer](#5-ai-model-layer)
-6. [Smart Deploy](#6-smart-deploy)
-7. [One-Click Site Creation (Clone)](#7-one-click-site-creation-clone)
-8. [Complete Workflow](#8-complete-workflow)
-9. [Command Reference](#9-command-reference)
-10. [FAQ](#10-faq)
+2. [Quick Start with Wizard](#2-quick-start-with-wizard)
+3. [Installation](#3-installation)
+4. [Configuration Files](#4-configuration-files)
+5. [Template System](#5-template-system)
+6. [AI Model Layer](#6-ai-model-layer)
+7. [Smart Deploy](#7-smart-deploy)
+8. [One-Click Site Creation (Clone)](#8-one-click-site-creation-clone)
+9. [Complete Workflow](#9-complete-workflow)
+10. [Command Reference](#10-command-reference)
+11. [FAQ](#11-faq)
 
 ---
 
@@ -34,7 +35,51 @@ SiteCreat is an AI-powered pure static website generator. Key features:
 
 ---
 
-## 2. Installation
+## 2. Quick Start with Wizard
+
+For beginners, use the **interactive wizard** to guide you through common workflows:
+
+```bash
+# Create a new site with guided setup
+sitecreat start new
+
+# Clone an existing website with guided setup
+sitecreat start clone
+
+# Optimize a site for SEO/GEO with guided setup
+sitecreat start optimize
+
+# Deploy a site with guided setup
+sitecreat start deploy
+
+# Complete end-to-end workflow (clone → content → optimize → build → deploy)
+sitecreat start workflow
+```
+
+### 2.1 Wizard Features
+
+| Wizard | Purpose | Steps |
+|--------|---------|-------|
+| `start new` | Create a new site from scratch | Site name → Site type → Languages → Confirm |
+| `start clone` | Clone an existing website | URL → Site name → Languages → Confirm |
+| `start optimize` | SEO/GEO optimization | Select site → Optimization type → Confirm |
+| `start deploy` | Deploy to production | Select site → Build → Target → Confirm |
+| `start workflow` | Complete end-to-end workflow | Full guided experience |
+
+### 2.2 Example: Clone Wizard
+
+```bash
+sitecreat start clone
+
+# Step 1: Enter website URL to clone
+# Step 2: Enter site name
+# Step 3: Enter languages (e.g., en,zh,de,fr,es,ru,ar)
+# Step 4: Confirm and clone
+```
+
+---
+
+## 3. Installation
 
 ```bash
 # Clone project
@@ -275,30 +320,30 @@ Automatically identify product specification parameters from text (Chinese/Engli
 
 ```bash
 # Deploy product content from URL (perfect mode)
-sitecreat --site moduleslink smart deploy \
+sitecreat --site www.moduleslink.com smart deploy \
   --from-url "https://www.moduleslink.com/products/k3s" \
   --type product --perfect
 
 # Deploy product from text description
-sitecreat --site moduleslink smart deploy \
+sitecreat --site www.moduleslink.com smart deploy \
   --from-text "5W DC-DC converter, 24V input 5V output, SIP package, 89% efficiency" \
   --type product
 
 # Deploy blog article from Markdown (perfect mode)
-sitecreat --site moduleslink smart deploy \
+sitecreat --site www.moduleslink.com smart deploy \
   --from-md "/path/to/dc-dc-basics.md" \
   --type blog --perfect
 
 # Deploy product from PDF datasheet
-sitecreat --site moduleslink smart deploy \
+sitecreat --site www.moduleslink.com smart deploy \
   --from-doc "/path/to/datasheet.pdf" \
   --type product
 
 # List deployed content (includes SEO/i18n/Schema status)
-sitecreat --site moduleslink smart list
+sitecreat --site www.moduleslink.com smart list
 
 # Filter by type
-sitecreat --site moduleslink smart list --type product
+sitecreat --site www.moduleslink.com smart list --type product
 
 # View engine info
 sitecreat smart info
@@ -336,15 +381,15 @@ Crawl content from target website's `sitemap_index.xml` and create a new site:
 
 ```bash
 # Basic usage
-sitecreat clone from-url --name moduleslink --url https://www.moduleslink.com/sitemap_index.xml
+sitecreat clone from-url --name www.moduleslink.com --url https://www.moduleslink.com/sitemap_index.xml
 
 # Specify site type and language
-sitecreat clone from-url --name moduleslink --url https://moduleslink.com/sitemap_index.xml \
+sitecreat clone from-url --name www.moduleslink.com --url https://moduleslink.com/sitemap_index.xml \
   --site-type industrial-b2b \
   --languages en,zh
 
 # Crawl only, don't build
-sitecreat clone from-url --name moduleslink --url https://moduleslink.com/sitemap_index.xml --no-build
+sitecreat clone from-url --name www.moduleslink.com --url https://moduleslink.com/sitemap_index.xml --no-build
 ```
 
 **Execution Flow**:
@@ -362,10 +407,10 @@ Create a new site by scanning HTML/Markdown files from a local directory:
 
 ```bash
 # Basic usage
-sitecreat clone from-local --name moduleslink --path /path/to/local/site
+sitecreat clone from-local --name www.moduleslink.com --path /path/to/local/site
 
 # Specify site type and language
-sitecreat clone from-local --name moduleslink --path ./my-old-site \
+sitecreat clone from-local --name www.moduleslink.com --path ./my-old-site \
   --site-type industrial-b2b \
   --languages en
 ```
@@ -380,7 +425,7 @@ sitecreat clone from-local --name moduleslink --path ./my-old-site \
 ### 7.4 View Clone Status
 
 ```bash
-sitecreat clone status --name moduleslink
+sitecreat clone status --name www.moduleslink.com
 ```
 
 **Output Example**:
@@ -404,10 +449,10 @@ In addition to the `clone` command, you can use `crawl sitemap` command to crawl
 
 ```bash
 # Crawl sitemap and save content to site
-sitecreat --site moduleslink crawl sitemap --url https://moduleslink.com/sitemap_index.xml --save-content
+sitecreat --site www.moduleslink.com crawl sitemap --url https://moduleslink.com/sitemap_index.xml --save-content
 
 # Collect URLs only, don't fetch page content
-sitecreat --site moduleslink crawl sitemap --url https://moduleslink.com/sitemap_index.xml --no-fetch
+sitecreat --site www.moduleslink.com crawl sitemap --url https://moduleslink.com/sitemap_index.xml --no-fetch
 ```
 
 ### 7.6 Content Management CRUD
@@ -416,22 +461,22 @@ After creating a site, manage content through the `content` command:
 
 ```bash
 # Create content
-sitecreat --site moduleslink content create --type product --slug test-product --title "Test Product"
+sitecreat --site www.moduleslink.com content create --type product --slug test-product --title "Test Product"
 
 # List content
-sitecreat --site moduleslink content list --type product
+sitecreat --site www.moduleslink.com content list --type product
 
 # View details
-sitecreat --site moduleslink content show --type product --id test-product
+sitecreat --site www.moduleslink.com content show --type product --id test-product
 
 # Edit content
-sitecreat --site moduleslink content edit --type product --id test-product --field title --value "New Title"
+sitecreat --site www.moduleslink.com content edit --type product --id test-product --field title --value "New Title"
 
 # Delete content
-sitecreat --site moduleslink content delete --type product --id test-product
+sitecreat --site www.moduleslink.com content delete --type product --id test-product
 
 # Publish content
-sitecreat --site moduleslink content publish --type product --id test-product
+sitecreat --site www.moduleslink.com content publish --type product --id test-product
 ```
 
 ---
@@ -443,7 +488,7 @@ Using **www.moduleslink.com** as an example:
 ### Step 1: Initialize Site
 
 ```bash
-python sitecreat.py init --name moduleslink --type industrial-b2b
+sitecreat init --name www.moduleslink.com --type industrial-b2b
 ```
 
 **Description**: Creates `sites/moduleslink/` directory structure, including configuration files, default content, translation files.
@@ -451,7 +496,7 @@ python sitecreat.py init --name moduleslink --type industrial-b2b
 ### Step 2: Clone Template from Target Website
 
 ```bash
-python sitecreat.py template clone --url https://www.moduleslink.com
+sitecreat template clone --url https://www.moduleslink.com
 ```
 
 **Description**: 
@@ -483,7 +528,7 @@ Design Analysis Summary:
 ### Step 3: Install Template to Site
 
 ```bash
-python sitecreat.py --site moduleslink template apply --id clone-a1b2c3d4
+sitecreat --site www.moduleslink.com template apply --id clone-a1b2c3d4
 ```
 
 **Description**:
@@ -494,7 +539,7 @@ python sitecreat.py --site moduleslink template apply --id clone-a1b2c3d4
 ### Step 4: Build Website
 
 ```bash
-python sitecreat.py --site moduleslink build
+sitecreat --site www.moduleslink.com build
 ```
 
 **Description**: Combines content + template + translation → generates final HTML files to `sites/moduleslink/output/`
@@ -502,23 +547,60 @@ python sitecreat.py --site moduleslink build
 ### Step 5: Local Preview
 
 ```bash
-python sitecreat.py --site moduleslink serve
+sitecreat --site www.moduleslink.com serve
 ```
 
 **Description**: Starts local HTTP server (default port 3000), access via browser at `http://localhost:3000`
 
-### Step 6: Deploy to Production
+### Step 6: SEO Optimization
 
 ```bash
-python sitecreat.py --site moduleslink deploy --server production
+sitecreat --site www.moduleslink.com seo optimize
+sitecreat --site www.moduleslink.com seo sitemap
+sitecreat --site www.moduleslink.com seo robots
+```
+
+**Description**: SEO optimization, generate sitemap and robots.txt
+
+### Step 7: Multi-language Support
+
+```bash
+sitecreat --site www.moduleslink.com i18n enable zh de ja fr es ru ar
+sitecreat --site www.moduleslink.com i18n translate --all
+```
+
+**Description**: Enable multi-language support and translate content
+
+### Step 8: Validation
+
+```bash
+sitecreat --site www.moduleslink.com validate all
+```
+
+**Description**: Full validation suite (SEO, accessibility, links, responsive)
+
+### Step 9: Deploy to Production
+
+```bash
+sitecreat --site www.moduleslink.com deploy check
+sitecreat --site www.moduleslink.com deploy auto --server prod
 ```
 
 **Description**: Deploys to production server via rsync/sftp/s3 (requires server info configured in credentials.yaml)
 
-### Step 7: SEO Submission
+### Step 10: Start Web CMS (Optional)
 
 ```bash
-python sitecreat.py --site moduleslink seo submit
+sitecreat --site www.moduleslink.com cms start
+sitecreat --site www.moduleslink.com cms user-add --username admin --password secure123 --role admin
+```
+
+**Description**: Start Web CMS for content management, access at http://localhost:8080
+
+### Step 11: SEO Submission
+
+```bash
+sitecreat --site www.moduleslink.com seo submit
 ```
 
 **Description**: Submits sitemap to Google/Bing/Baidu (requires platform API Keys configured in credentials.yaml)
@@ -557,7 +639,7 @@ sitecreat [--site <name>] clean [--target {output,cache,pycache,all}]
 
 Examples:
   sitecreat clean --target all              # Clean all sites
-  sitecreat --site moduleslink clean --target output  # Clean only specified site's build output
+  sitecreat --site www.moduleslink.com clean --target output  # Clean only specified site's build output
 ```
 
 ### 9.2 Template Commands
@@ -642,13 +724,13 @@ sitecreat smart info
 
 ```bash
 # Full validation
-sitecreat --site moduleslink validate --all
+sitecreat --site www.moduleslink.com validate --all
 
 # Specific validation
-sitecreat --site moduleslink validate --seo
-sitecreat --site moduleslink validate --search     # Search index validation
-sitecreat --site moduleslink validate --images     # Image alt/format validation
-sitecreat --site moduleslink validate --i18n       # Multi-language completeness
+sitecreat --site www.moduleslink.com validate --seo
+sitecreat --site www.moduleslink.com validate --search     # Search index validation
+sitecreat --site www.moduleslink.com validate --images     # Image alt/format validation
+sitecreat --site www.moduleslink.com validate --i18n       # Multi-language completeness
 ```
 
 ### 9.7 Configuration Commands
@@ -750,23 +832,23 @@ sitecreat push-adapt report --period month       # Push adaptation effectiveness
 
 ```bash
 # Crawl target website via sitemap_index.xml to create new site
-sitecreat clone from-url --name moduleslink --url <sitemap_index.xml URL> [--site-type industrial-b2b] [--languages en] [--no-build]
+sitecreat clone from-url --name www.moduleslink.com --url <sitemap_index.xml URL> [--site-type industrial-b2b] [--languages en] [--no-build]
 
 # Scan local directory to create new site
-sitecreat clone from-local --name moduleslink --path <local directory> [--site-type industrial-b2b] [--languages en] [--no-build]
+sitecreat clone from-local --name www.moduleslink.com --path <local directory> [--site-type industrial-b2b] [--languages en] [--no-build]
 
 # View clone task status
-sitecreat clone status --name moduleslink
+sitecreat clone status --name www.moduleslink.com
 ```
 
 ### 9.14 Crawl Commands
 
 ```bash
 # Crawl via sitemap_index.xml and save content to existing site
-sitecreat --site moduleslink crawl sitemap --url <sitemap_index.xml URL> [--save-content] [--no-fetch]
+sitecreat --site www.moduleslink.com crawl sitemap --url <sitemap_index.xml URL> [--save-content] [--no-fetch]
 
 # Crawl website
-sitecreat --site moduleslink crawl fetch --url <URL> [--depth 3]
+sitecreat --site www.moduleslink.com crawl fetch --url <URL> [--depth 3]
 
 # Competitor analysis
 sitecreat crawl competitor --url <URL>
@@ -782,59 +864,59 @@ sitecreat crawl push-adapt --url <URL>
 
 ```bash
 # Create content
-sitecreat --site moduleslink content create --type <type> --slug <slug> --title <title> [--description <description>] [--content <body>] [--tags <tags>]
+sitecreat --site www.moduleslink.com content create --type <type> --slug <slug> --title <title> [--description <description>] [--content <body>] [--tags <tags>]
 
 # List content
-sitecreat --site moduleslink content list [--type <type>] [--status <status>] [--category <category>]
+sitecreat --site www.moduleslink.com content list [--type <type>] [--status <status>] [--category <category>]
 
 # View details
-sitecreat --site moduleslink content show --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content show --type <type> --id <ID>
 
 # Edit content
-sitecreat --site moduleslink content edit --type <type> --id <ID> --field <field> --value <value>
+sitecreat --site www.moduleslink.com content edit --type <type> --id <ID> --field <field> --value <value>
 
 # Delete content
-sitecreat --site moduleslink content delete --type <type> --id <ID> [--force]
+sitecreat --site www.moduleslink.com content delete --type <type> --id <ID> [--force]
 
 # Publish/unpublish
-sitecreat --site moduleslink content publish --type <type> --id <ID>
-sitecreat --site moduleslink content unpublish --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content publish --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content unpublish --type <type> --id <ID>
 
 # Add product (interactive/AI completion)
-sitecreat --site moduleslink content add-product
+sitecreat --site www.moduleslink.com content add-product
 
 # Add blog
-sitecreat --site moduleslink content add-blog
+sitecreat --site www.moduleslink.com content add-blog
 
 # Batch import products
-sitecreat --site moduleslink content import-products
+sitecreat --site www.moduleslink.com content import-products
 
 # AI content optimization
-sitecreat --site moduleslink content ai-optimize --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content ai-optimize --type <type> --id <ID>
 
 # Submit for review
-sitecreat --site moduleslink content submit-review --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content submit-review --type <type> --id <ID>
 
 # Approve/reject review
-sitecreat --site moduleslink content approve --type <type> --id <ID>
-sitecreat --site moduleslink content reject --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content approve --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content reject --type <type> --id <ID>
 
 # View review queue
-sitecreat --site moduleslink content review-queue
+sitecreat --site www.moduleslink.com content review-queue
 
 # Content statistics
-sitecreat --site moduleslink content stats
+sitecreat --site www.moduleslink.com content stats
 
 # Export content
-sitecreat --site moduleslink content export [--type <type>]
+sitecreat --site www.moduleslink.com content export [--type <type>]
 
 # Batch update
-sitecreat --site moduleslink content batch-update --type <type> --field <field> --value <value>
+sitecreat --site www.moduleslink.com content batch-update --type <type> --field <field> --value <value>
 
 # Archive/reorder/feature
-sitecreat --site moduleslink content archive --type <type> --id <ID>
-sitecreat --site moduleslink content reorder --type <type> --id <ID> --order <order>
-sitecreat --site moduleslink content feature --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content archive --type <type> --id <ID>
+sitecreat --site www.moduleslink.com content reorder --type <type> --id <ID> --order <order>
+sitecreat --site www.moduleslink.com content feature --type <type> --id <ID>
 ```
 
 ### 9.16 Design System Management Commands
@@ -929,13 +1011,13 @@ sitecreat fix config
 
 ```bash
 # Migrate old site content
-sitecreat --site moduleslink migrate from-url --url <old site URL> [--type <content type>]
+sitecreat --site www.moduleslink.com migrate from-url --url <old site URL> [--type <content type>]
 
 # Migrate local content
-sitecreat --site moduleslink migrate from-local --dir <directory> [--type <content type>]
+sitecreat --site www.moduleslink.com migrate from-local --dir <directory> [--type <content type>]
 
 # View migration status
-sitecreat --site moduleslink migrate status
+sitecreat --site www.moduleslink.com migrate status
 ```
 
 ### 9.22 Color Adaptation Commands
@@ -1053,7 +1135,7 @@ sitecreat daemon config
 
 | Option | Description | Example |
 |--------|-------------|---------|
-| `--site` | Specify site | `--site moduleslink` |
+| `--site` | Specify site | `--site www.moduleslink.com` |
 | `--lang` | Specify language | `--lang de` |
 | `--region` | Specify region | `--region cn` |
 | `--debug` | Debug mode (no AI) | `--debug` |
@@ -1090,6 +1172,60 @@ The following commands are global and don't require the `--site` parameter:
 | `template` | Template library management |
 | `stealth` | Smart crawler anti-detection |
 | `update` | Old site incremental update |
+
+### 9.31 Web CMS Commands
+
+SiteCreat includes a built-in Web CMS backend for content management:
+
+```bash
+# Start CMS server
+sitecreat --site <name> cms start [--port 8080] [--host 127.0.0.1] [--https] [--foreground]
+
+# Stop CMS server
+sitecreat --site <name> cms stop
+
+# Check CMS status
+sitecreat --site <name> cms status
+
+# User management
+sitecreat --site <name> cms user-add --username <name> --password <pass> [--role admin|editor|viewer] [--email <email>]
+sitecreat --site <name> cms user-list
+sitecreat --site <name> cms user-remove --username <name>
+sitecreat --site <name> cms user-role --username <name> --role <role>
+sitecreat --site <name> cms password-reset --username <name> --password <pass>
+
+# API Key management
+sitecreat --site <name> cms api-keygen --name <name> [--role admin|editor|viewer]
+sitecreat --site <name> cms api-keys
+sitecreat --site <name> cms api-revoke --key-id <id>
+
+# Roles and permissions
+sitecreat --site <name> cms roles
+sitecreat --site <name> cms permissions --role <role>
+
+# Dashboard and audit
+sitecreat --site <name> cms dashboard
+sitecreat --site <name> cms audit-log [--limit 50] [--action <action>]
+sitecreat --site <name> cms routes
+```
+
+#### CMS Execution Flow
+
+| Step | Command | Description |
+|------|---------|-------------|
+| 1 | `cms start` | Start CMS server on port 8080 |
+| 2 | `cms user-add` | Add admin user |
+| 3 | Access Web UI | Open http://localhost:8080 in browser |
+| 4 | Manage content | Use CMS to create/edit content |
+| 5 | `cms stop` | Stop CMS server when done |
+
+#### CMS Roles
+
+| Role | Permissions |
+|------|-------------|
+| `admin` | Full access to all features |
+| `editor` | Content editing permissions |
+| `viewer` | Read-only access |
 
 ---
 
@@ -1193,9 +1329,74 @@ Only providers with configured API Keys are used. If all providers fail, origina
 **A**: Use the following commands:
 ```bash
 # View clone status
-sitecreat clone status --name moduleslink
+sitecreat clone status --name www.moduleslink.com
 
 # View content list
-sitecreat --site moduleslink content list --type product
-sitecreat --site moduleslink content list --type blog
+sitecreat --site www.moduleslink.com content list --type product
+sitecreat --site www.moduleslink.com content list --type blog
 ```
+
+### Q: "Please specify --site <name>" error
+
+**A**: This error occurs when using commands that require an existing site. Solutions:
+- For `clone from-url` / `clone from-local`: These commands **create** new sites, no `--site` parameter needed. Use:
+  ```bash
+  sitecreat clone from-url --name www.moduleslink.com --url https://www.moduleslink.com
+  ```
+- For other commands like `build`, `serve`, `seo`: Use `--site` parameter to specify the site:
+  ```bash
+  sitecreat --site www.moduleslink.com build
+  ```
+- For `model list`: This command doesn't require `--site`, just run directly:
+  ```bash
+  sitecreat model list
+  ```
+
+### Q: "Site already exists" error
+
+**A**: You're trying to create a site with a name that already exists. Solutions:
+```bash
+# View existing sites
+sitecreat list
+
+# Delete the existing site first
+sitecreat clean --site www.moduleslink.com
+
+# Then create/clone again
+sitecreat clone from-url --name www.moduleslink.com --url https://www.moduleslink.com
+```
+
+### Q: "Missing option '--name'" error when using clone
+
+**A**: The `clone from-url` command requires two mandatory parameters: `--name` and `--url`. Correct usage:
+```bash
+# ❌ Wrong: missing parameters
+sitecreat clone from-url https://www.moduleslink.com
+
+# ❌ Wrong: missing space before --name
+sitecreat clone from-url --name www.moduleslink.com
+
+# ✅ Correct
+sitecreat clone from-url --name www.moduleslink.com --url https://www.moduleslink.com
+```
+
+### Q: "Clone dependencies not available" error
+
+**A**: This error means the `src.sitecreat` package is not properly installed. Ensure:
+1. PYTHONPATH includes the project root directory
+2. The package is installed in development mode:
+   ```bash
+   pip install -e .
+   ```
+3. All required files exist in `src/sitecreat/` directory
+
+### Q: Which commands don't require --site
+
+**A**: The following commands work without specifying `--site`:
+- `sitecreat init` — Creates a new site
+- `sitecreat clone from-url` — Creates a new site by cloning
+- `sitecreat clone from-local` — Creates a new site from local files
+- `sitecreat model list` — Lists available AI models
+- `sitecreat model test` — Tests AI model calls
+- `sitecreat start new` — Interactive wizard for creating sites
+- `sitecreat start clone` — Interactive wizard for cloning sites

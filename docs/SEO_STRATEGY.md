@@ -380,7 +380,7 @@ sitecreat backlink build --target https://www.moduleslink.com --strategy tier1
 sitecreat seo audit --url https://www.moduleslink.com
 
 # Deploy multilingual content
-sitecreat deploy --site moduleslink-promo --languages en,zh,de,ja,ko
+sitecreat deploy --site www.moduleslink.com-promo --languages en,zh,de,ja,ko
 
 # Monitor GEO performance
 sitecreat geo monitor --url https://www.moduleslink.com --models all
